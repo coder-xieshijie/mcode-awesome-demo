@@ -4,7 +4,7 @@
 
 | 项 | 位置 |
 |---|---|
-| prompt | [PROMPT.md](PROMPT.md) · 参考文件放在 [`refs/`](refs/) |
+| prompt | [PROMPT.md](PROMPT.md) · 英译本放在 [`refs/`](refs/) |
 | 过程 | 未记录 |
 | 产物 | [index.html](index.html)：单文件约 274KB，纯 Canvas 2D，零外部依赖；线上版 [q9fu4jdzqb9oc.space.mcode.cn](https://q9fu4jdzqb9oc.space.mcode.cn/) |
 | 视频 | [docs/demo.mp4](docs/demo.mp4)：53.0 秒，1152×720 / 30 fps，无声，内容见下方“重录演示视频” |
@@ -21,7 +21,7 @@
 
 ## 参考文件与入库说明
 
-- `refs/A Small Light - Room by Room.html`：prompt 指定的格式与印制参考（Kevin Ngo，约 1.1MB）。
+- 格式与印制参考：Kevin Ngo 的 *a small light, room by room*，本仓不收录，原作见 [a-small-light-three.vercel.app](https://a-small-light-three.vercel.app/)。
 - `refs/The Little Prince - Jeff Mcneill.txt`：《小王子》英文译本原文（Jeff Mcneill，CC BY-NC-ND 4.0），章节卡片引用的出处。
 - 入库的 `index.html` 与线上版的差别：移除了 MCode 发布网站时附加在 `</body>` 前的访问统计脚本和“Created by MiniMax Code”悬浮球，其余内容与线上版逐字节一致。
 

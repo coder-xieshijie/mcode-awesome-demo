@@ -4,7 +4,7 @@
 
 | 项 | 位置 |
 |---|---|
-| prompt | [PROMPT.md](PROMPT.md) |
+| prompt | [PROMPT.md](PROMPT.md)：原题出自 X 上的 Loktar |
 | 过程 | 未记录 |
 | 产物 | [index.html](index.html)：单文件约 885KB，内联 three.js r187，不加载外部资源；线上版 [itb5cu1qdcmzt.space.mcode.cn](https://itb5cu1qdcmzt.space.mcode.cn/) |
 | 视频 | [docs/demo.mp4](docs/demo.mp4)：59.7 秒，1280×720 / 30 fps，带游戏自己合成的声音，内容见下方“重录演示视频” |

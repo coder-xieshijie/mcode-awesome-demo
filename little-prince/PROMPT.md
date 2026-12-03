@@ -1,6 +1,9 @@
 # Prompt
 
-首轮输入原文。prompt 里说的 “this folder” 里的两份文件放在 [`refs/`](refs/)。
+首轮输入原文。prompt 的写法改编自 aiformortals 的 Moby Dick 互动版画题（[原题](https://www.aiformortals.co/blog/opus-5-5-fable-5-1-gpt-6-astra-results#prompt-1)）。prompt 里说的 “this folder” 有两份文件：
+
+- 格式参考 `A Small Light - Room by Room.html` 是 Kevin Ngo 的作品，本仓不收录，原作见 [a-small-light-three.vercel.app](https://a-small-light-three.vercel.app/)。
+- 《小王子》英译本放在 [`refs/`](refs/)。
 
 ```text
 Make "The Little Prince, scene by scene": a single HTML file in which every planet, person, animal, star and ink dot is drawn in code, in the exact format of the reference file in this folder.

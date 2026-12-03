@@ -1,6 +1,6 @@
 # Prompt
 
-首轮输入原文：
+首轮输入原文。原题出自 Loktar 在 X 上公开的 prompt（[原帖](https://x.com/loktar00/status/2119231421709459949)），这里原样使用。
 
 ```text
 Create one complete, self-contained HTML file for TORCHLIGHT DEPTHS, a self-playing 3D isometric dungeon explorer game in three.js that needs no user input (the player can take over at any time): a lone adventurer carrying a burning torch in one hand and a sword in the other explores a gritty stone dungeon, room by room, by torchlight.
