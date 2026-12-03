@@ -47,3 +47,11 @@ open little-prince/index.html
 - 体积大、可重跑生成的产物（原始录像、渲染帧、`node_modules`、引擎导入缓存、构建导出包）不入库：写进该 demo 的 `.gitignore`，`README.md` 里留重跑命令。
 - 脚本里不写死本机绝对路径，用相对路径。
 - 新增或改动 demo 后，同步更新 [`README.md`](README.md) 与 `README.zh-CN.md` 的索引。
+
+## 许可
+
+本仓的代码和文档以 [MIT 许可](LICENSE) 发布，下面的第三方材料按各自的条款：
+
+- `pixel-game-demo/assets/fx/`：从 [patch-gg/pixelfx](https://github.com/patch-gg/pixelfx)（MIT）导出的精灵表，许可与声明见该目录下的文件。
+- `little-prince/refs/The Little Prince - Jeff Mcneill.txt`：Jeff McNeill 的英译本（CC BY-NC-ND 4.0）。
+- 别人写的 prompt 归原作者，出处写在各自的 `PROMPT.md`。

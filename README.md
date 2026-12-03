@@ -47,3 +47,11 @@ open little-prince/index.html
 - Large or regenerable artifacts (raw captures, rendered frames, `node_modules`, engine import caches, build exports) stay out of Git: list them in the demo's `.gitignore` and document regeneration commands in `README.md`.
 - Never hardcode local absolute paths in scripts; use relative paths.
 - Keep both `README.md` and [`README.zh-CN.md`](README.zh-CN.md) in sync whenever adding or updating a demo.
+
+## License
+
+Code and documentation in this repository are released under the [MIT License](LICENSE), except for the third-party material below, which keeps its own terms:
+
+- `pixel-game-demo/assets/fx/`: sprite sheets exported from [patch-gg/pixelfx](https://github.com/patch-gg/pixelfx) (MIT); see the license and notice files in that directory.
+- `little-prince/refs/The Little Prince - Jeff Mcneill.txt`: English translation by Jeff McNeill (CC BY-NC-ND 4.0).
+- Prompts written by others keep their authors' rights; each `PROMPT.md` credits its source.
