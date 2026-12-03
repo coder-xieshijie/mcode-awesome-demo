@@ -5,7 +5,7 @@
 | 项 | 位置 |
 |---|---|
 | prompt | [PROMPT.md](PROMPT.md) · 英译本放在 [`refs/`](refs/) |
-| 过程 | 未记录 |
+| 过程 | [PROCESS.md](PROCESS.md)：MiniMax M4，约 3 小时 |
 | 产物 | [index.html](index.html)：单文件约 274KB，纯 Canvas 2D，零外部依赖；线上版 [q9fu4jdzqb9oc.space.mcode.cn](https://q9fu4jdzqb9oc.space.mcode.cn/) |
 | 视频 | [docs/demo.mp4](docs/demo.mp4)：53.0 秒，1152×720 / 30 fps，无声，内容见下方“重录演示视频” |
 
