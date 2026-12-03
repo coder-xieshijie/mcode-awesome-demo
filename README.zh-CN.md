@@ -1,0 +1,49 @@
+# mcode-awesome-demo
+
+[English](README.md) | **简体中文**
+
+用 MiniMax Code（MCode）制作的 demo 仓库。每个子目录是一个独立案例，留下四样东西：给模型的 prompt、执行过程、产物、演示视频，用于现场演示、录屏和回看。
+
+## 索引
+
+| 目录 | 作品 | 类别 | 模型与工具 | 日期 | prompt | 过程 | 产物 | 视频 |
+|---|---|---|---|---|---|---|---|---|
+| [`pixel-game-demo`](pixel-game-demo/README.md) | 余烬防线 Emberline | 2D 像素塔防 | 未记录，Godot 4.7、Node.js（pixelfx） | 2026-11-30 | [PROMPT.md](pixel-game-demo/PROMPT.md) | 未记录 | [README](pixel-game-demo/README.md) | [demo.mp4](pixel-game-demo/docs/demo.mp4) |
+| [`torchlight-depths`](torchlight-depths/README.md) | 火把地牢 TORCHLIGHT DEPTHS | 自动游玩的 3D 等距地牢探索（单 HTML） | 未记录，three.js r187（内联）、Web Audio | 2026-12-02 | [PROMPT.md](torchlight-depths/PROMPT.md) | 未记录 | [index.html](torchlight-depths/index.html) · [线上版](https://itb5cu1qdcmzt.space.mcode.cn/) | [demo.mp4](torchlight-depths/docs/demo.mp4) |
+| [`little-prince`](little-prince/README.md) | 小王子 The Little Prince, scene by scene | 孔版印刷风格交互插画（单 HTML） | 未记录，Canvas 2D（零依赖） | 2026-12-02 | [PROMPT.md](little-prince/PROMPT.md) · [refs](little-prince/refs/) | 未记录 | [index.html](little-prince/index.html) · [线上版](https://q9fu4jdzqb9oc.space.mcode.cn/) | [demo.mp4](little-prince/docs/demo.mp4) |
+
+## 快速演示
+
+在仓库根目录下运行（余烬防线需要本机 `godot` 为 4.7）：
+
+```bash
+# 余烬防线：演示视频 / 桌面运行 / 网页版服务（需先导出 build/web）
+open pixel-game-demo/docs/demo.mp4
+(cd pixel-game-demo && ./run.sh)
+(cd pixel-game-demo && tools/serve_web.sh)
+
+# 火把地牢：演示视频 / 浏览器直接打开
+open torchlight-depths/docs/demo.mp4
+open torchlight-depths/index.html
+
+# 小王子交互插画：演示视频 / 浏览器直接打开
+open little-prince/docs/demo.mp4
+open little-prince/index.html
+```
+
+## 约定
+
+- 一个 demo 一个子目录，目录名用英文短名；demo 之间不互相引用，不共享代码。
+- 每个 demo 留下四样东西，缺的在索引里写“未记录”：
+
+| 项 | 位置 | 写什么 |
+|---|---|---|
+| prompt | `PROMPT.md` | 首轮输入原文和给定的素材；后续轮次的消息记在过程里 |
+| 过程 | `PROCESS.md` | 运行环境（客户端版本、模型、用到的 Skill）、人工介入（后续消息原文、有没有手改）、关键阶段、成本（耗时、轮数、token） |
+| 产物 | 工程代码与 `README.md` | 题目与内容、运行方式、工程结构与资产管线、验证方式与已知限制 |
+| 视频 | `docs/demo.mp4` | 一分钟左右的演示，控制在 20MB 内；`README.md` 里留重录命令 |
+
+- 同一题交给多个模型对比时放在同一个 demo 子目录下，按模型再分子目录。
+- 体积大、可重跑生成的产物（原始录像、渲染帧、`node_modules`、引擎导入缓存、构建导出包）不入库：写进该 demo 的 `.gitignore`，`README.md` 里留重跑命令。
+- 脚本里不写死本机绝对路径，用相对路径。
+- 新增或改动 demo 后，同步更新 [`README.md`](README.md) 与 `README.zh-CN.md` 的索引。
