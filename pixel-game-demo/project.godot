@@ -1,0 +1,62 @@
+; Engine configuration file.
+; It's best edited using the editor UI and not directly,
+; since the parameters that go here are not all obvious.
+;
+; Format:
+;   [section] ; section goes between []
+;   param=value ; assign values to parameters
+
+config_version=5
+
+[application]
+
+config/name="余烬防线 Emberline"
+config/description="像素塔防：守住夜林里最后一簇篝火。"
+run/main_scene="res://scenes/main.tscn"
+config/features=PackedStringArray("4.7", "GL Compatibility")
+boot_splash/bg_color=Color(0.0392157, 0.0352941, 0.0588235, 1)
+boot_splash/show_image=false
+config/icon="res://assets/sprites/ui/icon.png"
+
+[autoload]
+
+Assets="*res://scripts/autoload/assets.gd"
+Audio="*res://scripts/autoload/audio.gd"
+Save="*res://scripts/autoload/save.gd"
+
+[display]
+
+window/size/viewport_width=480
+window/size/viewport_height=300
+window/size/window_width_override=1440
+window/size/window_height_override=900
+window/stretch/mode="viewport"
+window/stretch/aspect="keep"
+window/stretch/scale_mode="integer"
+
+[importer_defaults]
+
+font_data_dynamic={
+"allow_system_fallback": false,
+"antialiasing": 0,
+"disable_embedded_bitmaps": false,
+"force_autohinter": false,
+"generate_mipmaps": false,
+"hinting": 0,
+"keep_rounding_remainders": true,
+"modulate_color_glyphs": false,
+"msdf_pixel_range": 8,
+"msdf_size": 48,
+"multichannel_signed_distance_field": false,
+"oversampling": 1.0,
+"subpixel_positioning": 0
+}
+
+[rendering]
+
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"
+textures/canvas_textures/default_texture_filter=0
+2d/snap/snap_2d_transforms_to_pixel=true
+2d/snap/snap_2d_vertices_to_pixel=true
+environment/defaults/default_clear_color=Color(0.0392157, 0.0352941, 0.0588235, 1)

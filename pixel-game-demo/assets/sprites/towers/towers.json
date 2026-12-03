@@ -1,0 +1,104 @@
+{
+ "size": [
+  40,
+  52
+ ],
+ "anchor": [
+  20,
+  46
+ ],
+ "head": [
+  28,
+  28
+ ],
+ "towers": {
+  "arrow_1": {
+   "base": "arrow_1_base",
+   "head": "arrow_1_head",
+   "headY": -19
+  },
+  "arrow_2": {
+   "base": "arrow_2_base",
+   "head": "arrow_2_head",
+   "headY": -21
+  },
+  "arrow_repeater": {
+   "base": "arrow_repeater_base",
+   "head": "arrow_repeater_head",
+   "headY": -22
+  },
+  "arrow_sniper": {
+   "base": "arrow_sniper_base",
+   "head": "arrow_sniper_head",
+   "headY": -24
+  },
+  "cannon_1": {
+   "base": "cannon_1_base",
+   "head": "cannon_1_head",
+   "headY": -16
+  },
+  "cannon_2": {
+   "base": "cannon_2_base",
+   "head": "cannon_2_head",
+   "headY": -18
+  },
+  "cannon_mortar": {
+   "base": "cannon_mortar_base",
+   "head": "cannon_mortar_head",
+   "headY": -18
+  },
+  "cannon_napalm": {
+   "base": "cannon_napalm_base",
+   "head": "cannon_napalm_head",
+   "headY": -18
+  },
+  "frost_1": {
+   "sheet": "frost_1"
+  },
+  "frost_2": {
+   "sheet": "frost_2"
+  },
+  "frost_blizzard": {
+   "sheet": "frost_blizzard"
+  },
+  "frost_deepfreeze": {
+   "sheet": "frost_deepfreeze"
+  },
+  "tesla_1": {
+   "sheet": "tesla_1"
+  },
+  "tesla_2": {
+   "sheet": "tesla_2"
+  },
+  "tesla_storm": {
+   "sheet": "tesla_storm"
+  },
+  "tesla_emp": {
+   "sheet": "tesla_emp"
+  },
+  "arcane_1": {
+   "sheet": "arcane_1"
+  },
+  "arcane_2": {
+   "sheet": "arcane_2"
+  },
+  "arcane_annihilator": {
+   "sheet": "arcane_annihilator"
+  },
+  "arcane_hexweaver": {
+   "sheet": "arcane_hexweaver"
+  },
+  "shrine_1": {
+   "sheet": "shrine_1"
+  },
+  "shrine_2": {
+   "sheet": "shrine_2"
+  },
+  "shrine_hymn": {
+   "sheet": "shrine_hymn"
+  },
+  "shrine_guardian": {
+   "sheet": "shrine_guardian"
+  }
+ }
+}

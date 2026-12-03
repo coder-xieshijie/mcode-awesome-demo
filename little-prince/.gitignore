@@ -1,0 +1,5 @@
+# 录制素材、渲染帧与依赖留在本机，按 README 的“重录演示视频”可以重新生成
+out/
+tools/node_modules/
+tools/package-lock.json
+.DS_Store

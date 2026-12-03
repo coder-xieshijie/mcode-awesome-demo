@@ -1,0 +1,7 @@
+{
+  "private": true,
+  "description": "录制演示视频用",
+  "dependencies": {
+    "playwright-core": "1.65.0"
+  }
+}
