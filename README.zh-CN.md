@@ -4,6 +4,10 @@
 
 用 MiniMax Code（MCode）制作的 demo 仓库。每个子目录是一个独立案例，留下四样东西：给模型的 prompt、执行过程、产物、演示视频，用于现场演示、录屏和回看。
 
+| [余烬防线](pixel-game-demo/README.md) | [火把地牢](torchlight-depths/README.md) | [小王子](little-prince/README.md) |
+|---|---|---|
+| ![余烬防线](pixel-game-demo/docs/preview.gif) | ![火把地牢](torchlight-depths/docs/preview.gif) | ![小王子](little-prince/docs/preview.gif) |
+
 ## 索引
 
 | 目录 | 作品 | 类别 | 模型与工具 | 日期 | prompt | 过程 | 产物 | 视频 |
@@ -41,7 +45,7 @@ open little-prince/index.html
 | prompt | `PROMPT.md` | 首轮输入原文和给定的素材；后续轮次的消息记在过程里 |
 | 过程 | `PROCESS.md` | 运行环境（客户端版本、模型、用到的 Skill）、人工介入（后续消息原文、有没有手改）、关键阶段、成本（耗时、轮数、token） |
 | 产物 | 工程代码与 `README.md` | 题目与内容、运行方式、工程结构与资产管线、验证方式与已知限制 |
-| 视频 | `docs/demo.mp4` | 一分钟左右的演示，控制在 20MB 内；`README.md` 里留重录命令 |
+| 视频 | `docs/demo.mp4`、`docs/preview.gif` | 一分钟左右的演示，控制在 20MB 内；从中截 5–6 秒做成 GIF 放根 README 首屏，控制在 5MB 内；`README.md` 里留重录命令 |
 
 - 同一题交给多个模型对比时放在同一个 demo 子目录下，按模型再分子目录。
 - 体积大、可重跑生成的产物（原始录像、渲染帧、`node_modules`、引擎导入缓存、构建导出包）不入库：写进该 demo 的 `.gitignore`，`README.md` 里留重跑命令。

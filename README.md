@@ -4,6 +4,10 @@
 
 A curated showcase of demos built with MiniMax Code (MCode). Each subdirectory is a self-contained case study that records four artifacts: the original prompt, execution process, runnable deliverable, and demo video—designed for live demos, screen recordings, and side-by-side review.
 
+| [Emberline](pixel-game-demo/README.md) | [TORCHLIGHT DEPTHS](torchlight-depths/README.md) | [The Little Prince, scene by scene](little-prince/README.md) |
+|---|---|---|
+| ![Emberline](pixel-game-demo/docs/preview.gif) | ![TORCHLIGHT DEPTHS](torchlight-depths/docs/preview.gif) | ![The Little Prince, scene by scene](little-prince/docs/preview.gif) |
+
 ## Demos
 
 | Directory | Project | Category | Model & Tools | Date | Prompt | Process | Deliverable | Video |
@@ -41,7 +45,7 @@ open little-prince/index.html
 | Prompt | `PROMPT.md` | Verbatim first-turn prompt and provided reference assets; follow-up user messages go in the process log |
 | Process | `PROCESS.md` | Runtime environment (client version, model, skills used), human intervention (verbatim follow-ups, manual edits), key phases, and cost (duration, turns, tokens) |
 | Deliverable | Source code & `README.md` | Overview, how to run, project structure & asset pipeline, verification checks, and known limitations |
-| Video | `docs/demo.mp4` | ~1-minute showcase kept under 20 MB; include re-recording commands in `README.md` |
+| Video | `docs/demo.mp4`, `docs/preview.gif` | ~1-minute showcase kept under 20 MB, plus a 5–6 s GIF clip of it (under 5 MB) for the root README; include re-recording commands in `README.md` |
 
 - When comparing multiple models on the same prompt, place them under the same demo directory with one subdirectory per model.
 - Large or regenerable artifacts (raw captures, rendered frames, `node_modules`, engine import caches, build exports) stay out of Git: list them in the demo's `.gitignore` and document regeneration commands in `README.md`.
