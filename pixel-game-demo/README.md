@@ -12,7 +12,7 @@
 | prompt | [PROMPT.md](PROMPT.md) |
 | 过程 | [PROCESS.md](PROCESS.md)：MiniMax M4，约 4 小时 |
 | 产物 | 本工程，运行方式见下 |
-| 视频 | [docs/demo.mp4](docs/demo.mp4)：标题页、图鉴三个 tab、选图页，接着由自动玩家在森林图普通难度 3 倍速打完一局。剪出开局与第 1 波圣物三选一、第 10 波 Boss 蚀火之王与之后的三选一、第 19 波三选一与第 20 波 Boss 血月蚀王、结算界面，84 秒，960×600 |
+| 视频 | [docs/demo.mp4](docs/demo.mp4)：片头 4 秒是第 20 波 Boss 血月蚀王战，接着是标题页、图鉴三个 tab、选图页，再由自动玩家在森林图普通难度 3 倍速打完一局。剪出开局与第 1 波圣物三选一、第 10 波 Boss 蚀火之王与之后的三选一、第 19 波三选一与第 20 波 Boss 血月蚀王、结算界面，87.5 秒，960×600 |
 
 ## 运行
 
@@ -111,7 +111,7 @@ godot --path . -- --auto --uitest --shotdir=/tmp/shots   # 走一遍界面操作
 
 ### 重录演示视频
 
-`--demo` 是录视频用的模式，要和 `--auto` 一起用：先在标题页停 4 秒，依次翻过图鉴的「塔 / 敌人 / 圣物」三个 tab，再到选图页，然后由自动玩家开打。每波结束后，圣物三选一界面会先停约 2.6 秒，期间第一张卡片高亮，然后通过界面选中这张卡；结算界面保持 8 秒后退出。用 Godot 的 `--write-movie` 按固定帧率录下画面和声音，再用 FFmpeg 剪辑，按最近邻放大 2 倍。
+`--demo` 是录视频用的模式，要和 `--auto` 一起用：先在标题页停 4 秒，依次翻过图鉴的「塔 / 敌人 / 圣物」三个 tab，再到选图页，然后由自动玩家开打。每波结束后，圣物三选一界面会先停约 2.6 秒，期间第一张卡片高亮，然后通过界面选中这张卡；结算界面保持 8 秒后退出。用 Godot 的 `--write-movie` 按固定帧率录下画面和声音，再用 FFmpeg 剪辑，按最近邻放大 2 倍；最后从剪好的片子里截 4 秒第 20 波 Boss 战放到片头，让视频一开始就是战斗画面。
 
 ```bash
 mkdir -p /tmp/emberline
@@ -123,11 +123,17 @@ ffmpeg -i /tmp/emberline/full.avi -filter_complex "
 [0:v]trim=154:181,setpts=PTS-STARTPTS[v2];[0:a]atrim=154:181,asetpts=PTS-STARTPTS,afade=t=in:d=0.3,afade=t=out:st=26.6:d=0.4[a2];
 [0:v]trim=310:$D,setpts=PTS-STARTPTS[v3];[0:a]atrim=310:$D,asetpts=PTS-STARTPTS,afade=t=in:d=0.3,afade=t=out:st=$FO:d=1.2[a3];
 [v1][a1][v2][a2][v3][a3]concat=n=3:v=1:a=1[v][a];[v]scale=960:600:flags=neighbor,format=yuv420p[vo]" \
-  -map "[vo]" -map "[a]" -c:v libx264 -preset slow -tune animation -crf 26 -c:a aac -b:a 128k -movflags +faststart docs/demo.mp4
+  -map "[vo]" -map "[a]" -c:v libx264 -preset slow -tune animation -crf 26 -c:a aac -b:a 128k -movflags +faststart /tmp/emberline/body.mp4
+# 片头：截 64.5–68.5 秒的第 20 波 Boss 战放到最前，接缝处音频淡入淡出 0.2 秒
+ffmpeg -i /tmp/emberline/body.mp4 -filter_complex "
+[0:v]trim=64.5:68.5,setpts=PTS-STARTPTS[hv];[0:a]atrim=64.5:68.5,asetpts=PTS-STARTPTS,afade=t=out:st=3.8:d=0.2[ha];
+[0:v]setpts=PTS-STARTPTS[mv];[0:a]asetpts=PTS-STARTPTS,afade=t=in:d=0.2[ma];
+[hv][ha][mv][ma]concat=n=2:v=1:a=1[v][a]" \
+  -map "[v]" -map "[a]" -c:v libx264 -preset slow -tune animation -crf 26 -pix_fmt yuv420p -r 30 -c:a aac -b:a 128k -movflags +faststart docs/demo.mp4
 ```
 
 - 录制时会弹出 Godot 窗口，大约 1 分 40 秒后自动关闭；中途关掉窗口，录像就会断在那里。
-- 开头 27 秒（首页、图鉴、选图、开局、第 1 波三选一）每次都一样。后两段的剪辑点是按某一次录像抽帧选的。自动对局每次的过程不完全一样，几次实测分别在游戏内 751、791、802 秒结算，所以重录后要看画面重新选剪辑点。
+- 开头 27 秒（首页、图鉴、选图、开局、第 1 波三选一）每次都一样。后两段的剪辑点是按某一次录像抽帧选的。自动对局每次的过程不完全一样，几次实测分别在游戏内 751、791、802 秒结算，所以重录后要看画面重新选剪辑点，片头 Boss 战的截取点也一样。
 - `--shots` 只等结算这一个时刻。如果在结算前加了游戏内时间点，而对局已经提前结束，录制就不会停。
 
 ## 素材与授权
