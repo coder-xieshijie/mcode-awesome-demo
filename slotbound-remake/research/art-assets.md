@@ -46,7 +46,7 @@ DCSS 的玩家目录是裸体基底加装备层，不能直接当单位用。包
 | 包 | 许可 | 页面写明的内容 | 拿不到的原因 |
 |---|---|---|---|
 | Ninja Adventure（Pixel-Boy & AAA） | CC0 | 50+ 带动画角色和头像、30+ 带动画怪物、9 个 Boss、60+ 道具、地块、100+ 音效、37 首音乐、UI、30+ 特效、2 款字体 | itch 的文件直链接口对脚本返回 invalid key，要浏览器手动下载 |
-| 0x72 DungeonTileset II v1.7 | 素材 CC0，代码 MIT | 第二代 16×16 地牢图块，重调了配色；第三方扩展包另有许可 | 同上 |
+| 0x72 DungeonTileset II v1.7 | 素材 CC0，代码 MIT | 页面标题是 16x16 DungeonTileset II，简介写「免费图块、带动画角色、武器等」，正文说重调了配色；第三方扩展包另有许可 | 同上 |
 | Pixel Frog Pixel Adventure 1 | CC0 | 平台跳跃的角色、物件、地块、道具，PNG | 同上 |
 | crawl/tiles（GitHub，Nov-2015） | CC0，要排除 TILES_UNDER_UNKNOWN_LICENSE.md 里列的图块 | 比 2010 版新的 32×32 图块，按目录分 | 可以用 GitHub raw 按需取，本轮没取 |
 
@@ -74,7 +74,7 @@ Ninja Adventure 的作者把 Godot 4 演示工程放在 GitHub（pixel-boy/Ninja
 |---|---|---|
 | 己方单位（六个职业、分支、觉醒） | Roguelike Characters 部件可以拼；Ninja Adventure 有带动画角色（未下载） | 16px 部件没有动画帧 |
 | 敌人 | Tiny Dungeon 约 8 个；DCSS 547 个；Ninja Adventure 30+ 怪物和 9 个 Boss（未下载） | — |
-| 老虎机符号（剑、弓、法杖、盾等） | Roguelike Characters、Tiny Dungeon、DCSS 物品 | 马、帽子这类要逐个核对文件名 |
+| 老虎机符号（剑、弓、法杖、盾、帽子） | DCSS 物品里有剑 16、弓 6、杖 26、盾 7、巫师帽 2、头盔 4；Roguelike Characters 和 Tiny Dungeon 也有武器和盾 | 马没有现成的 |
 | 道具、核心、印记图标 | DCSS 物品 645 个 | 数量够，具体对应要挑 |
 | 界面 | Pixel UI Pack、Fantasy UI Borders | 老虎机柜体、转轴、拉杆没有现成的 |
 | 战场背景 | 只有俯视地块 | 侧视的森林、洞穴、沙漠背景要自己画或用代码生成 |
@@ -84,7 +84,7 @@ Ninja Adventure 的作者把 Godot 4 演示工程放在 GitHub（pixel-boy/Ninja
 
 ## 风格和网格
 
-Kenney、0x72、Ninja Adventure 是 16px，DCSS 是 32px，混用会花。先定一个基准网格再挑素材。原作战场上的单位比 16px 部件大，32px 的 DCSS 更接近原作比例，但 DCSS 缺现成的单位。
+Kenney 是 16px（包内说明），0x72 和 Ninja Adventure 的页面标签写 16x16，DCSS 是 32px，混用会花。先定一个基准网格再挑素材。原作战场上的单位比 16px 部件大，32px 的 DCSS 更接近原作比例，但 DCSS 缺现成的单位。
 
 ## 复用时的规矩
 
