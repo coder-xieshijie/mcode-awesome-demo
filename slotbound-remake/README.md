@@ -13,7 +13,7 @@
 
 ## 现状
 
-- 调研：第一轮已完成（Steam 商店数据、33 条官方公告、4 张官方截图），见 [research/](research/README.md)。
+- 调研：机制第一轮（Steam 商店数据、33 条官方公告、4 张官方截图）和美术素材调研已完成，见 [research/](research/README.md)。
 - 开发：未开始，技术栈待定，见 [dev/](dev/README.md)。
 
 ## 目录
