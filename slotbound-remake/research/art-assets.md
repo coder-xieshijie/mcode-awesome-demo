@@ -47,10 +47,17 @@ Ninja Adventure 的 README 写明 CC0、署名不是必须。DCSS 的玩家目�
 
 | 包 | 许可 | 页面写明的内容 | 拿不到的原因 |
 |---|---|---|---|
-| Pixel Frog Pixel Adventure 1 | CC0 | 平台跳跃的角色、物件、地块、道具，PNG | itch 包，要用浏览器下载；本轮没下 |
-| crawl/tiles（GitHub，Nov-2015） | CC0，要排除 TILES_UNDER_UNKNOWN_LICENSE.md 里列的图块 | 比 2010 版新的 32×32 图块，按目录分 | 可以用 GitHub raw 按需取，本轮没取 |
+| Pixel Frog Pixel Adventure 1/2 | CC0（itch 页面） | 平台跳跃的角色、物件、地块、道具，PNG | itch 包，没拿到：内置浏览器的下载页弹窗是空白；系统浏览器的新窗口落到别的桌面空间；OpenGameArt 上的同名包标 CC-BY 4.0，和 itch 页面冲突 |
 
 Ninja Adventure 的作者把 Godot 4 演示工程放在 GitHub（pixel-boy/NinjaAdventure），里面只有 5 个角色精灵文件，不是完整包。
+
+## 第三轮补充下载
+
+| 包 | 许可 | 体积 | 用途 |
+|---|---|---|---|
+| crawl/tiles（GitHub，Nov-2015） | CC0，要排除 TILES_UNDER_UNKNOWN_LICENSE.md 里列的图块 | 整包 4.8 MB，解包 17 MB | 符号图标用了 long_sword1、longbow1、staff00、shield1、hat1 |
+| Kenney Input Prompts Pixel | CC0 | 327 KB | 键位提示图块；本作没用到 |
+| Kenney UI Pack RPG Expansion | CC0 | 214 KB | 纸面风格界面；本作没用到 |
 
 ## 排除
 

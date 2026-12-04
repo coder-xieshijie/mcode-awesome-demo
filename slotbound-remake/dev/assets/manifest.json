@@ -1,0 +1,346 @@
+{
+ "actors": {
+  "warrior": {
+   "file": "actors/warrior.png",
+   "face": "actors/warrior_face.png",
+   "w": 16,
+   "h": 16,
+   "cols": 4,
+   "rows": 7,
+   "src": "Knight"
+  },
+  "archer": {
+   "file": "actors/archer.png",
+   "face": "actors/archer_face.png",
+   "w": 16,
+   "h": 16,
+   "cols": 4,
+   "rows": 7,
+   "src": "Hunter"
+  },
+  "mage": {
+   "file": "actors/mage.png",
+   "face": "actors/mage_face.png",
+   "w": 16,
+   "h": 16,
+   "cols": 4,
+   "rows": 7,
+   "src": "NinjaMageBlack"
+  },
+  "guardian": {
+   "file": "actors/guardian.png",
+   "face": "actors/guardian_face.png",
+   "w": 16,
+   "h": 16,
+   "cols": 4,
+   "rows": 7,
+   "src": "KnightGold"
+  },
+  "cavalry": {
+   "file": "actors/cavalry.png",
+   "face": "actors/cavalry_face.png",
+   "w": 16,
+   "h": 16,
+   "cols": 4,
+   "rows": 7,
+   "src": "Samurai"
+  },
+  "healer": {
+   "file": "actors/healer.png",
+   "face": "actors/healer_face.png",
+   "w": 16,
+   "h": 16,
+   "cols": 4,
+   "rows": 7,
+   "src": "Monk"
+  }
+ },
+ "monsters": {
+  "slime": {
+   "file": "monsters/slime.png",
+   "face": "monsters/slime_face.png",
+   "w": 16,
+   "h": 16,
+   "cols": 4,
+   "rows": 4,
+   "src": "Slime"
+  },
+  "slime2": {
+   "file": "monsters/slime2.png",
+   "face": "monsters/slime2_face.png",
+   "w": 16,
+   "h": 16,
+   "cols": 4,
+   "rows": 4,
+   "src": "Slime2"
+  },
+  "slime3": {
+   "file": "monsters/slime3.png",
+   "face": "monsters/slime3_face.png",
+   "w": 16,
+   "h": 16,
+   "cols": 4,
+   "rows": 4,
+   "src": "Slime3"
+  },
+  "skull": {
+   "file": "monsters/skull.png",
+   "face": "monsters/skull_face.png",
+   "w": 16,
+   "h": 16,
+   "cols": 4,
+   "rows": 4,
+   "src": "Skull"
+  },
+  "cyclope": {
+   "file": "monsters/cyclope.png",
+   "face": "monsters/cyclope_face.png",
+   "w": 16,
+   "h": 16,
+   "cols": 4,
+   "rows": 4,
+   "src": "Cyclope"
+  },
+  "bluebat": {
+   "file": "monsters/bluebat.png",
+   "face": "monsters/bluebat_face.png",
+   "w": 16,
+   "h": 16,
+   "cols": 4,
+   "rows": 4,
+   "src": "BlueBat"
+  },
+  "mushroom": {
+   "file": "monsters/mushroom.png",
+   "face": "monsters/mushroom_face.png",
+   "w": 16,
+   "h": 16,
+   "cols": 4,
+   "rows": 4,
+   "src": "Mushroom"
+  },
+  "eye": {
+   "file": "monsters/eye.png",
+   "face": "monsters/eye_face.png",
+   "w": 16,
+   "h": 16,
+   "cols": 4,
+   "rows": 4,
+   "src": "Eye"
+  },
+  "larva": {
+   "file": "monsters/larva.png",
+   "face": "monsters/larva_face.png",
+   "w": 16,
+   "h": 16,
+   "cols": 4,
+   "rows": 4,
+   "src": "Larva"
+  },
+  "snake": {
+   "file": "monsters/snake.png",
+   "face": "monsters/snake_face.png",
+   "w": 16,
+   "h": 16,
+   "cols": 4,
+   "rows": 4,
+   "src": "Snake"
+  },
+  "dragon": {
+   "file": "monsters/dragon.png",
+   "face": "monsters/dragon_face.png",
+   "w": 16,
+   "h": 16,
+   "cols": 4,
+   "rows": 4,
+   "src": "Dragon"
+  },
+  "bear": {
+   "file": "monsters/bear.png",
+   "face": "monsters/bear_face.png",
+   "w": 16,
+   "h": 16,
+   "cols": 4,
+   "rows": 4,
+   "src": "Bear"
+  },
+  "beast": {
+   "file": "monsters/beast.png",
+   "face": "monsters/beast_face.png",
+   "w": 16,
+   "h": 16,
+   "cols": 4,
+   "rows": 4,
+   "src": "Beast"
+  },
+  "kappagreen": {
+   "file": "monsters/kappagreen.png",
+   "face": "monsters/kappagreen_face.png",
+   "w": 16,
+   "h": 16,
+   "cols": 4,
+   "rows": 4,
+   "src": "KappaGreen"
+  },
+  "lanterngreen": {
+   "file": "monsters/lanterngreen.png",
+   "face": "monsters/lanterngreen_face.png",
+   "w": 16,
+   "h": 16,
+   "cols": 4,
+   "rows": 4,
+   "src": "LanternGreen"
+  }
+ },
+ "bosses": {
+  "giantslime": {
+   "file": "bosses/giantslime.png",
+   "face": "bosses/giantslime_face.png",
+   "w": 62,
+   "h": 52,
+   "cols": 5,
+   "rows": 1,
+   "src": "GiantSlime"
+  },
+  "samurai": {
+   "file": "bosses/samurai.png",
+   "face": "bosses/samurai_face.png",
+   "w": 48,
+   "h": 48,
+   "cols": 12,
+   "rows": 1,
+   "src": "GiantRedSamurai"
+  },
+  "tengu": {
+   "file": "bosses/tengu.png",
+   "face": "bosses/tengu_face.png",
+   "w": 82,
+   "h": 82,
+   "cols": 6,
+   "rows": 1,
+   "src": "TenguRed"
+  },
+  "squid": {
+   "file": "bosses/squid.png",
+   "face": "bosses/squid_face.png",
+   "w": 76,
+   "h": 79,
+   "cols": 4,
+   "rows": 1,
+   "src": "SquidRed"
+  },
+  "cyclop": {
+   "file": "bosses/cyclop.png",
+   "face": "bosses/cyclop_face.png",
+   "w": 50,
+   "h": 50,
+   "cols": 5,
+   "rows": 1,
+   "src": "DemonCyclop"
+  }
+ },
+ "fx": {
+  "explosion": {
+   "file": "fx/explosion.png",
+   "w": 40,
+   "h": 40,
+   "cols": 9,
+   "rows": 1
+  },
+  "aura": {
+   "file": "fx/aura.png",
+   "w": 25,
+   "h": 24,
+   "cols": 5,
+   "rows": 1
+  },
+  "circle": {
+   "file": "fx/circle.png",
+   "w": 32,
+   "h": 32,
+   "cols": 4,
+   "rows": 1
+  },
+  "spark": {
+   "file": "fx/spark.png",
+   "w": 30,
+   "h": 35,
+   "cols": 9,
+   "rows": 1
+  },
+  "cut": {
+   "file": "fx/cut.png",
+   "w": 32,
+   "h": 32,
+   "cols": 4,
+   "rows": 1
+  },
+  "fireball": {
+   "file": "fx/fireball.png",
+   "w": 16,
+   "h": 16,
+   "cols": 4,
+   "rows": 1
+  },
+  "energyball": {
+   "file": "fx/energyball.png",
+   "w": 16,
+   "h": 16,
+   "cols": 4,
+   "rows": 1
+  },
+  "arrow": {
+   "file": "fx/arrow.png",
+   "w": 13,
+   "h": 5,
+   "cols": 1,
+   "rows": 1
+  }
+ },
+ "symbols": [
+  "sword",
+  "bow",
+  "wand",
+  "shield",
+  "horse",
+  "hat",
+  "joker"
+ ],
+ "items": [
+  "hourglass",
+  "dice",
+  "gem",
+  "clover",
+  "moon",
+  "upgrade",
+  "alchemy",
+  "bargold",
+  "sun",
+  "vision",
+  "coin"
+ ],
+ "audio": {
+  "music": [
+   "battle",
+   "boss",
+   "title",
+   "victory"
+  ],
+  "sfx": [
+   "accept",
+   "alert",
+   "bonus",
+   "cancel",
+   "explosion",
+   "fireball",
+   "heal",
+   "hit2",
+   "impact",
+   "launch",
+   "magic",
+   "slash",
+   "sword",
+   "whoosh"
+  ]
+ }
+}

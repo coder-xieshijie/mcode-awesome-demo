@@ -1,5 +1,5 @@
 # 开发
 
-尚未开始。技术栈待定（Godot 4.7 或单 HTML 网页），定了再在这里建工程。
+Godot 4.7 工程。运行方式、操作和验证见上一级的 [README.md](../README.md)，规则来源和自定部分见 [DESIGN.md](DESIGN.md)。
 
-动手前先读 [../research/](../research/README.md)：已核对的事实和待核实清单是分开的，数值以实机核对为准。
+素材由 `tools/prep_assets.py` 从 `../research/raw/art/` 的缓存拷进来，缓存不入库；重跑前先按 [../research/art-assets.md](../research/art-assets.md) 把包下齐。
