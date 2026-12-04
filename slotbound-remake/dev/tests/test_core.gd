@@ -63,6 +63,42 @@ func _initialize() -> void:
 		guard += 1
 	_check(lone.result() == "lose", "Boss 波没有单位算失败")
 
+	print("== 输入路径")
+	var b: Control = load("res://scripts/game/battle.gd").new()
+	root.add_child(b)
+	b.pick_draft(0)
+	b.cores.clear()
+	_check(b.phase == 0, "选完开局核心进入准备阶段")
+	var g0: int = b.gold
+	var grid0 := str(b.slot.grid)
+	b.nudge(0)
+	_check(b.gold == g0 - 5 and str(b.slot.grid) != grid0, "微调扣 5 金币并改变盘面")
+	b.units.clear()
+	var u1 := Data.make_unit("sword", 0, 1, 0.0)
+	var u2 := Data.make_unit("sword", 0, 1, 0.0)
+	u1["id"] = 9001
+	u2["id"] = 9002
+	b.units.append(u1)
+	b.units.append(u2)
+	b.absorb(u1, u2)
+	_check(b.units.size() == 1 and b.units[0]["star"] == 2, "同职业吸收后升星")
+	b.units.clear()
+	var u3 := Data.make_unit("bow", 0, 1, 0.0)
+	var u4 := Data.make_unit("hat", 0, 1, 0.0)
+	u3["id"] = 9003
+	u4["id"] = 9004
+	b.units.append(u3)
+	b.units.append(u4)
+	b.absorb(u3, u4)
+	_check(b.units.size() == 1 and b.units[0]["bonus"] > 0.0, "不同职业吸收后加属性")
+	b.items.append("trick_cube")
+	var grid1 := str(b.slot.grid)
+	b.use_cube(0, 0)
+	var grid2 := str(b.slot.grid)
+	b.use_cube(0, 0)
+	_check(grid2 != grid1 and str(b.slot.grid) == grid2 and b.cube_used, "魔方旋转 2×2，每波只能用一次")
+	b.queue_free()
+
 	print("== 自动对局")
 	var wins := 0
 	var seeds := [1, 2, 3, 4, 5, 6, 7, 8]

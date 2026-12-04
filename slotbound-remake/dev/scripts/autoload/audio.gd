@@ -19,7 +19,7 @@ func _ready() -> void:
 
 
 func music(key: String) -> void:
-	if key == _cur:
+	if key == _cur or _music == null:
 		return
 	_cur = key
 	if key == "":
@@ -30,7 +30,7 @@ func music(key: String) -> void:
 
 
 func sfx(key: String, volume_db: float = -8.0) -> void:
-	if muted:
+	if muted or _sfx.is_empty():
 		return
 	var path := "res://assets/audio/sfx/%s.wav" % key
 	if not ResourceLoader.exists(path):
