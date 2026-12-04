@@ -15,6 +15,7 @@
 | [`pixel-game-demo`](pixel-game-demo/README.md) | 余烬防线 Emberline | 2D 像素塔防 | MiniMax M4，Godot 4.7、Node.js（pixelfx） | 2026-11-30 | [PROMPT.md](pixel-game-demo/PROMPT.md) | [PROCESS.md](pixel-game-demo/PROCESS.md) · 约 4 小时 | [README](pixel-game-demo/README.md) | [demo.mp4](pixel-game-demo/docs/demo.mp4) |
 | [`torchlight-depths`](torchlight-depths/README.md) | 火把地牢 TORCHLIGHT DEPTHS | 自动游玩的 3D 等距地牢探索（单 HTML） | MiniMax M4，three.js r187（内联）、Web Audio | 2026-12-02 | [PROMPT.md](torchlight-depths/PROMPT.md)（原题：Loktar） | [PROCESS.md](torchlight-depths/PROCESS.md) · 约 3 小时 | [index.html](torchlight-depths/index.html) · [线上版](https://itb5cu1qdcmzt.space.mcode.cn/) | [demo.mp4](torchlight-depths/docs/demo.mp4) |
 | [`little-prince`](little-prince/README.md) | 小王子 The Little Prince, scene by scene | 孔版印刷风格交互插画（单 HTML） | MiniMax M4，Canvas 2D（零依赖） | 2026-12-02 | [PROMPT.md](little-prince/PROMPT.md) · [refs](little-prince/refs/) | [PROCESS.md](little-prince/PROCESS.md) · 约 3 小时 | [index.html](little-prince/index.html) · [线上版](https://q9fu4jdzqb9oc.space.mcode.cn/) | [demo.mp4](little-prince/docs/demo.mp4) |
+| [`slotbound-remake`](slotbound-remake/README.md) | 转运军团 Slotbound 复刻 | 调研与开发中 | 待定 | 2026-12-04 | [PROMPT.md](slotbound-remake/PROMPT.md) | [PROCESS.md](slotbound-remake/PROCESS.md) | 未记录 | 未记录 |
 
 ## 快速演示
 
@@ -33,6 +34,8 @@ open torchlight-depths/index.html
 # 小王子交互插画：演示视频 / 浏览器直接打开
 open little-prince/docs/demo.mp4
 open little-prince/index.html
+
+# 转运军团复刻：调研与开发中，暂无可运行产物
 ```
 
 ## 约定

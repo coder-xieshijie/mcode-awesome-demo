@@ -15,6 +15,7 @@ A curated showcase of demos built with MiniMax Code (MCode). Each subdirectory i
 | [`pixel-game-demo`](pixel-game-demo/README.md) | Emberline | 2D Pixel Tower Defense | MiniMax M4; Godot 4.7, Node.js (pixelfx) | 2026-11-30 | [PROMPT.md](pixel-game-demo/PROMPT.md) | [PROCESS.md](pixel-game-demo/PROCESS.md) · ~4 h | [README](pixel-game-demo/README.md) | [demo.mp4](pixel-game-demo/docs/demo.mp4) |
 | [`torchlight-depths`](torchlight-depths/README.md) | TORCHLIGHT DEPTHS | Self-Playing 3D Isometric Dungeon Explorer (Single HTML) | MiniMax M4; three.js r187 (inlined), Web Audio | 2026-12-02 | [PROMPT.md](torchlight-depths/PROMPT.md) (by Loktar) | [PROCESS.md](torchlight-depths/PROCESS.md) · ~3 h | [index.html](torchlight-depths/index.html) · [Live](https://itb5cu1qdcmzt.space.mcode.cn/) | [demo.mp4](torchlight-depths/docs/demo.mp4) |
 | [`little-prince`](little-prince/README.md) | The Little Prince, scene by scene | Risograph-Style Interactive Illustration (Single HTML) | MiniMax M4; Canvas 2D (zero dependencies) | 2026-12-02 | [PROMPT.md](little-prince/PROMPT.md) · [refs](little-prince/refs/) | [PROCESS.md](little-prince/PROCESS.md) · ~3 h | [index.html](little-prince/index.html) · [Live](https://q9fu4jdzqb9oc.space.mcode.cn/) | [demo.mp4](little-prince/docs/demo.mp4) |
+| [`slotbound-remake`](slotbound-remake/README.md) | Slotbound Remake | Research & development in progress | TBD | 2026-12-04 | [PROMPT.md](slotbound-remake/PROMPT.md) | [PROCESS.md](slotbound-remake/PROCESS.md) | Unrecorded | Unrecorded |
 
 ## Quick Start
 
@@ -33,6 +34,8 @@ open torchlight-depths/index.html
 # The Little Prince, scene by scene: demo video / open directly in browser
 open little-prince/docs/demo.mp4
 open little-prince/index.html
+
+# Slotbound Remake: research & development in progress, nothing to run yet
 ```
 
 ## Conventions
