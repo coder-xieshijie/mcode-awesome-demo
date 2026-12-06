@@ -4,9 +4,9 @@
 
 A curated showcase of demos built with MiniMax Code (MCode). Each subdirectory is a self-contained case study that records four artifacts: the original prompt, execution process, runnable deliverable, and demo video—designed for live demos, screen recordings, and side-by-side review.
 
-| [Emberline](pixel-game-demo/README.md) | [TORCHLIGHT DEPTHS](torchlight-depths/README.md) | [The Little Prince, scene by scene](little-prince/README.md) | [Slotbound Remake](slotbound-remake/README.md) |
-|---|---|---|---|
-| ![Emberline](pixel-game-demo/docs/preview.gif) | ![TORCHLIGHT DEPTHS](torchlight-depths/docs/preview.gif) | ![The Little Prince, scene by scene](little-prince/docs/preview.gif) | ![Slotbound Remake](slotbound-remake/docs/preview.gif) |
+| [Emberline](pixel-game-demo/README.md) | [TORCHLIGHT DEPTHS](torchlight-depths/README.md) | [The Little Prince, scene by scene](little-prince/README.md) | [Slotbound Remake](slotbound-remake/README.md) | [Grape Bunch](grape-blender/README.md) |
+|---|---|---|---|---|
+| ![Emberline](pixel-game-demo/docs/preview.gif) | ![TORCHLIGHT DEPTHS](torchlight-depths/docs/preview.gif) | ![The Little Prince, scene by scene](little-prince/docs/preview.gif) | ![Slotbound Remake](slotbound-remake/docs/preview.gif) | ![Grape Bunch](grape-blender/docs/preview.gif) |
 
 ## Demos
 
@@ -16,6 +16,7 @@ A curated showcase of demos built with MiniMax Code (MCode). Each subdirectory i
 | [`torchlight-depths`](torchlight-depths/README.md) | TORCHLIGHT DEPTHS | Self-Playing 3D Isometric Dungeon Explorer (Single HTML) | MiniMax M4; three.js r187 (inlined), Web Audio | 2026-12-02 | [PROMPT.md](torchlight-depths/PROMPT.md) (by Loktar) | [PROCESS.md](torchlight-depths/PROCESS.md) · ~3 h | [index.html](torchlight-depths/index.html) · [Live](https://itb5cu1qdcmzt.space.mcode.cn/) | [demo.mp4](torchlight-depths/docs/demo.mp4) |
 | [`little-prince`](little-prince/README.md) | The Little Prince, scene by scene | Risograph-Style Interactive Illustration (Single HTML) | MiniMax M4; Canvas 2D (zero dependencies) | 2026-12-02 | [PROMPT.md](little-prince/PROMPT.md) · [refs](little-prince/refs/) | [PROCESS.md](little-prince/PROCESS.md) · ~3 h | [index.html](little-prince/index.html) · [Live](https://q9fu4jdzqb9oc.space.mcode.cn/) | [demo.mp4](little-prince/docs/demo.mp4) |
 | [`slotbound-remake`](slotbound-remake/README.md) | Slotbound Remake | 3×3 Slot Summon + Auto-Battle (Godot 4.7) | MiniMax M4; Godot 4.7.2 | 2026-12-04 | [PROMPT.md](slotbound-remake/PROMPT.md) | [PROCESS.md](slotbound-remake/PROCESS.md) · ~1.5 h | [dev/](slotbound-remake/dev/) | [demo.mp4](slotbound-remake/docs/demo.mp4) |
+| [`grape-blender`](grape-blender/README.md) | Grape Bunch | Blender Modeling from a Video Tutorial | MiniMax M4; Blender 5.2.1 (bpy), ffmpeg, Pillow | 2026-12-06 | [PROMPT.md](grape-blender/PROMPT.md) | [PROCESS.md](grape-blender/PROCESS.md) · ~2.5 h | [README](grape-blender/README.md) · [grape.blend](grape-blender/grape.blend) | [demo.mp4](grape-blender/docs/demo.mp4) |
 
 ## Quick Start
 
@@ -38,6 +39,10 @@ open little-prince/index.html
 # Slotbound Remake: demo video / run the game (requires Godot 4.7 on PATH)
 open slotbound-remake/docs/demo.mp4
 (cd slotbound-remake && ./run.sh)
+
+# Grape Bunch: demo video / open the .blend (requires Blender 5.2)
+open grape-blender/docs/demo.mp4
+open grape-blender/grape.blend
 ```
 
 ## Conventions
@@ -64,4 +69,5 @@ Code and documentation in this repository are released under the [MIT License](L
 - `pixel-game-demo/assets/fx/`: sprite sheets exported from [patch-gg/pixelfx](https://github.com/patch-gg/pixelfx) (MIT); see the license and notice files in that directory.
 - `little-prince/refs/The Little Prince - Jeff Mcneill.txt`: English translation by Jeff McNeill (CC BY-NC-ND 4.0).
 - Prompts written by others keep their authors' rights; each `PROMPT.md` credits its source.
+- `grape-blender/grape.blend` packs Blender's bundled `sunset.exr` studio light (CC0, from Poly Haven) as the world lighting.
 - `slotbound-remake/dev/assets/`: sprites, tiles, UI, effects, music and sound effects from [Ninja Adventure](https://pixel-boy.itch.io/ninja-adventure-asset-pack) (CC0); the slot lever and heart icon from [0x72 DungeonTileset II](https://0x72.itch.io/dungeontileset-ii) (CC0); symbol icons from [Dungeon Crawl Stone Soup tiles](https://github.com/crawl/tiles) (CC0); one UI sound from [Kenney Interface Sounds](https://kenney.nl/assets/interface-sounds) (CC0); Fusion Pixel 12px font (OFL), copied from `pixel-game-demo/assets/fonts/`. The joker symbol is original. License files are in `slotbound-remake/dev/assets/licenses/`.
