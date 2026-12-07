@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>葡萄 · three.js</title>
+<link rel="icon" href="data:,">
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #ece6f1; color: #3a2a35;
+    font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif; }
+  canvas { display: block; width: 100vw; height: 100vh; touch-action: none; }
+  #title { position: fixed; left: 28px; top: 22px; font-size: 22px; font-weight: 600; letter-spacing: .04em; }
+  #title span { font-size: 13px; font-weight: 400; opacity: .55; margin-left: 10px; letter-spacing: 0; }
+  #hint { position: fixed; left: 28px; top: 56px; font-size: 13px; opacity: .55; }
+  #panel { position: fixed; left: 50%; bottom: 26px; transform: translateX(-50%); display: flex; align-items: center;
+    gap: 14px; padding: 9px 16px; border-radius: 30px; background: rgba(255, 255, 255, .74);
+    -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); box-shadow: 0 8px 30px rgba(80, 40, 70, .16);
+    font-size: 14px; white-space: nowrap; }
+  #panel button { border: 0; border-radius: 18px; padding: 7px 14px; font: inherit; color: #fff; background: #b03a5c;
+    cursor: pointer; }
+  #panel button.ghost { color: #3a2a35; background: rgba(58, 42, 53, .1); }
+  #panel input[type=range] { width: 220px; accent-color: #b03a5c; }
+  #frame { min-width: 62px; font-variant-numeric: tabular-nums; opacity: .7; }
+  #panel label { display: flex; align-items: center; gap: 5px; cursor: pointer; }
+  #panel input[type=checkbox] { accent-color: #b03a5c; }
+  #loading { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 15px;
+    opacity: .6; pointer-events: none; }
+  #caption { position: fixed; left: 50%; bottom: 92px; transform: translateX(-50%); padding: 8px 18px; border-radius: 20px;
+    background: rgba(30, 22, 30, .72); color: #fff; font-size: 18px; display: none; white-space: nowrap; }
+</style>
+<script type="importmap">
+{ "imports": { "three": "./vendor/three/build/three.module.js", "three/addons/": "./vendor/three/examples/jsm/" } }
+</script>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="title">葡萄<span>three.js r187 · 贴图由 Blender 烘焙</span></div>
+<div id="hint">拖动旋转 · 滚轮缩放 · 点击葡萄摘下</div>
+<div id="caption"></div>
+<div id="panel">
+  <button id="play">重放下落</button>
+  <input id="time" type="range" min="0" max="88" step="0.1" value="88">
+  <span id="frame">88 / 88</span>
+  <label><input id="cup" type="checkbox"> 杯托透视</label>
+  <label><input id="spin" type="checkbox" checked> 自动旋转</label>
+  <button id="reset" class="ghost">复原</button>
+</div>
+<div id="loading">加载中…</div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
