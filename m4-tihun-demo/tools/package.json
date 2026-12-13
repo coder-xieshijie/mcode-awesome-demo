@@ -1,0 +1,8 @@
+{
+  "name": "m4-tihun-demo-tools",
+  "private": true,
+  "description": "Headless-Chrome capture tooling for the pelican film",
+  "dependencies": {
+    "playwright-core": "1.65.0"
+  }
+}

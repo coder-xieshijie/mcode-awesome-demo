@@ -1,0 +1,31 @@
+// 实时播放探测：正常打开页面，点击播放，采样帧数、影片时间与音频状态
+const { chromium } = require('playwright-core');
+const path = require('path');
+(async () => {
+  const browser = await chromium.launch({ channel: 'chrome', headless: true });
+  const page = await browser.newPage({ viewport: { width: 1280, height: 720 }, deviceScaleFactor: 1 });
+  const logs = [];
+  page.on('console', m => { if (m.type() === 'error' || m.type() === 'warning') logs.push(m.type() + ': ' + m.text()); });
+  page.on('pageerror', e => logs.push('pageerror: ' + (e.stack || e)));
+  const t0 = Date.now();
+  await page.goto('file://' + path.resolve(__dirname, '..', 'index.html'));
+  await page.waitForFunction('window.__film && window.__film.ready', null, { timeout: 120000 });
+  const bakeMs = Date.now() - t0;
+  const uiText = await page.evaluate(() => document.getElementById('msg').textContent);
+  await page.click('#card');
+  const snap = () => page.evaluate(() => ({ t: +filmT.toFixed(3), frames: frameCount, audio: window.FilmAudio.running(), state: window.FilmAudio.ctx && window.FilmAudio.ctx.state, ctxTime: window.FilmAudio.ctx && +window.FilmAudio.ctx.currentTime.toFixed(3), playing }));
+  const s0 = await snap();
+  await page.waitForTimeout(4000);
+  const s1 = await snap();
+  await page.waitForTimeout(4000);
+  const s2 = await snap();
+  await page.keyboard.press('ArrowRight');
+  await page.waitForTimeout(300);
+  const s3 = await snap();
+  await page.keyboard.press('Space');
+  await page.waitForTimeout(300);
+  const s4 = await snap();
+  const errs = await page.evaluate(() => window.__film.errors.slice());
+  console.log(JSON.stringify({ bakeMs, uiText, s0, s1, s2, s3, s4, fps: +((s2.frames - s1.frames) / (s2.t - s1.t)).toFixed(1), logs, errs }));
+  await browser.close();
+})().catch(e => { console.error('FAILED', e); process.exit(1); });

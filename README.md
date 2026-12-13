@@ -4,9 +4,9 @@
 
 A curated showcase of demos built with MiniMax Code (MCode). Each subdirectory is a self-contained case study that records four artifacts: the original prompt, execution process, runnable deliverable, and demo video—designed for live demos, screen recordings, and side-by-side review.
 
-| [Emberline](pixel-game-demo/README.md) | [TORCHLIGHT DEPTHS](torchlight-depths/README.md) | [The Little Prince, scene by scene](little-prince/README.md) | [Slotbound Remake](slotbound-remake/README.md) | [Grape Bunch](grape-blender/README.md) | [Sky City](sky-city-blender/README.md) | [Grape Bunch · three.js](grape-threejs/README.md) | [M4 Mascot Live2D](nanobanana-live2d/README.md) | [Mario · First Person](ds-m4-malia-demo/README.md) | [Twenty Styles · One Pelican](ds-tihun-demo/README.md) | [Last Light](m4-light-demo/README.md) |
-|---|---|---|---|---|---|---|---|---|---|---|
-| ![Emberline](pixel-game-demo/docs/preview.gif) | ![TORCHLIGHT DEPTHS](torchlight-depths/docs/preview.gif) | ![The Little Prince, scene by scene](little-prince/docs/preview.gif) | ![Slotbound Remake](slotbound-remake/docs/preview.gif) | ![Grape Bunch](grape-blender/docs/preview.gif) | ![Sky City](sky-city-blender/docs/preview.gif) | ![Grape Bunch · three.js](grape-threejs/docs/preview.gif) | ![M4 Mascot Live2D](nanobanana-live2d/docs/preview.gif) | ![Mario · First Person](ds-m4-malia-demo/docs/preview.gif) | ![Twenty Styles · One Pelican](ds-tihun-demo/docs/preview.gif) | ![Last Light](m4-light-demo/docs/preview.gif) |
+| [Emberline](pixel-game-demo/README.md) | [TORCHLIGHT DEPTHS](torchlight-depths/README.md) | [The Little Prince, scene by scene](little-prince/README.md) | [Slotbound Remake](slotbound-remake/README.md) | [Grape Bunch](grape-blender/README.md) | [Sky City](sky-city-blender/README.md) | [Grape Bunch · three.js](grape-threejs/README.md) | [M4 Mascot Live2D](nanobanana-live2d/README.md) | [Mario · First Person](ds-m4-malia-demo/README.md) | [Twenty Styles · One Pelican](ds-tihun-demo/README.md) | [Last Light](m4-light-demo/README.md) | [Pelican Ride · Twenty Paintings](m4-tihun-demo/README.md) |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| ![Emberline](pixel-game-demo/docs/preview.gif) | ![TORCHLIGHT DEPTHS](torchlight-depths/docs/preview.gif) | ![The Little Prince, scene by scene](little-prince/docs/preview.gif) | ![Slotbound Remake](slotbound-remake/docs/preview.gif) | ![Grape Bunch](grape-blender/docs/preview.gif) | ![Sky City](sky-city-blender/docs/preview.gif) | ![Grape Bunch · three.js](grape-threejs/docs/preview.gif) | ![M4 Mascot Live2D](nanobanana-live2d/docs/preview.gif) | ![Mario · First Person](ds-m4-malia-demo/docs/preview.gif) | ![Twenty Styles · One Pelican](ds-tihun-demo/docs/preview.gif) | ![Last Light](m4-light-demo/docs/preview.gif) | ![Pelican Ride · Twenty Paintings](m4-tihun-demo/docs/preview.gif) |
 
 ## Demos
 
@@ -24,6 +24,7 @@ A curated showcase of demos built with MiniMax Code (MCode). Each subdirectory i
 | [`ds-m4-malia-demo`](ds-m4-malia-demo/README.md) | Mario · First Person | First-Person 3D Platformer (Single HTML) | DeepSeek-Flash; three.js r187 (inlined), Web Audio, Playwright, ffmpeg | 2026-12-13 | [PROMPT.md](ds-m4-malia-demo/PROMPT.md) | [PROCESS.md](ds-m4-malia-demo/PROCESS.md) · ~1 h | [index.html](ds-m4-malia-demo/index.html) | [demo.mp4](ds-m4-malia-demo/docs/demo.mp4) |
 | [`ds4.1-malia-demo`](ds4.1-malia-demo/README.md) | MARIO 3D | First-Person 3D Mario Platformer (Single HTML) | DeepSeek v4.1 (DeepSeek-Flash); three.js r187 (inlined), Web Audio, Playwright, ffmpeg | 2026-12-13 | [PROMPT.md](ds4.1-malia-demo/PROMPT.md) | [PROCESS.md](ds4.1-malia-demo/PROCESS.md) · ~40 min | [index.html](ds4.1-malia-demo/index.html) | [demo.mp4](ds4.1-malia-demo/docs/demo.mp4) |
 | [`m4-light-demo`](m4-light-demo/README.md) | Last Light | Lighthouse Storm Game, Ukiyo-e Style (Single HTML) | MiniMax M4; three.js r187 (CDN), Playwright, ffmpeg | 2026-12-13 | [PROMPT.md](m4-light-demo/PROMPT.md) | [PROCESS.md](m4-light-demo/PROCESS.md) · ~1 h | [last-light.html](m4-light-demo/last-light.html) | [demo.mp4](m4-light-demo/docs/demo.mp4) |
+| [`m4-tihun-demo`](m4-tihun-demo/README.md) | Pelican Ride · Twenty Paintings | 20 Eras of Code-Generated Painting and Music, 60 s Film | MiniMax M4; p5.js 2.4, p5.brush 3.3, Web Audio, Playwright, ffmpeg | 2026-12-13 | [PROMPT.md](m4-tihun-demo/PROMPT.md) | [PROCESS.md](m4-tihun-demo/PROCESS.md) · ~1 h | [index.html](m4-tihun-demo/index.html) | [demo.mp4](m4-tihun-demo/docs/demo.mp4) |
 
 ## Quick Start
 
@@ -71,6 +72,10 @@ open ds4.1-malia-demo/index.html
 # Last Light: demo video / open directly in browser (needs network for three.js)
 open m4-light-demo/docs/demo.mp4
 open m4-light-demo/last-light.html
+
+# Pelican Ride: demo video / open directly in browser
+open m4-tihun-demo/docs/demo.mp4
+open m4-tihun-demo/index.html
 ```
 
 ## Conventions
@@ -103,3 +108,4 @@ Code and documentation in this repository are released under the [MIT License](L
 - `ds-m4-malia-demo/`: three.js r187 (MIT) inlined; every texture, model, sound effect and music loop is generated by the code in that directory. No Nintendo assets are used.
 - `slotbound-remake/dev/assets/`: sprites, tiles, UI, effects, music and sound effects from [Ninja Adventure](https://pixel-boy.itch.io/ninja-adventure-asset-pack) (CC0); the slot lever and heart icon from [0x72 DungeonTileset II](https://0x72.itch.io/dungeontileset-ii) (CC0); symbol icons from [Dungeon Crawl Stone Soup tiles](https://github.com/crawl/tiles) (CC0); one UI sound from [Kenney Interface Sounds](https://kenney.nl/assets/interface-sounds) (CC0); Fusion Pixel 12px font (OFL), copied from `pixel-game-demo/assets/fonts/`. The joker symbol is original. License files are in `slotbound-remake/dev/assets/licenses/`.
 - `m4-light-demo/`: three.js r187 (MIT) is loaded from a CDN at run time and is not included in the repository; every texture, model and effect is generated by the code in that directory.
+- `m4-tihun-demo/vendor/`: p5.js 2.4.0 (LGPL-2.1) and p5.brush 3.3.2 (MIT), with their license files alongside; every frame and all music are generated by the code in that directory, and there is no other third-party material.
