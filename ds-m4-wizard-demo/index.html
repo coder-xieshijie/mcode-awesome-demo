@@ -113,12 +113,15 @@
     }
   }
 
-  function limb(x0, y0, x1, y1, ca, cb) {      // 3 px sleeve: body + shaded side
-    line(x0, y0, x1, y1, ca);
+  function limb(x0, y0, x1, y1, ca, cb, hi) {  // 3 px sleeve, optional lit edge
     if (Math.abs(y1 - y0) >= Math.abs(x1 - x0)) {
+      if (hi) line(x0 - 1, y0, x1 - 1, y1, ROBE_LIGHT);
+      line(x0, y0, x1, y1, ca);
       line(x0 + 1, y0, x1 + 1, y1, ca);
       line(x0 + 2, y0, x1 + 2, y1, cb);
     } else {
+      if (hi) line(x0, y0 - 1, x1, y1 - 1, ROBE_LIGHT);
+      line(x0, y0, x1, y1, ca);
       line(x0, y0 + 1, x1, y1 + 1, ca);
       line(x0, y0 + 2, x1, y1 + 2, cb);
     }
@@ -219,7 +222,7 @@
      pixel grid at draw time.
      --------------------------------------------------------------------- */
   const P_SWAY = 0, P_TILT = 1, P_ARM = 2, P_STAFF = 3, P_CAST = 4, P_GLOW = 5;
-  const P = new Float32Array([0, 0, 0.12, -0.16, 0, 0.12]);   // current
+  const P = new Float32Array([0.1, 0.05, 0.12, -0.16, 0, 0.12]);  // current; = RECOVER end
   const PE = new Float32Array(6);                             // state entry
   const PT = new Float32Array(6);                             // target
 
@@ -356,7 +359,7 @@
     const cast = P[P_CAST];
     const rhx = CX + 9 + Math.round(cast * 5);
     const rhy = 71 + bob - Math.round(cast * 8);
-    limb(CX + 4, 66 + bob, rhx - 1, rhy - 1, ROBE_MID, ROBE_DARK);
+    limb(CX + 3, 66 + bob, rhx - 1, rhy - 1, ROBE_MID, ROBE_DARK, true);
     run(rhx - 1, rhx + 1, rhy - 1, GOLD);
     run(rhx - 1, rhx + 1, rhy, GOLD);
   }
@@ -587,7 +590,8 @@
     }
 
     const e = ease01(Math.min(1, stateTick / BLEND[state]));
-    for (let k = 0; k < 6; k++) P[k] = PE[k] + (PT[k] - PE[k]) * e;
+    if (e >= 1) { for (let k = 0; k < 6; k++) P[k] = PT[k]; }   // land exactly on the keyframe
+    else { for (let k = 0; k < 6; k++) P[k] = PE[k] + (PT[k] - PE[k]) * e; }
 
     if (state === ST_CHARGE) {
       sparkAcc += (6 + 18 * (stateTick / DUR[ST_CHARGE])) * dt;
@@ -706,9 +710,10 @@
   // deterministic frame export: ?t=3.25 renders the frame at 3.25 s and stops
   function resetAll() {
     tick = 0; stateTick = 0; state = ST_IDLE;
-    P[0] = 0; P[1] = 0; P[2] = 0.12; P[3] = -0.16; P[4] = 0; P[5] = 0.12;
+    P[0] = 0.1; P[1] = 0.05; P[2] = 0.12; P[3] = -0.16; P[4] = 0; P[5] = 0.12;
     for (let k = 0; k < 6; k++) { PE[k] = P[k]; PT[k] = P[k]; }
-    pBob = 0; sparkAcc = 0; flashT = 0; shakeT = 0;
+    pBob = -1;                        // the bob value tick 0 lands on (sin(0) is not > 0)
+    sparkAcc = 0; flashT = 0; shakeT = 0;
     pCur = 0;
     for (let i = 0; i < NP; i++) pLive[i] = 0;
     pjLive = 0;
