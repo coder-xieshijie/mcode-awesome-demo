@@ -1,0 +1,4 @@
+node_modules/
+docs/raw/
+.shots/
+package-lock.json
