@@ -1,0 +1,9 @@
+{
+  "private": true,
+  "description": "ds-m4-tihun-demo build & record tooling",
+  "dependencies": {
+    "p5": "2.4.0",
+    "p5.brush": "3.3.2",
+    "playwright-core": "1.65.0"
+  }
+}
