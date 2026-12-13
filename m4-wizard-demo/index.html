@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pixel Wizard</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #070a1c; overflow: hidden; }
+  canvas { position: fixed; left: 0; top: 0; display: block; image-rendering: crisp-edges; image-rendering: pixelated; }
+</style>
+</head>
+<body>
+<canvas id="screen"></canvas>
+<script>
+(function () {
+  'use strict';
+
+  /* ───────────────────────────── constants ───────────────────────────── */
+
+  const LW = 128, LH = 96;          // logical resolution: every draw lands on this grid
+  const BLEED = 2;                  // background margin, so the screen shake never shows an edge
+  const STEP = 1000 / 60;           // fixed 60 Hz update
+  const TAU = Math.PI * 2;
+  const WIZ_X = 34, FLOOR_Y = 80;   // wizard feet anchor and the floor line
+
+  /* ───────────────────────────── palette ─────────────────────────────
+     24 colours.  rect() only ever sets fillStyle from this table, so every
+     pixel on the logical canvas is one of them.                              */
+
+  const PAL = [
+    '#070a1c', '#0e1233', '#181a4e', '#27246b',            // night sky
+    '#f6eecb', '#cdbb8c',                                  // moon
+    '#171425', '#262238', '#3d3857',                       // stone
+    '#120a17',                                             // outline
+    '#7d1f3d', '#c4432e',                                  // robe
+    '#f0b68a', '#c07f5c',                                  // skin
+    '#efe9da', '#a9a3c2',                                  // beard
+    '#8c5a34', '#5a3520',                                  // staff
+    '#f2c14e',                                             // gold trim
+    '#ffffff', '#7df9ff', '#3d9bff', '#9a5cff', '#2a2f8f'  // magic
+  ];
+  const SKY0 = 0, SKY1 = 1, SKY2 = 2, SKY3 = 3, MOON_L = 4, MOON_D = 5,
+        STONE0 = 6, STONE1 = 7, STONE2 = 8, OUT = 9, ROBE_D = 10, ROBE_M = 11,
+        SKIN = 12, SKIN_D = 13, BEARD = 14, BEARD_D = 15, WOOD = 16, WOOD_D = 17,
+        GOLD = 18, WHITE = 19, CYAN = 20, BLUE = 21, VIOLET = 22, MAGIC_D = 23;
+
+  /* ───────────────────────────── canvases ───────────────────────────── */
+
+  const display = document.getElementById('screen');
+  const dctx = display.getContext('2d', { alpha: false });
+  const buf = document.createElement('canvas');           // the 128×96 logical frame
+  buf.width = LW; buf.height = LH;
+  const ctx = buf.getContext('2d', { alpha: false });
+  const bg = document.createElement('canvas');            // static sky, moon and floor (+ bleed)
+  bg.width = LW + BLEED * 2; bg.height = LH + BLEED * 2;
+  const bctx = bg.getContext('2d', { alpha: false });
+  ctx.imageSmoothingEnabled = false;
+
+  let g = ctx, gColor = -1, gox = 0, goy = 0;            // target canvas, its fill colour, and a pixel offset
+  function rect(x, y, w, h, c) {
+    if (c !== gColor) { g.fillStyle = PAL[c]; gColor = c; }
+    g.fillRect(x + gox, y + goy, w, h);
+  }
+
+  // Integer line, merged into runs along its major axis.
+  function line(x0, y0, x1, y1, c) {
+    const dx = Math.abs(x1 - x0), dy = Math.abs(y1 - y0);
+    const sx = x0 < x1 ? 1 : -1, sy = y0 < y1 ? 1 : -1;
+    let err = dx - dy, x = x0, y = y0, rx = x0, ry = y0;
+    for (;;) {
+      const e2 = 2 * err;
+      let nx = x, ny = y;
+      if (e2 > -dy) { err -= dy; nx += sx; }
+      if (e2 < dx) { err += dx; ny += sy; }
+      const last = nx === x1 && ny === y1;
+      if (dy >= dx) {                                     // steep: vertical runs
+        if (nx !== x || last) {
+          if (nx === rx) rect(rx, Math.min(ry, ny), 1, Math.abs(ny - ry) + 1, c);
+          else { rect(rx, Math.min(ry, y), 1, Math.abs(y - ry) + 1, c); rect(nx, ny, 1, 1, c); }
+          rx = nx; ry = ny;
+        }
+      } else {                                            // shallow: horizontal runs
+        if (ny !== y || last) {
+          if (ny === ry) rect(Math.min(rx, nx), ry, Math.abs(nx - rx) + 1, 1, c);
+          else { rect(Math.min(rx, x), ry, Math.abs(x - rx) + 1, 1, c); rect(nx, ny, 1, 1, c); }
+          rx = nx; ry = ny;
+        }
+      }
+      if (last) break;
+      x = nx; y = ny;
+    }
+  }
+
+  /* ───────────────────────────── background ───────────────────────────── */
+
+  function ditherRow(y, base, c, level) {                 // level 1 = 25 %, 2 = 50 %, 3 = 75 %
+    rect(-BLEED, y, LW + BLEED * 2, 1, base);
+    for (let x = -BLEED; x < LW + BLEED; x++) {
+      const m = (x + y) & 3;
+      if (level === 1 ? m === 0 : level === 2 ? (m & 1) === 0 : m !== 0) rect(x, y, 1, 1, c);
+    }
+  }
+
+  function buildBackground() {
+    g = bctx; gColor = -1; gox = goy = BLEED;              // draw the scene BLEED px in, so the margin exists on all sides
+    const x0 = -BLEED, x1 = LW + BLEED, y1 = LH + BLEED;
+    const bands = [26, 52, 70];                           // sky band boundaries
+    let prev = SKY0, prevY = -BLEED;
+    for (let b = 0; b < 3; b++) {
+      const B = bands[b];
+      rect(x0, prevY, x1 - x0, B - prevY, prev);
+      ditherRow(B - 2, prev, b + 1, 1);
+      ditherRow(B - 1, prev, b + 1, 2);
+      ditherRow(B, prev, b + 1, 3);
+      prev = b + 1; prevY = B + 1;
+    }
+    rect(x0, prevY, x1 - x0, y1 - prevY, prev);
+
+    // moon: dithered halo, then a 13 px disc with a shaded lower-right limb and three craters
+    const mx = 104, my = 21, MOON_W = [5, 7, 9, 11, 11, 13, 13, 13, 11, 11, 9, 7, 5];
+    for (let dy = -10; dy <= 10; dy++) {
+      for (let dx = -10; dx <= 10; dx++) {
+        const d2 = dx * dx + dy * dy;
+        if (d2 > 56 && d2 <= 100 && ((dx + dy) & 1) === 0) rect(mx + dx, my + dy, 1, 1, SKY2);
+      }
+    }
+    for (let j = 0; j < 13; j++) {
+      const w = MOON_W[j], xa = mx - (w >> 1);
+      rect(xa, my - 6 + j, w, 1, MOON_L);
+      for (let i = 0; i < w; i++) {
+        if (xa + i - mx + j - 6 >= 5) rect(xa + i, my - 6 + j, 1, 1, MOON_D);
+      }
+    }
+    rect(mx - 2, my - 2, 2, 1, MOON_D);
+    rect(mx - 2, my - 1, 1, 1, MOON_D);
+    rect(mx + 2, my - 3, 1, 1, MOON_D);
+    rect(mx - 3, my + 2, 1, 1, MOON_D);
+
+    // stone floor: lit top edge, two courses of slabs, then solid dark
+    const fy = FLOOR_Y;
+    rect(x0, fy, x1 - x0, 1, STONE2);
+    rect(x0, fy + 1, x1 - x0, 4, STONE1);
+    rect(x0, fy + 5, x1 - x0, y1 - fy - 5, STONE0);
+    for (let i = 0; i < 7; i++) {
+      const x = 5 + i * 18 + (i & 1) * 5;
+      rect(x, fy, 1, 1, STONE1);
+      rect(x + 5, fy + 1, 1, 4, STONE0);
+    }
+    rect(3, fy + 6, 8, 1, STONE1);
+    rect(30, fy + 6, 11, 1, STONE1);
+    rect(66, fy + 6, 9, 1, STONE1);
+    rect(98, fy + 6, 10, 1, STONE1);
+    rect(9, fy + 7, 1, 3, STONE1);
+    rect(41, fy + 7, 1, 3, STONE1);
+    rect(75, fy + 7, 1, 3, STONE1);
+    rect(108, fy + 7, 1, 3, STONE1);
+
+    g = ctx; gColor = -1; gox = goy = 0;
+  }
+
+  // 1 px stars: x, y, twinkle period, phase
+  const STARS = new Int16Array([
+    7, 8, 96, 0,     19, 27, 140, 30,   31, 5, 110, 70,   44, 18, 180, 12,  55, 9, 84, 44,
+    63, 34, 150, 99, 70, 4, 120, 60,    78, 23, 100, 20,  86, 43, 160, 110, 91, 9, 130, 85,
+    95, 55, 90, 15,  113, 38, 170, 55,  122, 6, 105, 40,  124, 60, 145, 125, 12, 52, 125, 95,
+    50, 47, 135, 5,  68, 58, 115, 33,   108, 58, 155, 77
+  ]);
+  const NSTAR = STARS.length >> 2;
+
+  /* ───────────────────────────── wizard sprite ─────────────────────────────
+     Drawn in a 22 × 31 box.  Origin = centre of the hem; x → right, y → down,
+     the floor is y = 0.  '.' is transparent, 'E' marks the eyes (drawn
+     separately so they can light up).  Each row is compiled into pixel runs.  */
+
+  //          -9876543210123456789012
+  const ART_HAT = [            // y = -31 … -20
+    '..ooooo..............',
+    '.ooRRRRo.............',
+    '.o.oRRRRo............',
+    '...orRRRRo...........',
+    '....orRRRRo..........',
+    '....orRRRRRo.........',
+    '....orrRRRRRo........',
+    '....orrRRRRRRo.......',
+    '...orrRRRRRRRRRo......',
+    '...oGGGGGGGGGGGo......',
+    '.orrrrRRRRRRRRRRo....',
+    '..oooooooooooooo.....'
+  ];
+  const ART_FACE = [           // y = -19 … -18
+    '.....osssssso.........',
+    '.....oSSSESESSo........'
+  ];
+  const ART_BEARD = [          // y = -17 … -7
+    '.....oWWWWWWo.........',
+    '.....owWWWWWo.........',
+    '.......wWWWW..........',
+    '.......wWWWW..........',
+    '........wWWW..........',
+    '........wWWW..........',
+    '.........wWW..........',
+    '.........wWW..........',
+    '.........wW...........',
+    '.........wW...........',
+    '..........w...........'
+  ];
+  const ART_ROBE = [           // y = -16 … -1
+    '.....orrrRRRo.........',
+    '....orrrrRRRRo........',
+    '....orrrrRRRRo........',
+    '....orrrrRRRRo........',
+    '....orrrrRRRRo........',
+    '....orrrrRRRRo........',
+    '....orrrrRRRRo........',
+    '....orrrrRRRRo........',
+    '...orrrrrRRRRRo.......',
+    '...orrrrrRRRRRo.......',
+    '...orrrrrRRRRRo.......',
+    '..orrrrrrRRRRRRo......',
+    '..orrrrrrRRRRRRo......',
+    '..orrrrrrRRRRRRo......',
+    '..orrrrrrRRRRRRo......'
+  ];
+  const ART_X0 = -9;
+  const LEGEND = { o: OUT, R: ROBE_M, r: ROBE_D, G: GOLD, S: SKIN, s: SKIN_D, W: BEARD, w: BEARD_D };
+
+  function compile(art, y0) {                             // → [x, y, length, colour] per run
+    const runs = [];
+    for (let j = 0; j < art.length; j++) {
+      const row = art[j];
+      for (let i = 0; i < row.length; ) {
+        const ch = row[i];
+        if (ch === '.' || ch === 'E') { i++; continue; }
+        let k = i + 1;
+        while (k < row.length && row[k] === ch) k++;
+        runs.push(ART_X0 + i, y0 + j, k - i, LEGEND[ch]);
+        i = k;
+      }
+    }
+    return new Int16Array(runs);
+  }
+  const HAT_PX = compile(ART_HAT, -31), FACE_PX = compile(ART_FACE, -19),
+        BEARD_PX = compile(ART_BEARD, -17), ROBE_PX = compile(ART_ROBE, -16);
+
+  const HAND_X = 10, HAND_Y = -13;                        // staff grip in the idle pose
+  const STAFF_UP = 13, STAFF_DN = 12;                     // staff length above / below the grip
+  const ANG_MIN = -30, ANG_STEP = 5, ANG_N = 17;          // staff angle snaps to 5° steps, -30° … +50°
+  const DIR_X = new Float32Array(ANG_N), DIR_Y = new Float32Array(ANG_N);
+  for (let i = 0; i < ANG_N; i++) {
+    const a = (ANG_MIN + i * ANG_STEP) * Math.PI / 180;
+    DIR_X[i] = Math.sin(a); DIR_Y[i] = -Math.cos(a);
+  }
+
+  /* ───────────────────────────── pose ─────────────────────────────
+     P is animated smoothly at 60 Hz; Q is P snapped to the pixel grid and is
+     the only thing the renderer reads, so motion moves in whole pixels.       */
+
+  const BOB = 0, ARM = 1, REACH = 2, ANG = 3, LEAN = 4, TILT = 5, TIP = 6, ROBE_S = 7, BEARD_S = 8, GLOW = 9, NP = 10;
+  const P = new Float32Array(NP), Q = new Int8Array(NP), FROM = new Float32Array(NP);
+  const T_IDLE = new Float32Array(NP), T_CHARGE = new Float32Array(NP), T_CAST = new Float32Array(NP);
+  T_CHARGE.set([0, 4, 1, -10, -1, -1, 0, 0, 0, 2]);      // bob, arm, reach, angle, lean, tilt, tip, robe, beard, glow
+  T_CAST.set([1, 3, 3, 50, 2, 1, 0, -2, -2, 3]);
+
+  // Row shifts for lean, hem sway and beard sway, precomputed for amounts -2…2:
+  // [amount + 2][row] → whole pixels.  The renderer only does table lookups.
+  const LEAN_TAB = new Int8Array(5 * 33), ROBE_TAB = new Int8Array(5 * 10), BEARD_TAB = new Int8Array(5 * 11);
+  for (let a = -2; a <= 2; a++) {
+    for (let y = -32; y <= 0; y++) LEAN_TAB[(a + 2) * 33 - y] = Math.round(a * Math.min(1, Math.max(0, -y / 20)));
+    for (let y = -9; y <= 0; y++) ROBE_TAB[(a + 2) * 10 - y] = Math.round(a * Math.min(1, Math.max(0, (y + 9) / 8)));
+    for (let y = -17; y <= -7; y++) BEARD_TAB[(a + 2) * 11 - y - 7] = Math.round(a * Math.min(1, Math.max(0, (y + 17) / 10)));
+  }
+  function leanX(y) { return LEAN_TAB[(Q[LEAN] + 2) * 33 - y]; }   // forward lean: rows above the hem slide right
+
+  let gemX = 0, gemY = 0, buttY = 0;                       // world position of the gem centre / staff butt
+
+  function quantize() {
+    for (let i = 0; i < GLOW; i++) Q[i] = Math.round(P[i]);
+    const gl = P[GLOW];
+    Q[GLOW] = gl < 0.5 ? 0 : gl < 1.5 ? 1 : gl < 2.5 ? 2 : 3;
+    const ai = Math.round((P[ANG] - ANG_MIN) / ANG_STEP) | 0;
+    Q[ANG] = ai < 0 ? 0 : ai >= ANG_N ? ANG_N - 1 : ai;
+    const dx = DIR_X[Q[ANG]], dy = DIR_Y[Q[ANG]];
+    const hx = HAND_X + Q[REACH], hy = HAND_Y - Q[ARM];
+    gemX = WIZ_X + (Math.round(hx + 0.5 + dx * (STAFF_UP + 2.5)) | 0);
+    gemY = FLOOR_Y + (Math.round(hy + dy * (STAFF_UP + 2.5)) | 0);
+    buttY = Math.round(hy - dy * STAFF_DN) | 0;
+  }
+
+  /* ───────────────────────────── particles ─────────────────────────────
+     One fixed pool of typed-array slots; killing a particle swaps the last
+     one into its place.  Everything is 1/256-pixel fixed point and integer
+     arithmetic, so no path through here can allocate.                        */
+
+  const MAXP = 256, K_FLY = 0, K_ORBIT = 1;
+  const ONE = 256;                                        // subunits per pixel
+  const px = new Int32Array(MAXP), py = new Int32Array(MAXP);         // position; orbit: angle (1/65536 turn), radius
+  const pvx = new Int16Array(MAXP), pvy = new Int16Array(MAXP);       // velocity per tick
+  const plife = new Int16Array(MAXP), pmax = new Int16Array(MAXP);    // ticks left / ticks at birth
+  const pkind = new Uint8Array(MAXP), pbig = new Uint8Array(MAXP);
+  const FLY_DRAG = 238, FLY_GRAV = 5, ORBIT_SHRINK = 244;            // ×/256 per tick: 0.93, 0.02 px, 0.953
+  const SIN = new Int16Array(256), COS = new Int16Array(256);         // ×256
+  const SPIN = new Int16Array(32), ORBIT_LIFE = new Int16Array(8);    // by radius in px / by start radius 15…22
+  for (let i = 0; i < 256; i++) {
+    SIN[i] = Math.round(Math.sin(i * TAU / 256) * 256);
+    COS[i] = Math.round(Math.cos(i * TAU / 256) * 256);
+  }
+  for (let r = 1; r < 32; r++) SPIN[r] = Math.round(0.085 * Math.pow(18 / r, 0.8) / TAU * 65536);
+  for (let k = 0; k < 8; k++) {
+    let r = (15 + k) * ONE, n = 0;
+    while (r >= 307) { r = (r * ORBIT_SHRINK) >> 8; n++; }            // 307 = 1.2 px
+    ORBIT_LIFE[k] = n + 1;
+  }
+  let pcount = 0;
+
+  const SEED = 0x2f6e2b1;
+  let seed = SEED, orbitN = 0;
+  function rnd(n) {                                       // integer in [0, n) from an LCG: every loop is identical
+    seed = (Math.imul(seed, 1664525) + 1013904223) | 0;
+    return ((seed >>> 16) * n) >>> 16;                    // 16 bits × n stays a small integer
+  }
+
+  function kill(i) {
+    const l = --pcount;
+    if (i === l) return;
+    px[i] = px[l]; py[i] = py[l]; pvx[i] = pvx[l]; pvy[i] = pvy[l];
+    plife[i] = plife[l]; pmax[i] = pmax[l]; pkind[i] = pkind[l]; pbig[i] = pbig[l];
+  }
+
+  function spawnOrbit() {                                 // a spark far out, spiralling into the gem
+    if (pcount >= MAXP) return;
+    const i = pcount++, k = rnd(8);
+    pkind[i] = K_ORBIT;
+    px[i] = (orbitN++ * 25025 + rnd(4096)) & 65535;       // golden angle ≈ 25025 / 65536 of a turn
+    py[i] = (15 + k) * ONE;
+    plife[i] = pmax[i] = ORBIT_LIFE[k];
+    pbig[i] = 0;
+  }
+
+  function burst(x, y, n, vmin, vmax) {                   // n sparks thrown outward from (x, y); speeds in subunits
+    for (let k = 0; k < n && pcount < MAXP; k++) {
+      const i = pcount++, d = (k * 98 + rnd(8)) & 255, v = vmin + rnd(vmax - vmin + 1);
+      pkind[i] = K_FLY; px[i] = x * ONE; py[i] = y * ONE;
+      pvx[i] = (COS[d] * v) >> 8; pvy[i] = (SIN[d] * v) >> 8;
+      plife[i] = pmax[i] = 14 + rnd(30);
+      pbig[i] = rnd(10) < 3 ? 1 : 0;
+    }
+  }
+
+  function trail(x, y) {                                  // sparks shed by the bolt
+    if (pcount >= MAXP) return;
+    const i = pcount++;
+    pkind[i] = K_FLY; px[i] = x * ONE - rnd(512); py[i] = y * ONE - ONE + rnd(512);
+    pvx[i] = -51 - rnd(154); pvy[i] = rnd(205) - 102;
+    plife[i] = pmax[i] = 8 + rnd(10);
+    pbig[i] = 0;
+  }
+
+  function sparkle() {                                    // a lone mote drifting off the idle gem
+    if (pcount >= MAXP) return;
+    const i = pcount++;
+    pkind[i] = K_FLY; px[i] = gemX * ONE - ONE + rnd(512); py[i] = gemY * ONE - ONE + rnd(512);
+    pvx[i] = rnd(77) - 38; pvy[i] = -26 - rnd(64);
+    plife[i] = pmax[i] = 20 + rnd(10);
+    pbig[i] = 0;
+  }
+
+  function updateParticles() {
+    for (let i = pcount - 1; i >= 0; i--) {
+      if (--plife[i] <= 0) { kill(i); continue; }
+      if (pkind[i] === K_ORBIT) {
+        const r = (py[i] * ORBIT_SHRINK) >> 8;
+        if (r < 307) { kill(i); continue; }
+        py[i] = r;
+        px[i] = (px[i] + SPIN[r >> 8]) & 65535;           // spin faster as the spark falls in
+      } else {
+        px[i] += pvx[i];
+        py[i] += pvy[i];
+        pvx[i] = (pvx[i] * FLY_DRAG) >> 8;
+        pvy[i] = ((pvy[i] * FLY_DRAG) >> 8) + FLY_GRAV;
+      }
+    }
+  }
+
+  /* ───────────────────────────── state machine ───────────────────────────── */
+
+  const IDLE = 0, CHARGE = 1, CAST = 2, RECOVER = 3;
+  const DUR = new Int16Array([120, 132, 54, 90]);        // ticks per state, 396 ticks = 6.6 s per loop
+  const BOB_PERIOD = 60;
+  const CAST_HIT = 3;                                     // the staff is almost forward when the spell releases
+  const SHAKE_X = new Int8Array([2, -2, 1, -1, 2, -1, 1, -1, 1, 0, -1, 1, 0, -1, 0, 0]);
+  const SHAKE_Y = new Int8Array([0, 1, -1, 1, 1, -1, 0, 1, -1, 1, 0, 0, 1, 0, 0, 0]);
+  const SHAKE_N = SHAKE_X.length;
+
+  // cast flash, one row per tick: two layers of (kind 0 disc / 1 ring, radius, colour, dither step)
+  const FX = new Int8Array([
+    0, 3, WHITE, 1,   0, 0, 0, 1,
+    0, 4, WHITE, 1,   0, 0, 0, 1,
+    0, 5, WHITE, 1,   1, 7, CYAN, 1,
+    0, 6, CYAN, 1,    0, 4, WHITE, 1,
+    1, 8, WHITE, 1,   0, 3, WHITE, 1,
+    1, 9, CYAN, 1,    0, 2, WHITE, 1,
+    1, 10, CYAN, 1,   0, 0, 0, 1,
+    1, 11, CYAN, 2,   0, 0, 0, 1,
+    1, 12, BLUE, 2,   0, 0, 0, 1,
+    1, 13, BLUE, 2,   0, 0, 0, 1,
+    1, 14, BLUE, 3,   0, 0, 0, 1,
+    1, 15, VIOLET, 3, 0, 0, 0, 1,
+    1, 16, VIOLET, 3, 0, 0, 0, 1,
+    1, 17, VIOLET, 4, 0, 0, 0, 1
+  ]);
+  const FX_N = FX.length >> 3;
+
+  // circle outlines for the flash rings (midpoint circle), radii 2 … 20
+  const RING_R0 = 2, RING_RN = 19;
+  const ringOff = new Int16Array(RING_RN + 1), ringPts = new Int8Array(4096);
+  (function () {
+    let n = 0;
+    for (let r = RING_R0; r < RING_R0 + RING_RN; r++) {
+      ringOff[r - RING_R0] = n;
+      let x = r, y = 0, err = 1 - r;
+      while (x >= y) {
+        ringPts[n++] = x;  ringPts[n++] = y;  ringPts[n++] = y;  ringPts[n++] = -x;
+        ringPts[n++] = -x; ringPts[n++] = y;  ringPts[n++] = -y; ringPts[n++] = -x;
+        ringPts[n++] = -x; ringPts[n++] = -y; ringPts[n++] = -y; ringPts[n++] = x;
+        ringPts[n++] = x;  ringPts[n++] = -y; ringPts[n++] = y;  ringPts[n++] = x;
+        y++;
+        if (err < 0) err += 2 * y + 1;
+        else { x--; err += 2 * (y - x) + 1; }
+      }
+    }
+    ringOff[RING_RN] = n;
+  })();
+
+  let state = IDLE, stateTick = -1, loopTick = 0;              // stateTick: ticks in the state; loopTick: ticks in the loop
+  let shakeX = 0, shakeY = 0, fxTick = -1, spawnAcc = 0;
+  let boltOn = 0, boltX = 0, boltY = 0;
+
+  function enter(s) {
+    FROM.set(P);
+    shakeX = 0; shakeY = 0; fxTick = -1;
+    if (s === IDLE) { seed = SEED; orbitN = 0; loopTick = 0; spawnAcc = 0; }   // every loop replays identically
+  }
+
+  function release() {                                     // the spell leaves the gem
+    burst(gemX, gemY, 72, 180, 820);
+    for (let i = 0; i < pcount; i++) {                    // sparks still orbiting are flung outward too
+      if (pkind[i] !== K_ORBIT) continue;
+      const d = (px[i] >> 8) & 255, r = py[i], v = 256 + rnd(384);
+      pkind[i] = K_FLY;
+      px[i] = gemX * ONE + ((COS[d] * r) >> 8); py[i] = gemY * ONE + ((SIN[d] * r) >> 8);
+      pvx[i] = ((COS[d] * v) >> 8) + 154; pvy[i] = (SIN[d] * v) >> 8;
+      plife[i] = pmax[i] = 10 + rnd(14);
+      pbig[i] = 0;
+    }
+  }
+
+  function updIdle(t) {                                   // 2-frame bob, beard sway, hat tip follows through
+    const ph = TAU * t / BOB_PERIOD;
+    P[BOB] = 0.5 - 0.5 * Math.cos(ph);
+    P[TIP] = 0.5 - 0.5 * Math.cos(TAU * (t - 8) / BOB_PERIOD);
+    P[BEARD_S] = 1.3 * Math.sin(ph);
+    P[ARM] = 0; P[REACH] = 0; P[ANG] = 0; P[LEAN] = 0; P[TILT] = 0; P[ROBE_S] = 0; P[GLOW] = 0;
+    if (t === 24 || t === 78) sparkle();
+  }
+
+  function updCharge(t) {                                 // staff rises, gem brightens, sparks spiral in
+    const u = t >= 72 ? 1 : t / 72, w = u * u * (3 - 2 * u);
+    for (let i = 0; i < NP; i++) P[i] = FROM[i] + (T_CHARGE[i] - FROM[i]) * w;
+    const wind = t >= 36 ? 1 : t / 36;
+    P[ROBE_S] += wind * 1.3 * Math.sin(TAU * t / 22);
+    P[BEARD_S] += wind * 1.3 * Math.sin(TAU * t / 16 + 1);
+    const v = t >= 96 ? 1 : t / 96;
+    P[GLOW] = 2 * v * v * (3 - 2 * v);
+    if (t > 100 && ((t >> 2) & 1) === 0) P[ARM] += 0.6;  // tremble before the cast
+    spawnAcc += 31 + (t * t >> 7);                        // 0.12 → 0.53 sparks per tick, in 1/256
+    while (spawnAcc >= 256) { spawnAcc -= 256; spawnOrbit(); }
+  }
+
+  function updCast(t) {                                   // thrust, then release: burst, bolt, shake
+    const u = t >= 4 ? 1 : (t + 1) / 5, w = 1 - (1 - u) * (1 - u) * (1 - u);
+    for (let i = 0; i < NP; i++) P[i] = FROM[i] + (T_CAST[i] - FROM[i]) * w;
+    const k = t - CAST_HIT;                               // ticks since the release
+    if (k < 0) P[GLOW] = 2;
+    else { let g = (k - 13) / 28; g = g < 0 ? 0 : g > 1 ? 1 : g; P[GLOW] = 3 - g * g * (3 - 2 * g); }
+    let v = (t - 30) / 24; v = v < 0 ? 0 : v > 1 ? 1 : v; v = v * v * (3 - 2 * v);
+    P[LEAN] -= v; P[ROBE_S] += v; P[BEARD_S] += v;
+    shakeX = k >= 0 && k < SHAKE_N ? SHAKE_X[k] : 0;
+    shakeY = k >= 0 && k < SHAKE_N ? SHAKE_Y[k] : 0;
+    fxTick = k >= 0 && k < FX_N ? k : -1;
+    if (k === 0) release();
+    if (k === 2) burst(gemX, gemY, 24, 128, 563);
+    if (k === 3) { boltOn = 1; boltX = gemX + 3; boltY = gemY; }
+    if (boltOn) {
+      boltX += 3;
+      if (boltX > LW + 10) boltOn = 0;
+      else { trail(boltX - 3, boltY); trail(boltX - 6, boltY); }
+    }
+  }
+
+  function updRecover(t) {                                // ease home, robe and beard swing back and settle
+    const u = t >= 78 ? 1 : t / 78, w = u * u * (3 - 2 * u);
+    for (let i = 0; i < NP; i++) P[i] = FROM[i] + (T_IDLE[i] - FROM[i]) * w;
+    const d = (1 - w) * (1 - w);
+    P[ROBE_S] = FROM[ROBE_S] * d * Math.cos(TAU * 1.25 * w);
+    P[BEARD_S] = FROM[BEARD_S] * d * Math.cos(TAU * 1.6 * w);
+    const v = t >= 60 ? 1 : t / 60;
+    P[GLOW] = FROM[GLOW] * (1 - v * v * (3 - 2 * v));
+    if (t >= 78) for (let i = 0; i < NP; i++) P[i] = T_IDLE[i];
+  }
+
+  function update() {
+    if (++stateTick >= DUR[state]) { stateTick = 0; state = (state + 1) & 3; enter(state); }
+    loopTick++;
+    switch (state) {
+      case IDLE: updIdle(stateTick); break;
+      case CHARGE: updCharge(stateTick); break;
+      case CAST: updCast(stateTick); break;
+      default: updRecover(stateTick); break;
+    }
+    updateParticles();
+    quantize();
+  }
+
+  /* ───────────────────────────── rendering ───────────────────────────── */
+
+  const EDGE_BIAS = 40, EDGE_N = 56;
+  const edge = new Int16Array(EDGE_N);                    // right-most body pixel per row, for the rim light
+  const RIM_COL = new Uint8Array([MAGIC_D, BLUE, CYAN, WHITE]);
+
+  function drawPart(art, ax, ay, part) {                  // part: 0 face, 1 hat, 2 beard, 3 robe
+    const bob = Q[BOB];
+    for (let i = 0, n = art.length; i < n; i += 4) {
+      const y = art[i + 1];
+      let dx = leanX(y), dy = bob;
+      if (part === 1) {
+        if (y <= -27) dx += Q[TILT];
+        if (y <= -30) dy += Q[TIP];
+      } else if (part === 2) {
+        dx += BEARD_TAB[(Q[BEARD_S] + 2) * 11 - y - 7];    // beard sway: the tip moves most
+      } else if (part === 3) {
+        if (y >= -9) dx += ROBE_TAB[(Q[ROBE_S] + 2) * 10 - y];   // hem sway: the lowest rows slide sideways
+        if (y >= -2) dy = 0;                              // the hem stays planted while the body bobs
+      }
+      const x = ax + art[i] + dx, yy = ay + y + dy, e = x + art[i + 2] - 1, r = y + dy + EDGE_BIAS;
+      rect(x, yy, art[i + 2], 1, art[i + 3]);
+      if (e > edge[r]) edge[r] = e;
+    }
+  }
+
+  function drawWizard(ax, ay) {
+    const bob = Q[BOB], lvl = Q[GLOW];
+    for (let i = 0; i < EDGE_N; i++) edge[i] = -999;
+
+    drawPart(ROBE_PX, ax, ay, 3);
+    drawPart(FACE_PX, ax, ay, 0);
+    drawPart(BEARD_PX, ax, ay, 2);
+    drawPart(HAT_PX, ax, ay, 1);
+    const eye = lvl >= 2 ? CYAN : OUT;
+    rect(ax - 1 + leanX(-18), ay - 18 + bob, 1, 1, eye);
+    rect(ax + 1 + leanX(-18), ay - 18 + bob, 1, 1, eye);
+
+    // arm: shoulder → wrist, a 3 px sleeve with outline and a gold cuff
+    const hx = HAND_X + Q[REACH], hy = HAND_Y - Q[ARM];
+    const sx = 3 + leanX(-14), sy = -14 + bob, wx = hx - 3;
+    for (let x = sx; x <= wx; x++) {
+      const y = sy + (Math.round((hy - sy) * (x - sx) / (wx - sx)) | 0);
+      rect(ax + x, ay + y - 2, 1, 1, OUT);
+      rect(ax + x, ay + y - 1, 1, 2, ROBE_M);
+      rect(ax + x, ay + y + 1, 1, 1, ROBE_D);
+      rect(ax + x, ay + y + 2, 1, 1, OUT);
+    }
+    rect(ax + wx, ay + hy - 1, 1, 2, GOLD);
+    rect(ax + hx - 2, ay + hy - 1, 4, 2, SKIN);            // hand
+    rect(ax + hx - 2, ay + hy + 1, 4, 1, SKIN_D);
+    for (let r = hy - 2; r <= hy + 2; r++) {
+      const e = ax + (r < hy - 1 || r > hy + 1 ? wx : hx + 1), ri = r + EDGE_BIAS;
+      if (e > edge[ri]) edge[ri] = e;
+    }
+
+    // rim light from the gem: 1 px on the right-most body pixel of each row.
+    // Idle is a sparse dim line; charge and cast thicken it and step it up to white.
+    const rim = RIM_COL[lvl];
+    for (let r = 0; r < EDGE_N; r++) {
+      const e = edge[r];
+      if (e < 0 || (lvl === 0 && (r & 3) !== 0) || (lvl === 1 && (r & 1) !== 0)) continue;
+      rect(e, ay + r - EDGE_BIAS, 1, 1, rim);
+    }
+
+    // staff, with the fingers wrapped over it
+    const dx = DIR_X[Q[ANG]], dy = DIR_Y[Q[ANG]];
+    const tx = Math.round(hx + dx * STAFF_UP) | 0, ty = Math.round(hy + dy * STAFF_UP) | 0;
+    const bx = Math.round(hx - dx * STAFF_DN) | 0, by = Math.round(hy - dy * STAFF_DN) | 0;
+    line(ax + bx, ay + by, ax + tx, ay + ty, WOOD);
+    line(ax + bx + 1, ay + by, ax + tx + 1, ay + ty, WOOD_D);
+    rect(ax + hx, ay + hy, 2, 1, SKIN);
+    if (lvl > 0) rect(ax + tx, ay + ty, 2, 1, lvl === 3 ? WHITE : BLUE);
+
+    // gem: 4×4 with cut corners, flickering as the charge builds
+    const gx = gemX - 2 + ax - WIZ_X, gy = gemY - 2 + ay - FLOOR_Y;
+    let core = WHITE, ring = CYAN;
+    if (lvl === 3) ring = WHITE;
+    else if (lvl > 0) {
+      const f = (loopTick >> 1) & 3;
+      core = f === 0 ? CYAN : WHITE;
+      ring = f === 1 ? WHITE : f === 3 ? BLUE : CYAN;
+    }
+    rect(gx + 1, gy, 2, 1, ring);
+    rect(gx, gy + 1, 4, 2, ring);
+    rect(gx + 1, gy + 3, 2, 1, ring);
+    rect(gx + 1, gy + 1, 2, 2, core);
+    if (lvl > 0) {
+      const h = lvl === 3 ? 0 : (loopTick >> 2) & 1, hc = lvl === 3 ? WHITE : CYAN;
+      if (lvl >= 2 || h) {
+        rect(gx + 1, gy - 2, 2, 1, hc);
+        rect(gx + 1, gy + 5, 2, 1, hc);
+        rect(gx - 2, gy + 1, 1, 2, hc);
+        rect(gx + 5, gy + 1, 1, 2, hc);
+      }
+      if (lvl === 3 || (lvl === 2 && h)) {
+        rect(gx - 1, gy - 1, 1, 1, CYAN);
+        rect(gx + 4, gy - 1, 1, 1, CYAN);
+        rect(gx - 1, gy + 4, 1, 1, CYAN);
+        rect(gx + 4, gy + 4, 1, 1, CYAN);
+      }
+    }
+  }
+
+  const DISC_W = new Int8Array(9 * 17);                   // half-width of a filled circle: [radius * 17 + dy + 8]
+  for (let r = 0; r <= 8; r++) {
+    for (let dy = -r; dy <= r; dy++) DISC_W[r * 17 + dy + 8] = Math.floor(Math.sqrt(r * r - dy * dy));
+  }
+  function disc(cx, cy, r, c) {
+    for (let dy = -r; dy <= r; dy++) {
+      const w = DISC_W[r * 17 + dy + 8];
+      rect(cx - w, cy + dy, 2 * w + 1, 1, c);
+    }
+  }
+
+  function ring(cx, cy, r, c, step) {
+    for (let i = ringOff[r - RING_R0], k = 0, n = ringOff[r - RING_R0 + 1]; i < n; i += 2, k++) {
+      if (k % step === 0) rect(cx + ringPts[i], cy + ringPts[i + 1], 1, 1, c);
+    }
+  }
+
+  let viewScale = 1, viewX = 0, viewY = 0, viewDpr = 0, viewDirty = true;
+
+  function resize() {                                     // largest integer scale that fits, centred
+    const dpr = window.devicePixelRatio || 1;
+    const w = Math.max(1, Math.round(window.innerWidth * dpr) | 0);
+    const h = Math.max(1, Math.round(window.innerHeight * dpr) | 0);
+    display.width = w; display.height = h;
+    display.style.width = (w / dpr) + 'px';
+    display.style.height = (h / dpr) + 'px';
+    viewScale = Math.max(1, Math.floor(Math.min(w / LW, h / LH)));
+    viewX = (w - LW * viewScale) >> 1;
+    viewY = (h - LH * viewScale) >> 1;
+    viewDpr = dpr; viewDirty = false;
+    dctx.imageSmoothingEnabled = false;
+    dctx.fillStyle = PAL[SKY0];
+    dctx.fillRect(0, 0, w, h);
+  }
+
+  function render() {
+    // sky, moon and floor: one blit, offset by the shake
+    ctx.drawImage(bg, shakeX - BLEED, shakeY - BLEED);
+
+    for (let i = 0; i < NSTAR; i++) {                     // twinkling stars
+      const p = (loopTick + STARS[i * 4 + 3]) % STARS[i * 4 + 2];
+      rect(STARS[i * 4] + shakeX, STARS[i * 4 + 1] + shakeY, 1, 1, p < 2 ? MOON_L : p < 6 ? MOON_D : MAGIC_D);
+    }
+
+    // contact shadow, then the gem's light pooling on the floor (dithered, so it reads as light)
+    const fy = FLOOR_Y + shakeY, lvl = Q[GLOW];
+    rect(WIZ_X - 8 + shakeX, fy, 17, 1, STONE0);
+    rect(WIZ_X - 6 + shakeX, fy + 1, 13, 1, STONE0);
+    if (buttY === -1) rect(WIZ_X + HAND_X - 1 + shakeX, fy, 5, 1, STONE0);
+    if (lvl > 0) {
+      const gx = gemX + shakeX, c1 = lvl === 3 ? CYAN : lvl === 2 ? BLUE : MAGIC_D, c2 = lvl === 3 ? BLUE : MAGIC_D;
+      for (let x = -10; x <= 10; x++) {
+        const even = (x & 1) === 0, near = x > -7 && x < 7;
+        if (lvl === 1) { if (even && near) rect(gx + x, fy, 1, 1, c1); continue; }
+        rect(gx + x, fy, 1, 1, even ? c1 : c2);
+        if (near && (lvl === 3 || even)) rect(gx + x, fy + 1, 1, 1, c2);
+      }
+    }
+
+    drawWizard(WIZ_X + shakeX, FLOOR_Y + shakeY);
+
+    if (boltOn) {                                         // the bolt: white core, cyan fringe, fading tail
+      const bx = boltX + shakeX, by = boltY + shakeY;
+      rect(bx - 7, by, 2, 1, VIOLET);
+      rect(bx - 5, by, 2, 1, BLUE);
+      rect(bx - 3, by, 3, 1, CYAN);
+      rect(bx, by - 1, 2, 4, CYAN);
+      rect(bx - 1, by, 4, 2, CYAN);
+      rect(bx, by, 2, 2, WHITE);
+    }
+
+    for (let i = 0; i < pcount; i++) {                    // particles, snapped to the grid
+      let x = px[i], y = py[i];
+      if (pkind[i] === K_ORBIT) {
+        const d = (x >> 8) & 255;
+        x = gemX * ONE + ((COS[d] * y) >> 8);
+        y = gemY * ONE + ((SIN[d] * y) >> 8);
+      }
+      const l = plife[i] * 5, m = pmax[i];                // colour steps white → cyan → blue → violet → dark
+      const c = l > m * 4 ? WHITE : l > m * 3 ? CYAN : l > m * 2 ? BLUE : l > m ? VIOLET : MAGIC_D;
+      const big = pbig[i] !== 0 && m - plife[i] < 5;
+      rect(((x + 128) >> 8) + shakeX, ((y + 128) >> 8) + shakeY, big ? 2 : 1, big ? 2 : 1, c);
+    }
+
+    if (fxTick >= 0) {                                    // cast flash and expanding rings
+      const gx = gemX + shakeX, gy = gemY + shakeY;
+      for (let l = 0; l < 8; l += 4) {
+        const o = fxTick * 8 + l, r = FX[o + 1];
+        if (r === 0) continue;
+        if (FX[o] === 0) disc(gx, gy, r, FX[o + 2]);
+        else ring(gx, gy, r, FX[o + 2], FX[o + 3]);
+      }
+    }
+
+    dctx.drawImage(buf, 0, 0, LW, LH, viewX, viewY, LW * viewScale, LH * viewScale);
+  }
+
+  /* ───────────────────────────── main loop ───────────────────────────── */
+
+  const clock = new Float64Array(2);                      // [last timestamp, accumulator]
+  let started = false;
+
+  function frame(ts) {
+    requestAnimationFrame(frame);
+    let dt = STEP;
+    if (started) {
+      dt = ts - clock[0];
+      if (dt > 100) dt = 100;                             // tab was in the background: don't fast-forward
+    }
+    started = true;
+    clock[0] = ts;
+    clock[1] += dt;
+    let n = 0;
+    while (clock[1] >= STEP - 1 && n < 6) { update(); clock[1] -= STEP; n++; }
+    if (n === 6) clock[1] = 0;
+    const resized = viewDirty || window.devicePixelRatio !== viewDpr;
+    if (resized) resize();
+    if (n > 0 || resized) render();
+  }
+
+  window.addEventListener('resize', function () { viewDirty = true; });
+  buildBackground();
+  quantize();
+  requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
