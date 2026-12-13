@@ -1,0 +1,10 @@
+{
+  "name": "ds-wizard-demo-tools",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Frame capture helpers for the pixel wizard demo",
+  "type": "module",
+  "dependencies": {
+    "playwright-core": "1.65.0"
+  }
+}
