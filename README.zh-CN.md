@@ -23,7 +23,7 @@
 | [`ds-tihun-demo`](ds-tihun-demo/README.md) | 白鹈鹕的二十种画法 | 20 种画风 × 1 只鹈鹕，全代码生成的 60 秒动画 | DeepSeek-Flash，p5.js 2.4、p5.brush 3.3、Web Audio、Playwright、ffmpeg | 2026-12-13 | [PROMPT.md](ds-tihun-demo/PROMPT.md) | [PROCESS.md](ds-tihun-demo/PROCESS.md) · 约 40 分钟 | [index.html](ds-tihun-demo/index.html) | [demo.mp4](ds-tihun-demo/docs/demo.mp4) |
 | [`ds-m4-malia-demo`](ds-m4-malia-demo/README.md) | 第一人称马里奥 | 第一人称 3D 平台跳跃（单 HTML） | DeepSeek-Flash，three.js r187（内联）、Web Audio、Playwright、ffmpeg | 2026-12-13 | [PROMPT.md](ds-m4-malia-demo/PROMPT.md) | [PROCESS.md](ds-m4-malia-demo/PROCESS.md) · 约 1 小时 | [index.html](ds-m4-malia-demo/index.html) | [demo.mp4](ds-m4-malia-demo/docs/demo.mp4) |
 | [`ds4.1-malia-demo`](ds4.1-malia-demo/README.md) | 马里奥 3D | 第一人称 3D 平台跳跃（单 HTML） | DeepSeek v4.1（DeepSeek-Flash）、three.js r187（内联）、Web Audio、Playwright、ffmpeg | 2026-12-13 | [PROMPT.md](ds4.1-malia-demo/PROMPT.md) | [PROCESS.md](ds4.1-malia-demo/PROCESS.md) · 约 40 分钟 | [index.html](ds4.1-malia-demo/index.html) | [demo.mp4](ds4.1-malia-demo/docs/demo.mp4) |
-| [`m4-light-demo`](m4-light-demo/README.md) | 最后的灯 Last Light | 浮世绘风格灯塔风暴游戏（单 HTML） | MiniMax M4，three.js r187（CDN）、Playwright、ffmpeg | 2026-12-13 | [PROMPT.md](m4-light-demo/PROMPT.md) | [PROCESS.md](m4-light-demo/PROCESS.md) · 约 1 小时 10 分钟 | [last-light.html](m4-light-demo/last-light.html) | [demo.mp4](m4-light-demo/docs/demo.mp4) |
+| [`m4-light-demo`](m4-light-demo/README.md) | 最后的灯 Last Light | 浮世绘风格灯塔风暴游戏（单 HTML） | MiniMax M4，three.js r187（CDN）、Playwright、ffmpeg | 2026-12-13 | [PROMPT.md](m4-light-demo/PROMPT.md) | [PROCESS.md](m4-light-demo/PROCESS.md) · 约 1 小时 | [last-light.html](m4-light-demo/last-light.html) | [demo.mp4](m4-light-demo/docs/demo.mp4) |
 
 ## 快速演示
 

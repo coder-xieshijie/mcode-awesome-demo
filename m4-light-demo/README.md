@@ -5,7 +5,7 @@
 | 项 | 位置 |
 |---|---|
 | prompt | [PROMPT.md](PROMPT.md) |
-| 过程 | [PROCESS.md](PROCESS.md)：MiniMax M4，约 1 小时 10 分钟 |
+| 过程 | [PROCESS.md](PROCESS.md)：MiniMax M4，约 1 小时 |
 | 产物 | [last-light.html](last-light.html)：单文件约 98 KB，three.js 0.187.0 从 CDN 加载，没有其他外部资源 |
 | 视频 | [docs/demo.mp4](docs/demo.mp4)：62.2 秒，1280×720 / 30 fps，18.7 MB；[docs/preview.gif](docs/preview.gif)：5.5 秒，3.4 MB |
 

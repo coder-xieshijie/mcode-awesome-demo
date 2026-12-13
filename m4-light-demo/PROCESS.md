@@ -3,7 +3,7 @@
 | 项 | 记录 |
 |---|---|
 | 运行环境 | MiniMax Code，模型 MiniMax M4；用到的 Skill：`browser-use:control-in-app-browser`（内置浏览器试玩验证）。其余检查用 playwright-core 1.65.0 驱动本机 Google Chrome（无头，Metal） |
-| 耗时 | 约 1 小时 10 分钟 |
+| 耗时 | 约 1 小时 |
 | 人工介入 | 无：首轮 prompt 直出，之后没有追加消息，也没有手改 |
 | 关键阶段 | 见下 |
 | 成本 | 工具调用约 50 轮；token 未记录 |
