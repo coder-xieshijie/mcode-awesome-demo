@@ -4,9 +4,9 @@
 
 A curated showcase of demos built with MiniMax Code (MCode). Each subdirectory is a self-contained case study that records four artifacts: the original prompt, execution process, runnable deliverable, and demo video—designed for live demos, screen recordings, and side-by-side review.
 
-| [Emberline](pixel-game-demo/README.md) | [TORCHLIGHT DEPTHS](torchlight-depths/README.md) | [The Little Prince, scene by scene](little-prince/README.md) | [Slotbound Remake](slotbound-remake/README.md) | [Grape Bunch](grape-blender/README.md) | [Sky City](sky-city-blender/README.md) | [Grape Bunch · three.js](grape-threejs/README.md) | [M4 Mascot Live2D](nanobanana-live2d/README.md) | [Mario · First Person](ds-m4-malia-demo/README.md) | [Twenty Styles · One Pelican](ds-tihun-demo/README.md) | [Last Light](m4-light-demo/README.md) | [Pelican Ride · Twenty Paintings](m4-tihun-demo/README.md) |
-|---|---|---|---|---|---|---|---|---|---|---|---|
-| ![Emberline](pixel-game-demo/docs/preview.gif) | ![TORCHLIGHT DEPTHS](torchlight-depths/docs/preview.gif) | ![The Little Prince, scene by scene](little-prince/docs/preview.gif) | ![Slotbound Remake](slotbound-remake/docs/preview.gif) | ![Grape Bunch](grape-blender/docs/preview.gif) | ![Sky City](sky-city-blender/docs/preview.gif) | ![Grape Bunch · three.js](grape-threejs/docs/preview.gif) | ![M4 Mascot Live2D](nanobanana-live2d/docs/preview.gif) | ![Mario · First Person](ds-m4-malia-demo/docs/preview.gif) | ![Twenty Styles · One Pelican](ds-tihun-demo/docs/preview.gif) | ![Last Light](m4-light-demo/docs/preview.gif) | ![Pelican Ride · Twenty Paintings](m4-tihun-demo/docs/preview.gif) |
+| [Emberline](pixel-game-demo/README.md) | [TORCHLIGHT DEPTHS](torchlight-depths/README.md) | [The Little Prince, scene by scene](little-prince/README.md) | [Slotbound Remake](slotbound-remake/README.md) | [Grape Bunch](grape-blender/README.md) | [Sky City](sky-city-blender/README.md) | [Grape Bunch · three.js](grape-threejs/README.md) | [M4 Mascot Live2D](nanobanana-live2d/README.md) | [Mario · First Person](ds-m4-malia-demo/README.md) | [Twenty Styles · One Pelican](ds-tihun-demo/README.md) | [Last Light](m4-light-demo/README.md) | [Pelican Ride · Twenty Paintings](m4-tihun-demo/README.md) | [Pixel Wizard](ds-m4-wizard-demo/README.md) |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| ![Emberline](pixel-game-demo/docs/preview.gif) | ![TORCHLIGHT DEPTHS](torchlight-depths/docs/preview.gif) | ![The Little Prince, scene by scene](little-prince/docs/preview.gif) | ![Slotbound Remake](slotbound-remake/docs/preview.gif) | ![Grape Bunch](grape-blender/docs/preview.gif) | ![Sky City](sky-city-blender/docs/preview.gif) | ![Grape Bunch · three.js](grape-threejs/docs/preview.gif) | ![M4 Mascot Live2D](nanobanana-live2d/docs/preview.gif) | ![Mario · First Person](ds-m4-malia-demo/docs/preview.gif) | ![Twenty Styles · One Pelican](ds-tihun-demo/docs/preview.gif) | ![Last Light](m4-light-demo/docs/preview.gif) | ![Pelican Ride · Twenty Paintings](m4-tihun-demo/docs/preview.gif) | ![Pixel Wizard](ds-m4-wizard-demo/docs/preview.gif) |
 
 ## Demos
 
@@ -25,6 +25,7 @@ A curated showcase of demos built with MiniMax Code (MCode). Each subdirectory i
 | [`ds4.1-malia-demo`](ds4.1-malia-demo/README.md) | MARIO 3D | First-Person 3D Mario Platformer (Single HTML) | DeepSeek v4.1 (DeepSeek-Flash); three.js r187 (inlined), Web Audio, Playwright, ffmpeg | 2026-12-13 | [PROMPT.md](ds4.1-malia-demo/PROMPT.md) | [PROCESS.md](ds4.1-malia-demo/PROCESS.md) · ~40 min | [index.html](ds4.1-malia-demo/index.html) | [demo.mp4](ds4.1-malia-demo/docs/demo.mp4) |
 | [`m4-light-demo`](m4-light-demo/README.md) | Last Light | Lighthouse Storm Game, Ukiyo-e Style (Single HTML) | MiniMax M4; three.js r187 (CDN), Playwright, ffmpeg | 2026-12-13 | [PROMPT.md](m4-light-demo/PROMPT.md) | [PROCESS.md](m4-light-demo/PROCESS.md) · ~1 h | [last-light.html](m4-light-demo/last-light.html) | [demo.mp4](m4-light-demo/docs/demo.mp4) |
 | [`m4-tihun-demo`](m4-tihun-demo/README.md) | Pelican Ride · Twenty Paintings | 20 Eras of Code-Generated Painting and Music, 60 s Film | MiniMax M4; p5.js 2.4, p5.brush 3.3, Web Audio, Playwright, ffmpeg | 2026-12-13 | [PROMPT.md](m4-tihun-demo/PROMPT.md) | [PROCESS.md](m4-tihun-demo/PROCESS.md) · ~1 h | [index.html](m4-tihun-demo/index.html) | [demo.mp4](m4-tihun-demo/docs/demo.mp4) |
+| [`ds-m4-wizard-demo`](ds-m4-wizard-demo/README.md) | Pixel Wizard | Animated 16-Bit Pixel Sprite (Single HTML) | DeepSeek-Flash; Canvas 2D (zero dependencies), Playwright, ffmpeg | 2026-12-13 | [PROMPT.md](ds-m4-wizard-demo/PROMPT.md) | [PROCESS.md](ds-m4-wizard-demo/PROCESS.md) · ~1.5 h | [index.html](ds-m4-wizard-demo/index.html) | [demo.mp4](ds-m4-wizard-demo/docs/demo.mp4) |
 
 ## Quick Start
 
@@ -76,6 +77,10 @@ open m4-light-demo/last-light.html
 # Pelican Ride: demo video / open directly in browser
 open m4-tihun-demo/docs/demo.mp4
 open m4-tihun-demo/index.html
+
+# Pixel Wizard: demo video / open the single-file HTML directly in the browser
+open ds-m4-wizard-demo/docs/demo.mp4
+open ds-m4-wizard-demo/index.html
 ```
 
 ## Conventions

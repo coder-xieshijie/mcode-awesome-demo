@@ -4,9 +4,9 @@
 
 用 MiniMax Code（MCode）制作的 demo 仓库。每个子目录是一个独立案例，留下四样东西：给模型的 prompt、执行过程、产物、演示视频，用于现场演示、录屏和回看。
 
-| [余烬防线](pixel-game-demo/README.md) | [火把地牢](torchlight-depths/README.md) | [小王子](little-prince/README.md) | [转运军团复刻](slotbound-remake/README.md) | [葡萄建模](grape-blender/README.md) | [天空之城](sky-city-blender/README.md) | [葡萄 · three.js](grape-threejs/README.md) | [M4 看板娘 Live2D](nanobanana-live2d/README.md) | [第一人称马里奥](ds-m4-malia-demo/README.md) | [白鹈鹕的二十种画法](ds-tihun-demo/README.md) | [最后的灯](m4-light-demo/README.md) | [鹈鹕骑行 · 二十幅画](m4-tihun-demo/README.md) |
-|---|---|---|---|---|---|---|---|---|---|---|---|
-| ![余烬防线](pixel-game-demo/docs/preview.gif) | ![火把地牢](torchlight-depths/docs/preview.gif) | ![小王子](little-prince/docs/preview.gif) | ![转运军团复刻](slotbound-remake/docs/preview.gif) | ![葡萄建模](grape-blender/docs/preview.gif) | ![天空之城](sky-city-blender/docs/preview.gif) | ![葡萄 · three.js](grape-threejs/docs/preview.gif) | ![M4 看板娘 Live2D](nanobanana-live2d/docs/preview.gif) | ![第一人称马里奥](ds-m4-malia-demo/docs/preview.gif) | ![白鹈鹕的二十种画法](ds-tihun-demo/docs/preview.gif) | ![最后的灯](m4-light-demo/docs/preview.gif) | ![鹈鹕骑行](m4-tihun-demo/docs/preview.gif) |
+| [余烬防线](pixel-game-demo/README.md) | [火把地牢](torchlight-depths/README.md) | [小王子](little-prince/README.md) | [转运军团复刻](slotbound-remake/README.md) | [葡萄建模](grape-blender/README.md) | [天空之城](sky-city-blender/README.md) | [葡萄 · three.js](grape-threejs/README.md) | [M4 看板娘 Live2D](nanobanana-live2d/README.md) | [第一人称马里奥](ds-m4-malia-demo/README.md) | [白鹈鹕的二十种画法](ds-tihun-demo/README.md) | [最后的灯](m4-light-demo/README.md) | [鹈鹕骑行 · 二十幅画](m4-tihun-demo/README.md) | [像素巫师](ds-m4-wizard-demo/README.md) |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| ![余烬防线](pixel-game-demo/docs/preview.gif) | ![火把地牢](torchlight-depths/docs/preview.gif) | ![小王子](little-prince/docs/preview.gif) | ![转运军团复刻](slotbound-remake/docs/preview.gif) | ![葡萄建模](grape-blender/docs/preview.gif) | ![天空之城](sky-city-blender/docs/preview.gif) | ![葡萄 · three.js](grape-threejs/docs/preview.gif) | ![M4 看板娘 Live2D](nanobanana-live2d/docs/preview.gif) | ![第一人称马里奥](ds-m4-malia-demo/docs/preview.gif) | ![白鹈鹕的二十种画法](ds-tihun-demo/docs/preview.gif) | ![最后的灯](m4-light-demo/docs/preview.gif) | ![鹈鹕骑行](m4-tihun-demo/docs/preview.gif) | ![像素巫师](ds-m4-wizard-demo/docs/preview.gif) |
 
 ## 索引
 
@@ -25,6 +25,7 @@
 | [`ds4.1-malia-demo`](ds4.1-malia-demo/README.md) | 马里奥 3D | 第一人称 3D 平台跳跃（单 HTML） | DeepSeek v4.1（DeepSeek-Flash）、three.js r187（内联）、Web Audio、Playwright、ffmpeg | 2026-12-13 | [PROMPT.md](ds4.1-malia-demo/PROMPT.md) | [PROCESS.md](ds4.1-malia-demo/PROCESS.md) · 约 40 分钟 | [index.html](ds4.1-malia-demo/index.html) | [demo.mp4](ds4.1-malia-demo/docs/demo.mp4) |
 | [`m4-light-demo`](m4-light-demo/README.md) | 最后的灯 Last Light | 浮世绘风格灯塔风暴游戏（单 HTML） | MiniMax M4，three.js r187（CDN）、Playwright、ffmpeg | 2026-12-13 | [PROMPT.md](m4-light-demo/PROMPT.md) | [PROCESS.md](m4-light-demo/PROCESS.md) · 约 1 小时 | [last-light.html](m4-light-demo/last-light.html) | [demo.mp4](m4-light-demo/docs/demo.mp4) |
 | [`m4-tihun-demo`](m4-tihun-demo/README.md) | 鹈鹕骑行 · 二十幅画 | 20 个时代的代码绘画与配乐，60 秒动画 | MiniMax M4，p5.js 2.4、p5.brush 3.3、Web Audio、Playwright、ffmpeg | 2026-12-13 | [PROMPT.md](m4-tihun-demo/PROMPT.md) | [PROCESS.md](m4-tihun-demo/PROCESS.md) · 约 1 小时 | [index.html](m4-tihun-demo/index.html) | [demo.mp4](m4-tihun-demo/docs/demo.mp4) |
+| [`ds-m4-wizard-demo`](ds-m4-wizard-demo/README.md) | 像素巫师 Pixel Wizard | 全代码绘制的 16 位像素精灵动画（单 HTML） | DeepSeek-Flash，Canvas 2D（零依赖）、Playwright、ffmpeg | 2026-12-13 | [PROMPT.md](ds-m4-wizard-demo/PROMPT.md) | [PROCESS.md](ds-m4-wizard-demo/PROCESS.md) · 约 1.5 小时 | [index.html](ds-m4-wizard-demo/index.html) | [demo.mp4](ds-m4-wizard-demo/docs/demo.mp4) |
 
 ## 快速演示
 
@@ -76,6 +77,10 @@ open m4-light-demo/last-light.html
 # 鹈鹕骑行：演示视频 / 浏览器直接打开
 open m4-tihun-demo/docs/demo.mp4
 open m4-tihun-demo/index.html
+
+# 像素巫师：演示视频 / 浏览器直接打开单文件 HTML
+open ds-m4-wizard-demo/docs/demo.mp4
+open ds-m4-wizard-demo/index.html
 ```
 
 ## 约定
