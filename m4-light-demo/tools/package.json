@@ -1,0 +1,7 @@
+{
+  "private": true,
+  "description": "Headless-Chrome check and demo recorder for Last Light",
+  "dependencies": {
+    "playwright-core": "1.65.0"
+  }
+}

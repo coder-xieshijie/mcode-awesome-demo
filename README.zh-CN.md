@@ -23,6 +23,7 @@
 | [`ds-tihun-demo`](ds-tihun-demo/README.md) | 白鹈鹕的二十种画法 | 20 种画风 × 1 只鹈鹕，全代码生成的 60 秒动画 | DeepSeek-Flash，p5.js 2.4、p5.brush 3.3、Web Audio、Playwright、ffmpeg | 2026-12-13 | [PROMPT.md](ds-tihun-demo/PROMPT.md) | [PROCESS.md](ds-tihun-demo/PROCESS.md) · 约 40 分钟 | [index.html](ds-tihun-demo/index.html) | [demo.mp4](ds-tihun-demo/docs/demo.mp4) |
 | [`ds-m4-malia-demo`](ds-m4-malia-demo/README.md) | 第一人称马里奥 | 第一人称 3D 平台跳跃（单 HTML） | DeepSeek-Flash，three.js r187（内联）、Web Audio、Playwright、ffmpeg | 2026-12-13 | [PROMPT.md](ds-m4-malia-demo/PROMPT.md) | [PROCESS.md](ds-m4-malia-demo/PROCESS.md) · 约 1 小时 | [index.html](ds-m4-malia-demo/index.html) | [demo.mp4](ds-m4-malia-demo/docs/demo.mp4) |
 | [`ds4.1-malia-demo`](ds4.1-malia-demo/README.md) | 马里奥 3D | 第一人称 3D 平台跳跃（单 HTML） | DeepSeek v4.1（DeepSeek-Flash）、three.js r187（内联）、Web Audio、Playwright、ffmpeg | 2026-12-13 | [PROMPT.md](ds4.1-malia-demo/PROMPT.md) | [PROCESS.md](ds4.1-malia-demo/PROCESS.md) · 约 40 分钟 | [index.html](ds4.1-malia-demo/index.html) | [demo.mp4](ds4.1-malia-demo/docs/demo.mp4) |
+| [`m4-light-demo`](m4-light-demo/README.md) | 最后的灯 Last Light | 浮世绘风格灯塔风暴游戏（单 HTML） | MiniMax M4，three.js r187（CDN）、Playwright、ffmpeg | 2026-12-13 | [PROMPT.md](m4-light-demo/PROMPT.md) | [PROCESS.md](m4-light-demo/PROCESS.md) · 约 1 小时 10 分钟 | [last-light.html](m4-light-demo/last-light.html) | [demo.mp4](m4-light-demo/docs/demo.mp4) |
 
 ## 快速演示
 
@@ -66,6 +67,10 @@ open nanobanana-live2d/index.html
 # 马里奥 3D：演示视频 / 浏览器直接打开单文件
 open ds4.1-malia-demo/docs/demo.mp4
 open ds4.1-malia-demo/index.html
+
+# 最后的灯：演示视频 / 浏览器直接打开（需联网加载 three.js）
+open m4-light-demo/docs/demo.mp4
+open m4-light-demo/last-light.html
 ```
 
 ## 约定
@@ -97,3 +102,4 @@ open ds4.1-malia-demo/index.html
 - `sky-city-blender/`：城堡、拱桥、植被、云等全部由该目录下的脚本生成，没有第三方素材。教程视频没有入库。
 - `ds-m4-malia-demo/`：内联 three.js r187（MIT）；贴图、模型、音效和音乐全部由该目录下的代码生成，没有使用任天堂的任何素材。
 - `slotbound-remake/dev/assets/`：角色、地块、界面、特效、音乐和音效来自 [Ninja Adventure](https://pixel-boy.itch.io/ninja-adventure-asset-pack)（CC0）；老虎机拉杆和心形图标来自 [0x72 DungeonTileset II](https://0x72.itch.io/dungeontileset-ii)（CC0）；符号图标来自 [Dungeon Crawl Stone Soup tiles](https://github.com/crawl/tiles)（CC0）；一个界面音来自 [Kenney Interface Sounds](https://kenney.nl/assets/interface-sounds)（CC0）；Fusion Pixel 12px 字体（OFL），从 `pixel-game-demo/assets/fonts/` 拷来。小丑符号是自绘的。许可文件在 `slotbound-remake/dev/assets/licenses/`。
+- `m4-light-demo/`：three.js r187（MIT）在运行时从 CDN 加载，没有随仓库分发；贴图、模型和效果全部由该目录下的代码生成。
