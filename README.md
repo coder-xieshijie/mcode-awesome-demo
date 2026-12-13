@@ -18,6 +18,7 @@ A curated showcase of demos built with MiniMax Code (MCode). Each subdirectory i
 | [`slotbound-remake`](slotbound-remake/README.md) | Slotbound Remake | 3×3 Slot Summon + Auto-Battle (Godot 4.7) | MiniMax M4; Godot 4.7.2 | 2026-12-04 | [PROMPT.md](slotbound-remake/PROMPT.md) | [PROCESS.md](slotbound-remake/PROCESS.md) · ~1.5 h | [dev/](slotbound-remake/dev/) | [demo.mp4](slotbound-remake/docs/demo.mp4) |
 | [`grape-blender`](grape-blender/README.md) | Grape Bunch | Blender Modeling from a Video Tutorial | MiniMax M4; Blender 5.2.1 (bpy), ffmpeg, Pillow | 2026-12-06 | [PROMPT.md](grape-blender/PROMPT.md) | [PROCESS.md](grape-blender/PROCESS.md) · ~2.5 h | [README](grape-blender/README.md) · [grape.blend](grape-blender/grape.blend) | [demo.mp4](grape-blender/docs/demo.mp4) |
 | [`grape-threejs`](grape-threejs/README.md) | Grape Bunch · three.js | Blender Model in three.js, Matched to Cycles | MiniMax M4; three.js r187, Blender 5.2.1 (bake), Playwright, ffmpeg | 2026-12-07 | [PROMPT.md](grape-threejs/PROMPT.md) | [PROCESS.md](grape-threejs/PROCESS.md) · ~2 h | [index.html](grape-threejs/index.html) | [demo.mp4](grape-threejs/docs/demo.mp4) |
+| [`ds4.1-malia-demo`](ds4.1-malia-demo/README.md) | MARIO 3D | First-Person 3D Mario Platformer (Single HTML) | DeepSeek v4.1 (DeepSeek-Flash); three.js r187 (inlined), Web Audio, Playwright, ffmpeg | 2026-12-13 | [PROMPT.md](ds4.1-malia-demo/PROMPT.md) | [PROCESS.md](ds4.1-malia-demo/PROCESS.md) · ~40 min | [index.html](ds4.1-malia-demo/index.html) | [demo.mp4](ds4.1-malia-demo/docs/demo.mp4) |
 
 ## Quick Start
 
@@ -49,6 +50,10 @@ open grape-blender/grape.blend
 open grape-threejs/docs/demo.mp4
 (cd grape-threejs && python3 -m http.server 8765 --bind 127.0.0.1)
 open http://127.0.0.1:8765/
+
+# MARIO 3D: demo video / open the single-file HTML directly in the browser
+open ds4.1-malia-demo/docs/demo.mp4
+open ds4.1-malia-demo/index.html
 ```
 
 ## Conventions

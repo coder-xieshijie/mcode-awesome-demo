@@ -18,6 +18,7 @@
 | [`slotbound-remake`](slotbound-remake/README.md) | 转运军团 Slotbound 复刻 | 3×3 老虎机召唤 + 自动战斗（Godot 4.7） | MiniMax M4，Godot 4.7.2 | 2026-12-04 | [PROMPT.md](slotbound-remake/PROMPT.md) | [PROCESS.md](slotbound-remake/PROCESS.md) · 约 1.5 小时 | [dev/](slotbound-remake/dev/) | [demo.mp4](slotbound-remake/docs/demo.mp4) |
 | [`grape-blender`](grape-blender/README.md) | 葡萄建模 | 按 B 站教程用 Blender 建模 | MiniMax M4，Blender 5.2.1（bpy）、ffmpeg、Pillow | 2026-12-06 | [PROMPT.md](grape-blender/PROMPT.md) | [PROCESS.md](grape-blender/PROCESS.md) · 约 2.5 小时 | [README](grape-blender/README.md) · [grape.blend](grape-blender/grape.blend) | [demo.mp4](grape-blender/docs/demo.mp4) |
 | [`grape-threejs`](grape-threejs/README.md) | 葡萄 · three.js | 把 Blender 模型导入 three.js 实时渲染，观感对成片校准 | MiniMax M4，three.js r187、Blender 5.2.1（烘焙）、Playwright、ffmpeg | 2026-12-07 | [PROMPT.md](grape-threejs/PROMPT.md) | [PROCESS.md](grape-threejs/PROCESS.md) · 约 2 小时 | [index.html](grape-threejs/index.html) | [demo.mp4](grape-threejs/docs/demo.mp4) |
+| [`ds4.1-malia-demo`](ds4.1-malia-demo/README.md) | 马里奥 3D | 第一人称 3D 平台跳跃（单 HTML） | DeepSeek v4.1（DeepSeek-Flash）、three.js r187（内联）、Web Audio、Playwright、ffmpeg | 2026-12-13 | [PROMPT.md](ds4.1-malia-demo/PROMPT.md) | [PROCESS.md](ds4.1-malia-demo/PROCESS.md) · 约 40 分钟 | [index.html](ds4.1-malia-demo/index.html) | [demo.mp4](ds4.1-malia-demo/docs/demo.mp4) |
 
 ## 快速演示
 
@@ -49,6 +50,10 @@ open grape-blender/grape.blend
 open grape-threejs/docs/demo.mp4
 (cd grape-threejs && python3 -m http.server 8765 --bind 127.0.0.1)
 open http://127.0.0.1:8765/
+
+# 马里奥 3D：演示视频 / 浏览器直接打开单文件
+open ds4.1-malia-demo/docs/demo.mp4
+open ds4.1-malia-demo/index.html
 ```
 
 ## 约定
