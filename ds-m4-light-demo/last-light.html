@@ -3494,9 +3494,9 @@ function updateHud(dt) {
   if (!UI.score) return;
   const scoreText = String(G.score);
   if (UI.score.textContent !== scoreText) UI.score.textContent = scoreText;
-  const mult = Math.min(5, G.combo);
-  UI.combo.textContent = mult > 1 ? "×" + (1 + (mult - 1) * 0.25).toFixed(2) : "";
-  UI.combo.classList.toggle("on", mult > 1);
+  const step = Math.min(5, G.combo);
+  UI.combo.textContent = step > 0 ? "×" + (1 + step * 0.25).toFixed(2) : "";
+  UI.combo.classList.toggle("on", step > 0);
 
   const frac = clamp(G.oil / WORLD.oilMax, 0, 1);
   UI.oilFill.style.width = (frac * 100).toFixed(1) + "%";

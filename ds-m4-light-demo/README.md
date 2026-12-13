@@ -30,10 +30,10 @@ python3 -m http.server 8010 --bind 127.0.0.1   # then open http://127.0.0.1:8010
 
 - **Lit ships come home.** A ship inside the cone turns for the harbor and is drawn in paper and vermilion; a 1.5 s afterglow keeps it lit while the beam moves on.
 - **Dark ships drift.** Unlit ships steer for the nearest rock and fall into a near-black silhouette. Their stern lantern and wake are the only tells.
-- **Oil burns.** The lamp loses 0.85 /s at storm 1, rising to about 1.9 /s at storm 6. Barrels are the only refill; four kinds of waste — missing one, chasing it, spending the lamp on it — all cost.
+- **Oil burns.** The lamp loses 0.85 /s at storm 1, rising to about 2.0 /s at storm 6. Barrels are the only refill; four kinds of waste — missing one, chasing it, spending the lamp on it — all cost.
 - **The storm climbs** every 22 s, up to six steps: more ships, faster ships, taller waves, harder rain, quicker lightning, a darker deck of cloud.
 - **Two ways to lose**: three wrecks, or an empty lamp. Each has its own end card (座礁 / 灯尽) and the score, docked count and storm level are carried into it.
-- Docking scores 100 and raises a consecutive-dock multiplier up to ×2.0; a wreck resets it. Each dock also returns 4 oil.
+- Docking scores 100 and raises a consecutive-dock multiplier up to ×2.25; a wreck resets it. Each dock also returns 4 oil.
 
 ## What is on screen
 
@@ -41,7 +41,7 @@ python3 -m http.server 8010 --bind 127.0.0.1   # then open http://127.0.0.1:8010
 |---|---|
 | Lighthouse | Instanced boulder islet, stacked-band tower with an ink outline, glass lantern room, keeper's hut, stone lantern |
 | Harbor | Pier on piles with a warm lantern at its head, vermilion torii, paper lanterns; docked hulls accumulate along the pier |
-| Sea | 560 × 560 m grid displaced by four travelling waves; six-step toon bands, chiselled lines, seigaiha scallops near the camera, painted foam, shore foam, glints |
+| Sea | 560 × 560 world-unit grid displaced by four travelling waves; six-step toon bands, chiselled lines, seigaiha scallops near the camera, painted foam, shore foam, glints |
 | Crests | Extruded claw silhouettes with a cream lip tube and foam fingers, bobbing on the same height field |
 | Weather | Batched rain lines, branching lightning with a sky and screen flash, contour-lined cloud plates, a torn moon |
 | Ships | Procedural wasen: tapered hull, deck, mast, yard, curved sail with a painted vermilion sun, pennant, stern lantern, painted V wake |
@@ -61,11 +61,11 @@ Press **E**. Everything is measured at runtime:
 
 Below the numbers the panel prints `MODEL_REPORT` from the top of the script: `featuresImplemented` and `knownLimitations`.
 
-Measured on the recording machine (Apple Silicon, Chrome, 1440 × 900, headless): 60.0 fps, p95 16.7 ms, 162–217 draw calls, 105–130 k triangles, 0 errors. The panel can be opened on the title screen, in play and after a wreck.
+Measured on the recording machine (Apple Silicon, Chrome, 1440 × 900, headless): 60.0 fps, p95 16.7 ms, 162–217 draw calls, 127–130 k triangles, 0 errors. The panel can be opened on the title screen, in play and after a wreck.
 
 ## How it is built
 
-- `src/` holds twelve ordered parts — page shell and CSS, boot, core renderer, sky, sea, coast, lighthouse, effects, ships, game, UI, loop — and `tools/build.mjs` concatenates them into `last-light.html`. Edit the parts, then run the build; do not edit the bundle.
+- `src/` holds thirteen ordered parts — page shell and CSS, boot, core renderer, sky, sea, coast, lighthouse, effects, ships, game, UI, loop — and `tools/build.mjs` concatenates them into `last-light.html`. Edit the parts, then run the build; do not edit the bundle.
 - Every asset is generated at runtime: rock and hull meshes from code, the sail, wake, foam and paper textures from `<canvas>`, the sky, water, beam, rain and post from GLSL.
 - The water's four-wave sum lives in both JS (`seaHeight`) and the vertex shader, so ships, barrels, crests and the light pool float on the surface you see.
 - Toon shading is a four-step `DataTexture` ramp; ink lines are inverted hulls (smooth meshes) or scaled instanced shells (rocks). The custom shaders author sRGB colours directly with a `srgb()` helper and skip three's output conversion, which is what keeps the palette from washing out.
