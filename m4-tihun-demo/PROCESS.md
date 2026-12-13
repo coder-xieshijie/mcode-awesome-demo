@@ -2,7 +2,7 @@
 
 | 项 | 记录 |
 |---|---|
-| 运行环境 | MiniMax Code，模型 MiniMax M4；用到的 Skill：无。检查与录制用 playwright-core 1.65.0 驱动本机 Google Chrome 158（无头，Metal） |
+| 运行环境 | MiniMax Code，模型 MiniMax M4；用到的 Skill：`browser-use:control-in-app-browser`（最后在内置浏览器里实际播放一次）。其余检查与录制用 playwright-core 1.65.0 驱动本机 Google Chrome 158（无头，Metal） |
 | 耗时 | 约 1 小时 |
 | 人工介入 | 无：首轮 prompt 直出，之后没有追加消息，也没有手改 |
 | 关键阶段 | 见下 |
@@ -25,3 +25,4 @@
 8. 录制 1800 帧并与配乐合成。第一次 CRF 20 是 32.6 MB，超过 20 MB 上限，改 CRF 26 重录为 17.2 MB。
 9. 实时播放探测发现点击播放后音频调度引用了未定义的变量，影片不前进；修复后实测 30 fps，影片时间与音频时钟同步。
 10. 用最终代码重录视频和预览 GIF，写文档，同步根索引。
+11. 在 MCode 内置浏览器里打开页面并点击播放：4.5 秒后影片走到 4.53 秒，音频在运行，控制台无报错、无失败请求。
