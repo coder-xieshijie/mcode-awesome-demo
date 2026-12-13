@@ -3,10 +3,10 @@
 | 项 | 记录 |
 |---|---|
 | 运行环境 | MiniMax Code，模型 DeepSeek-Flash；本机 Google Chrome（Playwright 1.65.0 驱动，无头）做取帧与逐帧核对，ffmpeg 9.0.2 合成视频 |
-| 耗时 | 约 1.5 小时 |
+| 耗时 | 约 20 分钟 |
 | 人工介入 | 无：首轮 prompt 直出，之后没有追加消息，也没有手改 |
 | 关键阶段 | 见下 |
-| 成本 | 工具调用约 60 轮；token 未记录 |
+| 成本 | 工具调用约 45 轮；token 未记录 |
 
 首轮 prompt 见 [PROMPT.md](PROMPT.md)。
 

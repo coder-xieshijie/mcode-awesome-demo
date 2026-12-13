@@ -5,7 +5,7 @@
 | 项 | 位置 |
 |---|---|
 | prompt | [PROMPT.md](PROMPT.md) |
-| 过程 | [PROCESS.md](PROCESS.md)：MiniMax Code（模型 DeepSeek-Flash），约 1.5 小时 |
+| 过程 | [PROCESS.md](PROCESS.md)：MiniMax Code（模型 DeepSeek-Flash），约 20 分钟 |
 | 产物 | [index.html](index.html)：单文件 27 KB，无外部资源、无依赖、无网络请求 |
 | 视频 | [docs/demo.mp4](docs/demo.mp4)：27.0 秒，1280×960 / 30 fps，802 KB（正好五个循环，首尾相接）；[docs/preview.gif](docs/preview.gif)：5.4 秒一个整循环，640×480，157 KB |
 
