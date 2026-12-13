@@ -229,7 +229,10 @@ function perfTick(now) {
   }
   PERF.frames += 1;
   PERF.fpsAvg = (PERF.frames * 1000) / (now - PERF.start);
-  PERF.fpsNow = PERF.fpsNow ? lerp(PERF.fpsNow, 1000 / Math.max(dt, 0.01), 0.12) : 1000 / Math.max(dt, 0.01);
+  if (PERF.frames > 6) {
+    const inst = 1000 / Math.max(dt, 0.01);
+    PERF.fpsNow = PERF.fpsNow ? lerp(PERF.fpsNow, inst, 0.12) : inst;
+  }
 }
 
 function computeP95() {
