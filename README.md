@@ -4,9 +4,9 @@
 
 A curated showcase of demos built with MiniMax Code (MCode). Each subdirectory is a self-contained case study that records four artifacts: the original prompt, execution process, runnable deliverable, and demo video—designed for live demos, screen recordings, and side-by-side review.
 
-| [Emberline](pixel-game-demo/README.md) | [TORCHLIGHT DEPTHS](torchlight-depths/README.md) | [The Little Prince, scene by scene](little-prince/README.md) | [Slotbound Remake](slotbound-remake/README.md) | [Grape Bunch](grape-blender/README.md) | [Grape Bunch · three.js](grape-threejs/README.md) |
-|---|---|---|---|---|---|
-| ![Emberline](pixel-game-demo/docs/preview.gif) | ![TORCHLIGHT DEPTHS](torchlight-depths/docs/preview.gif) | ![The Little Prince, scene by scene](little-prince/docs/preview.gif) | ![Slotbound Remake](slotbound-remake/docs/preview.gif) | ![Grape Bunch](grape-blender/docs/preview.gif) | ![Grape Bunch · three.js](grape-threejs/docs/preview.gif) |
+| [Emberline](pixel-game-demo/README.md) | [TORCHLIGHT DEPTHS](torchlight-depths/README.md) | [The Little Prince, scene by scene](little-prince/README.md) | [Slotbound Remake](slotbound-remake/README.md) | [Grape Bunch](grape-blender/README.md) | [Sky City](sky-city-blender/README.md) | [Grape Bunch · three.js](grape-threejs/README.md) | [M4 Mascot Live2D](nanobanana-live2d/README.md) | [Mario · First Person](ds-m4-malia-demo/README.md) | [Twenty Styles · One Pelican](ds-tihun-demo/README.md) |
+|---|---|---|---|---|---|---|---|---|---|
+| ![Emberline](pixel-game-demo/docs/preview.gif) | ![TORCHLIGHT DEPTHS](torchlight-depths/docs/preview.gif) | ![The Little Prince, scene by scene](little-prince/docs/preview.gif) | ![Slotbound Remake](slotbound-remake/docs/preview.gif) | ![Grape Bunch](grape-blender/docs/preview.gif) | ![Sky City](sky-city-blender/docs/preview.gif) | ![Grape Bunch · three.js](grape-threejs/docs/preview.gif) | ![M4 Mascot Live2D](nanobanana-live2d/docs/preview.gif) | ![Mario · First Person](ds-m4-malia-demo/docs/preview.gif) | ![Twenty Styles · One Pelican](ds-tihun-demo/docs/preview.gif) |
 
 ## Demos
 
@@ -18,6 +18,10 @@ A curated showcase of demos built with MiniMax Code (MCode). Each subdirectory i
 | [`slotbound-remake`](slotbound-remake/README.md) | Slotbound Remake | 3×3 Slot Summon + Auto-Battle (Godot 4.7) | MiniMax M4; Godot 4.7.2 | 2026-12-04 | [PROMPT.md](slotbound-remake/PROMPT.md) | [PROCESS.md](slotbound-remake/PROCESS.md) · ~1.5 h | [dev/](slotbound-remake/dev/) | [demo.mp4](slotbound-remake/docs/demo.mp4) |
 | [`grape-blender`](grape-blender/README.md) | Grape Bunch | Blender Modeling from a Video Tutorial | MiniMax M4; Blender 5.2.1 (bpy), ffmpeg, Pillow | 2026-12-06 | [PROMPT.md](grape-blender/PROMPT.md) | [PROCESS.md](grape-blender/PROCESS.md) · ~2.5 h | [README](grape-blender/README.md) · [grape.blend](grape-blender/grape.blend) | [demo.mp4](grape-blender/docs/demo.mp4) |
 | [`grape-threejs`](grape-threejs/README.md) | Grape Bunch · three.js | Blender Model in three.js, Matched to Cycles | MiniMax M4; three.js r187, Blender 5.2.1 (bake), Playwright, ffmpeg | 2026-12-07 | [PROMPT.md](grape-threejs/PROMPT.md) | [PROCESS.md](grape-threejs/PROCESS.md) · ~2 h | [index.html](grape-threejs/index.html) | [demo.mp4](grape-threejs/docs/demo.mp4) |
+| [`sky-city-blender`](sky-city-blender/README.md) | Sky City | Floating Island Scene from a Video Tutorial (Blender) | MiniMax M4; Blender 5.2.1 (bpy, numpy, openvdb), ffmpeg, Pillow | 2026-12-06 | [PROMPT.md](sky-city-blender/PROMPT.md) | [PROCESS.md](sky-city-blender/PROCESS.md) · ~2.5 h | [README](sky-city-blender/README.md) · [sky_city.blend](sky-city-blender/sky_city.blend) | [demo.mp4](sky-city-blender/docs/demo.mp4) |
+| [`nanobanana-live2d`](nanobanana-live2d/README.md) | M4 Mascot Live2D | 32-Layer Decomposed Live2D-Style Rig Viewer (Single HTML) | Gemini 4 Carbon; Codex CLI, Nano Banana 3, WebGL, Pillow, Playwright, ffmpeg | 2026-12-09 | [PROMPT.md](nanobanana-live2d/PROMPT.md) · [refs](nanobanana-live2d/refs/) | [PROCESS.md](nanobanana-live2d/PROCESS.md) · ~1.5 h | [index.html](nanobanana-live2d/index.html) | [demo.mp4](nanobanana-live2d/docs/demo.mp4) |
+| [`ds-tihun-demo`](ds-tihun-demo/README.md) | Twenty Styles · One Pelican | 20 Art Styles × 1 Pelican, a Code-Generated 60 s Film | DeepSeek-Flash; p5.js 2.4, p5.brush 3.3, Web Audio, Playwright, ffmpeg | 2026-12-13 | [PROMPT.md](ds-tihun-demo/PROMPT.md) | [PROCESS.md](ds-tihun-demo/PROCESS.md) · ~40 min | [index.html](ds-tihun-demo/index.html) | [demo.mp4](ds-tihun-demo/docs/demo.mp4) |
+| [`ds-m4-malia-demo`](ds-m4-malia-demo/README.md) | Mario · First Person | First-Person 3D Platformer (Single HTML) | DeepSeek-Flash; three.js r187 (inlined), Web Audio, Playwright, ffmpeg | 2026-12-13 | [PROMPT.md](ds-m4-malia-demo/PROMPT.md) | [PROCESS.md](ds-m4-malia-demo/PROCESS.md) · ~1 h | [index.html](ds-m4-malia-demo/index.html) | [demo.mp4](ds-m4-malia-demo/docs/demo.mp4) |
 | [`ds4.1-malia-demo`](ds4.1-malia-demo/README.md) | MARIO 3D | First-Person 3D Mario Platformer (Single HTML) | DeepSeek v4.1 (DeepSeek-Flash); three.js r187 (inlined), Web Audio, Playwright, ffmpeg | 2026-12-13 | [PROMPT.md](ds4.1-malia-demo/PROMPT.md) | [PROCESS.md](ds4.1-malia-demo/PROCESS.md) · ~40 min | [index.html](ds4.1-malia-demo/index.html) | [demo.mp4](ds4.1-malia-demo/docs/demo.mp4) |
 
 ## Quick Start
@@ -51,6 +55,14 @@ open grape-threejs/docs/demo.mp4
 (cd grape-threejs && python3 -m http.server 8765 --bind 127.0.0.1)
 open http://127.0.0.1:8765/
 
+# Sky City: demo video / open the .blend (requires Blender 5.2; keep clouds/ next to it)
+open sky-city-blender/docs/demo.mp4
+open sky-city-blender/sky_city.blend
+
+# M4 Mascot Live2D: demo video / open single-file HTML directly in browser
+open nanobanana-live2d/docs/demo.mp4
+open nanobanana-live2d/index.html
+
 # MARIO 3D: demo video / open the single-file HTML directly in the browser
 open ds4.1-malia-demo/docs/demo.mp4
 open ds4.1-malia-demo/index.html
@@ -82,4 +94,6 @@ Code and documentation in this repository are released under the [MIT License](L
 - Prompts written by others keep their authors' rights; each `PROMPT.md` credits its source.
 - `grape-blender/grape.blend` packs Blender's bundled `sunset.exr` studio light (CC0, from Poly Haven) as the world lighting.
 - `grape-threejs/`: three.js r187 (MIT) under `vendor/three/`; the model, textures and view-transform LUT are generated by the scripts in that directory; `assets/grape.blend` and `assets/sunset.hdr` carry Blender's bundled `sunset.exr` (CC0, from Poly Haven).
+- `sky-city-blender/`: every asset (castle, bridges, vegetation, clouds) is generated by the scripts in that directory; there is no third-party material. The tutorial video is not included.
+- `ds-m4-malia-demo/`: three.js r187 (MIT) inlined; every texture, model, sound effect and music loop is generated by the code in that directory. No Nintendo assets are used.
 - `slotbound-remake/dev/assets/`: sprites, tiles, UI, effects, music and sound effects from [Ninja Adventure](https://pixel-boy.itch.io/ninja-adventure-asset-pack) (CC0); the slot lever and heart icon from [0x72 DungeonTileset II](https://0x72.itch.io/dungeontileset-ii) (CC0); symbol icons from [Dungeon Crawl Stone Soup tiles](https://github.com/crawl/tiles) (CC0); one UI sound from [Kenney Interface Sounds](https://kenney.nl/assets/interface-sounds) (CC0); Fusion Pixel 12px font (OFL), copied from `pixel-game-demo/assets/fonts/`. The joker symbol is original. License files are in `slotbound-remake/dev/assets/licenses/`.

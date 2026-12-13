@@ -1,0 +1,9 @@
+{
+  "name": "ds-tihun-demo-tools",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Frame + audio renderer for the Twenty Styles pelican film",
+  "dependencies": {
+    "playwright-core": "1.65.0"
+  }
+}

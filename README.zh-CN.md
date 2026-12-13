@@ -4,9 +4,9 @@
 
 用 MiniMax Code（MCode）制作的 demo 仓库。每个子目录是一个独立案例，留下四样东西：给模型的 prompt、执行过程、产物、演示视频，用于现场演示、录屏和回看。
 
-| [余烬防线](pixel-game-demo/README.md) | [火把地牢](torchlight-depths/README.md) | [小王子](little-prince/README.md) | [转运军团复刻](slotbound-remake/README.md) | [葡萄建模](grape-blender/README.md) | [葡萄 · three.js](grape-threejs/README.md) |
-|---|---|---|---|---|---|
-| ![余烬防线](pixel-game-demo/docs/preview.gif) | ![火把地牢](torchlight-depths/docs/preview.gif) | ![小王子](little-prince/docs/preview.gif) | ![转运军团复刻](slotbound-remake/docs/preview.gif) | ![葡萄建模](grape-blender/docs/preview.gif) | ![葡萄 · three.js](grape-threejs/docs/preview.gif) |
+| [余烬防线](pixel-game-demo/README.md) | [火把地牢](torchlight-depths/README.md) | [小王子](little-prince/README.md) | [转运军团复刻](slotbound-remake/README.md) | [葡萄建模](grape-blender/README.md) | [天空之城](sky-city-blender/README.md) | [葡萄 · three.js](grape-threejs/README.md) | [M4 看板娘 Live2D](nanobanana-live2d/README.md) | [第一人称马里奥](ds-m4-malia-demo/README.md) | [白鹈鹕的二十种画法](ds-tihun-demo/README.md) |
+|---|---|---|---|---|---|---|---|---|---|
+| ![余烬防线](pixel-game-demo/docs/preview.gif) | ![火把地牢](torchlight-depths/docs/preview.gif) | ![小王子](little-prince/docs/preview.gif) | ![转运军团复刻](slotbound-remake/docs/preview.gif) | ![葡萄建模](grape-blender/docs/preview.gif) | ![天空之城](sky-city-blender/docs/preview.gif) | ![葡萄 · three.js](grape-threejs/docs/preview.gif) | ![M4 看板娘 Live2D](nanobanana-live2d/docs/preview.gif) | ![第一人称马里奥](ds-m4-malia-demo/docs/preview.gif) | ![白鹈鹕的二十种画法](ds-tihun-demo/docs/preview.gif) |
 
 ## 索引
 
@@ -18,6 +18,10 @@
 | [`slotbound-remake`](slotbound-remake/README.md) | 转运军团 Slotbound 复刻 | 3×3 老虎机召唤 + 自动战斗（Godot 4.7） | MiniMax M4，Godot 4.7.2 | 2026-12-04 | [PROMPT.md](slotbound-remake/PROMPT.md) | [PROCESS.md](slotbound-remake/PROCESS.md) · 约 1.5 小时 | [dev/](slotbound-remake/dev/) | [demo.mp4](slotbound-remake/docs/demo.mp4) |
 | [`grape-blender`](grape-blender/README.md) | 葡萄建模 | 按 B 站教程用 Blender 建模 | MiniMax M4，Blender 5.2.1（bpy）、ffmpeg、Pillow | 2026-12-06 | [PROMPT.md](grape-blender/PROMPT.md) | [PROCESS.md](grape-blender/PROCESS.md) · 约 2.5 小时 | [README](grape-blender/README.md) · [grape.blend](grape-blender/grape.blend) | [demo.mp4](grape-blender/docs/demo.mp4) |
 | [`grape-threejs`](grape-threejs/README.md) | 葡萄 · three.js | 把 Blender 模型导入 three.js 实时渲染，观感对成片校准 | MiniMax M4，three.js r187、Blender 5.2.1（烘焙）、Playwright、ffmpeg | 2026-12-07 | [PROMPT.md](grape-threejs/PROMPT.md) | [PROCESS.md](grape-threejs/PROCESS.md) · 约 2 小时 | [index.html](grape-threejs/index.html) | [demo.mp4](grape-threejs/docs/demo.mp4) |
+| [`sky-city-blender`](sky-city-blender/README.md) | 天空之城 | 按 B 站教程用 Blender 搭浮空岛 | MiniMax M4，Blender 5.2.1（bpy、numpy、openvdb）、ffmpeg、Pillow | 2026-12-06 | [PROMPT.md](sky-city-blender/PROMPT.md) | [PROCESS.md](sky-city-blender/PROCESS.md) · 约 2.5 小时 | [README](sky-city-blender/README.md) · [sky_city.blend](sky-city-blender/sky_city.blend) | [demo.mp4](sky-city-blender/docs/demo.mp4) |
+| [`nanobanana-live2d`](nanobanana-live2d/README.md) | M4 看板娘 Live2D | 32 层拆分可动立绘 Rig Viewer（单 HTML） | Gemini 4 Carbon，Codex CLI、Nano Banana 3、WebGL、Pillow、Playwright、ffmpeg | 2026-12-09 | [PROMPT.md](nanobanana-live2d/PROMPT.md) · [refs](nanobanana-live2d/refs/) | [PROCESS.md](nanobanana-live2d/PROCESS.md) · 约 1.5 小时 | [index.html](nanobanana-live2d/index.html) | [demo.mp4](nanobanana-live2d/docs/demo.mp4) |
+| [`ds-tihun-demo`](ds-tihun-demo/README.md) | 白鹈鹕的二十种画法 | 20 种画风 × 1 只鹈鹕，全代码生成的 60 秒动画 | DeepSeek-Flash，p5.js 2.4、p5.brush 3.3、Web Audio、Playwright、ffmpeg | 2026-12-13 | [PROMPT.md](ds-tihun-demo/PROMPT.md) | [PROCESS.md](ds-tihun-demo/PROCESS.md) · 约 40 分钟 | [index.html](ds-tihun-demo/index.html) | [demo.mp4](ds-tihun-demo/docs/demo.mp4) |
+| [`ds-m4-malia-demo`](ds-m4-malia-demo/README.md) | 第一人称马里奥 | 第一人称 3D 平台跳跃（单 HTML） | DeepSeek-Flash，three.js r187（内联）、Web Audio、Playwright、ffmpeg | 2026-12-13 | [PROMPT.md](ds-m4-malia-demo/PROMPT.md) | [PROCESS.md](ds-m4-malia-demo/PROCESS.md) · 约 1 小时 | [index.html](ds-m4-malia-demo/index.html) | [demo.mp4](ds-m4-malia-demo/docs/demo.mp4) |
 | [`ds4.1-malia-demo`](ds4.1-malia-demo/README.md) | 马里奥 3D | 第一人称 3D 平台跳跃（单 HTML） | DeepSeek v4.1（DeepSeek-Flash）、three.js r187（内联）、Web Audio、Playwright、ffmpeg | 2026-12-13 | [PROMPT.md](ds4.1-malia-demo/PROMPT.md) | [PROCESS.md](ds4.1-malia-demo/PROCESS.md) · 约 40 分钟 | [index.html](ds4.1-malia-demo/index.html) | [demo.mp4](ds4.1-malia-demo/docs/demo.mp4) |
 
 ## 快速演示
@@ -51,6 +55,14 @@ open grape-threejs/docs/demo.mp4
 (cd grape-threejs && python3 -m http.server 8765 --bind 127.0.0.1)
 open http://127.0.0.1:8765/
 
+# 天空之城：演示视频 / 打开工程（需要 Blender 5.2；clouds/ 目录要和工程放在一起）
+open sky-city-blender/docs/demo.mp4
+open sky-city-blender/sky_city.blend
+
+# M4 看板娘 Live2D：演示视频 / 浏览器直接打开单文件 HTML
+open nanobanana-live2d/docs/demo.mp4
+open nanobanana-live2d/index.html
+
 # 马里奥 3D：演示视频 / 浏览器直接打开单文件
 open ds4.1-malia-demo/docs/demo.mp4
 open ds4.1-malia-demo/index.html
@@ -82,4 +94,6 @@ open ds4.1-malia-demo/index.html
 - 别人写的 prompt 归原作者，出处写在各自的 `PROMPT.md`。
 - `grape-blender/grape.blend` 打包了 Blender 自带的 `sunset.exr` 环境光（CC0，来自 Poly Haven）。
 - `grape-threejs/`：`vendor/three/` 是 three.js r187（MIT）；模型、贴图和视图变换 LUT 由该目录下的脚本生成；`assets/grape.blend` 和 `assets/sunset.hdr` 带 Blender 自带的 `sunset.exr`（CC0，来自 Poly Haven）。
+- `sky-city-blender/`：城堡、拱桥、植被、云等全部由该目录下的脚本生成，没有第三方素材。教程视频没有入库。
+- `ds-m4-malia-demo/`：内联 three.js r187（MIT）；贴图、模型、音效和音乐全部由该目录下的代码生成，没有使用任天堂的任何素材。
 - `slotbound-remake/dev/assets/`：角色、地块、界面、特效、音乐和音效来自 [Ninja Adventure](https://pixel-boy.itch.io/ninja-adventure-asset-pack)（CC0）；老虎机拉杆和心形图标来自 [0x72 DungeonTileset II](https://0x72.itch.io/dungeontileset-ii)（CC0）；符号图标来自 [Dungeon Crawl Stone Soup tiles](https://github.com/crawl/tiles)（CC0）；一个界面音来自 [Kenney Interface Sounds](https://kenney.nl/assets/interface-sounds)（CC0）；Fusion Pixel 12px 字体（OFL），从 `pixel-game-demo/assets/fonts/` 拷来。小丑符号是自绘的。许可文件在 `slotbound-remake/dev/assets/licenses/`。

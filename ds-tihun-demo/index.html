@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:,">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Twenty Styles · One Pelican — 一只白鹈鹕的二十次穿越</title>
+<style>
+  :root { color-scheme: dark; }
+  html, body { margin: 0; height: 100%; background: #0a0907; overflow: hidden; }
+  body { display: grid; place-items: center; font-family: "Helvetica Neue", Helvetica, Arial, "PingFang SC", sans-serif; }
+  #stage { position: relative; width: min(100vw, 177.7778vh); aspect-ratio: 16 / 9; background: #12100c; }
+  #art, #type { position: absolute; inset: 0; width: 100% !important; height: 100% !important; }
+  #art canvas { width: 100% !important; height: 100% !important; display: block; }
+  #type { z-index: 3; }
+  #hint {
+    position: absolute; z-index: 5; left: 50%; bottom: 18px; transform: translateX(-50%);
+    color: rgba(255,248,232,.72); font-size: 12px; letter-spacing: .18em; text-transform: uppercase;
+    background: rgba(12,10,8,.42); border: 1px solid rgba(255,248,232,.14); padding: 8px 14px; border-radius: 999px;
+    backdrop-filter: blur(6px); cursor: pointer; transition: opacity .4s; user-select: none;
+  }
+  #hint:hover { opacity: 1; }
+  body.playing #hint { opacity: .0; pointer-events: none; }
+  body.capture #hint, body.capture #badge { display: none !important; }
+  #badge {
+    position: absolute; z-index: 5; right: 14px; top: 12px; color: rgba(255,248,232,.4);
+    font-size: 10px; letter-spacing: .22em; text-transform: uppercase; pointer-events: none;
+  }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="art"></div>
+  <canvas id="type" width="1600" height="900"></canvas>
+  <div id="hint">click for sound · 点击开启声音</div>
+  <div id="badge">p5.js + p5.brush · web audio</div>
+</div>
+<script src="vendor/p5.v2.min.js"></script>
+<script src="vendor/p5.brush.js"></script>
+<script src="src/00-core.js"></script>
+<script src="src/10-rig.js"></script>
+<script src="src/20-scenes-ancient.js"></script>
+<script src="src/21-scenes-modern.js"></script>
+<script src="src/22-scenes-digital.js"></script>
+<script src="src/30-audio.js"></script>
+<script src="src/40-film.js"></script>
+</body>
+</html>

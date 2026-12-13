@@ -1,0 +1,16 @@
+import { chromium } from 'playwright-core';
+import path from 'path';
+const t = process.argv[2] || '2.0';
+const out = process.argv[3] || 'shot.png';
+const browser = await chromium.launch({ channel: 'chrome', headless: true });
+const page = await browser.newPage({ viewport: { width: 1600, height: 900 }, deviceScaleFactor: 1 });
+const errs = [];
+page.on('console', m => { if (m.type() === 'error') errs.push(m.text().slice(0, 300)); });
+page.on('pageerror', e => errs.push('PAGEERROR ' + String(e).slice(0, 400)));
+await page.goto('http://127.0.0.1:8766/?capture=1&t=' + t, { waitUntil: 'load' });
+await page.waitForFunction('window.__ready === true', { timeout: 20000 });
+await page.waitForTimeout(700);
+await page.screenshot({ path: path.resolve(out) });
+console.log('errors:', JSON.stringify(errs));
+console.log('scenes:', await page.evaluate('window.__meta().scenes.length'));
+await browser.close();
