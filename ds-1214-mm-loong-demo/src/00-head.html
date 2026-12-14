@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>龙行六界 · LOONG: Six Worlds, One Bone</title>
+<style>
+  :root {
+    --bg: #0b0a09;
+    --panel: #141210;
+    --panel-2: #1b1815;
+    --ink: #ece2ce;
+    --muted: #9d927e;
+    --gold: #c9a45c;
+    --gold-soft: rgba(201, 164, 92, .28);
+    --line: rgba(236, 226, 206, .12);
+    --c0: #9e8b6c; --c1: #d9c8a6; --c2: #e8e1d2; --c3: #c92522;
+    --c4: #d99a45; --c5: #45e0ff; --c6: #ffd24a; --c7: #8f826a;
+  }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; margin: 0; }
+  body {
+    background:
+      radial-gradient(1200px 700px at 50% -10%, #24201a 0%, rgba(20, 17, 14, 0) 62%),
+      radial-gradient(1000px 500px at 50% 112%, #17130f 0%, rgba(11, 10, 9, 0) 70%),
+      var(--bg);
+    color: var(--ink);
+    font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  body::before {
+    content: "";
+    position: fixed; inset: 0; pointer-events: none; opacity: .35; z-index: 0;
+    background-image: radial-gradient(rgba(255,255,255,.035) .6px, transparent .7px);
+    background-size: 3px 3px;
+  }
+  #app {
+    position: relative; z-index: 1;
+    width: min(96vw, calc((100vh - 164px) * 16 / 9), 1480px);
+    margin: 0 auto;
+    padding: 10px 0 8px;
+    display: flex; flex-direction: column; gap: 9px;
+  }
+  .masthead {
+    display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    height: 36px; padding: 0 4px; flex: 0 0 auto;
+  }
+  .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+  .seal {
+    width: 30px; height: 30px; flex: 0 0 auto; border-radius: 5px;
+    background: #a52b22; color: #f4e6cf; display: grid; place-items: center;
+    font-family: "Kaiti SC", "STKaiti", "KaiTi", "Songti SC", serif;
+    font-size: 19px; line-height: 1; box-shadow: inset 0 0 0 1px rgba(255,235,205,.28), 0 4px 14px rgba(0,0,0,.45);
+    transform: rotate(-2deg);
+  }
+  .brand h1 {
+    margin: 0; font-family: "Songti SC", "STSong", "Noto Serif SC", serif;
+    font-size: 19px; font-weight: 700; letter-spacing: .18em; line-height: 1.05; white-space: nowrap;
+  }
+  .brand p {
+    margin: 3px 0 0; font-size: 9px; letter-spacing: .24em; color: var(--muted);
+    text-transform: uppercase; white-space: nowrap;
+  }
+  .tagline { margin: 0; font-size: 12px; color: #b7aa94; letter-spacing: .06em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .tagline b { color: var(--gold); font-weight: 500; }
+  .player {
+    background: var(--panel); border: 1px solid var(--line); border-radius: 16px; overflow: hidden;
+    box-shadow: 0 32px 80px rgba(0,0,0,.55), 0 2px 0 rgba(255,255,255,.04) inset;
+    flex: 0 0 auto;
+  }
+  .stage { position: relative; width: 100%; aspect-ratio: 16 / 9; background: #080706; overflow: hidden; }
+  #film { display: block; width: 100%; height: 100%; background: #000; }
+  .sound-chip {
+    position: absolute; right: 16px; bottom: 14px; z-index: 4;
+    appearance: none; border: 1px solid rgba(236,226,206,.28); border-radius: 999px;
+    background: rgba(12, 11, 10, .72); color: #f1e6d0; backdrop-filter: blur(8px);
+    font: inherit; font-size: 12px; letter-spacing: .05em; padding: 7px 13px; cursor: pointer;
+    transition: opacity .35s ease, transform .35s ease, background .2s, border-color .2s;
+    box-shadow: 0 8px 24px rgba(0,0,0,.35);
+  }
+  .sound-chip:hover { background: rgba(34, 28, 20, .9); border-color: var(--gold); }
+  .sound-chip.hide { opacity: 0; pointer-events: none; transform: translateY(6px); }
+  .loading {
+    position: absolute; inset: 0; z-index: 6; display: grid; place-items: center;
+    background: #0b0a09; color: var(--gold); font-family: "Songti SC", serif;
+    letter-spacing: .4em; font-size: 15px; transition: opacity .45s ease; pointer-events: none;
+  }
+  .loading.gone { opacity: 0; }
+  .transport {
+    display: flex; align-items: center; gap: 12px;
+    padding: 9px 14px 10px; background: linear-gradient(180deg, #151310, #100e0c);
+    border-top: 1px solid rgba(236,226,206,.07); min-height: 58px;
+  }
+  .ctl-btn {
+    appearance: none; border: 1px solid rgba(236,226,206,.14); background: #1d1a16; color: #e9ddc8;
+    height: 34px; padding: 0 12px; border-radius: 10px; cursor: pointer; font: inherit; font-size: 12px;
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px; white-space: nowrap;
+    transition: background .18s, border-color .18s, color .18s, transform .1s; flex: 0 0 auto;
+  }
+  .ctl-btn:hover { background: #2a241d; border-color: rgba(201,164,92,.5); color: #fff5e2; }
+  .ctl-btn.on { background: rgba(201,164,92,.18); border-color: rgba(201,164,92,.62); color: #ffe8ba; }
+  .ctl-btn:active { transform: scale(.96); }
+  .ctl-btn:focus-visible, .chap:focus-visible, .sound-chip:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+  .ctl-btn svg { width: 16px; height: 16px; fill: currentColor; display: block; }
+  .ctl-btn.play {
+    width: 36px; height: 36px; padding: 0; border-radius: 50%; background: var(--gold); color: #18130d; border-color: transparent;
+    box-shadow: 0 4px 14px rgba(201,164,92,.22);
+  }
+  .ctl-btn.play:hover { background: #e2bd74; color: #120e09; }
+  .time { font-variant-numeric: tabular-nums; font-size: 12px; color: #cfc2ab; letter-spacing: .04em; min-width: 88px; white-space: nowrap; flex: 0 0 auto; }
+  .time .sep { color: #6c6253; margin: 0 4px; }
+  .scrub-wrap { flex: 1 1 auto; min-width: 120px; display: flex; flex-direction: column; gap: 3px; }
+  .chapters { position: relative; height: 17px; }
+  .chap {
+    position: absolute; top: 0; transform: translateX(-50%); appearance: none; background: none; border: 0; padding: 1px 4px;
+    color: #847966; font: inherit; font-size: 10px; letter-spacing: .04em; cursor: pointer; white-space: nowrap;
+    transition: color .2s; border-radius: 4px;
+  }
+  .chap:first-child { transform: none; }
+  .chap:hover { color: #f2e5cf; }
+  .chap.on { color: var(--gold); }
+  .chap.on::after { content: ""; display: block; height: 1px; margin: 2px auto 0; background: currentColor; opacity: .65; width: 14px; }
+  .scrub { position: relative; height: 22px; cursor: pointer; }
+  .segs { position: absolute; left: 0; right: 0; top: 8px; height: 6px; display: flex; gap: 2px; pointer-events: none; }
+  .seg { height: 100%; border-radius: 3px; opacity: .42; background: var(--c); min-width: 2px; }
+  .seg.live { opacity: .85; }
+  .fill {
+    position: absolute; left: 0; top: 8px; height: 6px; width: 0; border-radius: 3px; pointer-events: none;
+    background: linear-gradient(90deg, rgba(255,255,255,.1), rgba(255,255,255,.42));
+    mix-blend-mode: screen; opacity: .9;
+  }
+  .knob {
+    position: absolute; top: 5px; left: 0; width: 12px; height: 12px; margin-left: -6px; border-radius: 50%;
+    background: #f4e7cf; border: 2px solid #1a1612; box-shadow: 0 0 0 2px rgba(201,164,92,.8), 0 3px 9px rgba(0,0,0,.6);
+    pointer-events: none; transition: transform .12s ease;
+  }
+  .scrub:hover .knob { transform: scale(1.16); }
+  #range {
+    position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer;
+  }
+  .foot {
+    display: flex; align-items: center; gap: 16px; padding: 0 6px; height: 18px;
+    font-size: 10.5px; color: #7d7261; letter-spacing: .04em; white-space: nowrap; overflow: hidden; flex: 0 0 auto;
+  }
+  .foot .dim { margin-left: auto; color: #665d50; }
+  /* capture mode: only the 16:9 film fills the viewport */
+  html.capture, html.capture body { background: #000; overflow: hidden; width: 100%; height: 100%; }
+  html.capture #app { width: 100vw; height: 100vh; max-width: none; padding: 0; margin: 0; gap: 0; display: block; }
+  html.capture .masthead, html.capture .transport, html.capture .foot, html.capture .sound-chip, html.capture .loading { display: none !important; }
+  html.capture .player { width: 100vw; height: 100vh; border: 0; border-radius: 0; box-shadow: none; background: #000; }
+  html.capture .stage { width: 100vw; height: 100vh; aspect-ratio: auto; }
+  html.capture #film { width: 100vw; height: 100vh; object-fit: contain; }
+  @media (max-width: 900px) {
+    #app { width: 98vw; padding-top: 8px; }
+    .tagline, .foot .dim { display: none; }
+    .chapters { display: none; }
+    .transport { gap: 8px; padding: 8px 10px; }
+    .time { min-width: 0; }
+    #soundBtn { padding: 0 8px; }
+  }
+  @media (max-width: 640px) {
+    .brand p { display: none; }
+    .foot span:nth-child(n+3) { display: none; }
+    #replayBtn { display: none; }
+  }
+</style>
+</head>
+<body>
+<div id="app">
+  <header class="masthead">
+    <div class="brand">
+      <span class="seal" aria-hidden="true">龙</span>
+      <div>
+        <h1>龙行六界</h1>
+        <p>LOONG · SIX WORLDS, ONE BONE</p>
+      </div>
+    </div>
+    <p class="tagline">一条东方龙 · 一具骨架 · <b>六种材质</b> · 50 秒连续飞行</p>
+  </header>
+  <main class="player" aria-label="龙行六界 动画播放器">
+    <div class="stage" id="stage">
+      <canvas id="film" width="1600" height="900" aria-label="一条中国龙沿连续航迹穿越六个风格世界的动画"></canvas>
+      <button id="soundChip" class="sound-chip" type="button">♪ 点击开启合成配乐</button>
+      <div id="loading" class="loading">研 墨 中</div>
+    </div>
+    <div class="transport" id="transport">
+      <button id="playBtn" class="ctl-btn play" type="button" aria-label="暂停" title="播放 / 暂停（空格）">
+        <svg id="icoPause" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1.2"/><rect x="14" y="5" width="4" height="14" rx="1.2"/></svg>
+        <svg id="icoPlay" viewBox="0 0 24 24" aria-hidden="true" style="display:none"><path d="M8 5.4v13.2a1 1 0 0 0 1.53.85l10.2-6.6a1 1 0 0 0 0-1.7L9.53 4.55A1 1 0 0 0 8 5.4z"/></svg>
+      </button>
+      <div class="time" aria-live="off"><span id="curTime">00:00</span><span class="sep">/</span><span>00:50</span></div>
+      <div class="scrub-wrap">
+        <div class="chapters" id="chapters"></div>
+        <div class="scrub" id="scrub">
+          <div class="segs" id="segs"></div>
+          <div class="fill" id="fill"></div>
+          <div class="knob" id="knob"></div>
+          <input id="range" type="range" min="0" max="50" step="0.01" value="0" aria-label="播放进度，拖动跳转">
+        </div>
+      </div>
+      <button id="soundBtn" class="ctl-btn" type="button" aria-label="开关配乐" title="声音开关（M）">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.4l4.6 3.8V5.7L7.4 9.5H4zm11.2-.9a5 5 0 0 1 0 6.8l1.3 1.3a6.8 6.8 0 0 0 0-9.4l-1.3 1.3zm2.6-2.6a8.7 8.7 0 0 1 0 12l1.3 1.3a10.5 10.5 0 0 0 0-14.6l-1.3 1.3z"/></svg>
+        <span id="soundLbl">声音 关</span>
+      </button>
+      <button id="replayBtn" class="ctl-btn" type="button" aria-label="从头重播" title="从头重播（R）">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5a7 7 0 1 0 6.6 9.3l-2-.6A5 5 0 1 1 12 7c1.4 0 2.7.6 3.6 1.5L13 11h7V4l-2.3 2.3A8.9 8.9 0 0 0 12 5z"/></svg>
+      </button>
+    </div>
+  </main>
+  <footer class="foot">
+    <span>空格 播放 / 暂停</span><span>← → 跳转 2 秒</span><span>M 声音</span><span>R 重播</span>
+    <span class="dim">Canvas 2D + Web Audio · 运行时零网络请求 · 无外部素材</span>
+  </footer>
+</div>
+<script>
