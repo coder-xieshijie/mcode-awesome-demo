@@ -4,9 +4,9 @@
 
 A curated showcase of demos built with MiniMax Code (MCode). Each subdirectory is a self-contained case study that records four artifacts: the original prompt, execution process, runnable deliverable, and demo video—designed for live demos, screen recordings, and side-by-side review.
 
-| [Emberline](pixel-game-demo/README.md) | [TORCHLIGHT DEPTHS](torchlight-depths/README.md) | [The Little Prince, scene by scene](little-prince/README.md) | [Slotbound Remake](slotbound-remake/README.md) | [Grape Bunch](grape-blender/README.md) | [Sky City](sky-city-blender/README.md) | [Grape Bunch · three.js](grape-threejs/README.md) | [M4 Mascot Live2D](nanobanana-live2d/README.md) | [Mario · First Person](ds-m4-malia-demo/README.md) | [Twenty Styles · One Pelican](ds-tihun-demo/README.md) | [Last Light](m4-light-demo/README.md) | [Pelican Ride · Twenty Paintings](m4-tihun-demo/README.md) | [Pixel Wizard](ds-m4-wizard-demo/README.md) | [The Last Sigil](ds-wizard-demo/README.md) | [Loong: Six Worlds](ds-loong-demo/README.md) |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| ![Emberline](pixel-game-demo/docs/preview.gif) | ![TORCHLIGHT DEPTHS](torchlight-depths/docs/preview.gif) | ![The Little Prince, scene by scene](little-prince/docs/preview.gif) | ![Slotbound Remake](slotbound-remake/docs/preview.gif) | ![Grape Bunch](grape-blender/docs/preview.gif) | ![Sky City](sky-city-blender/docs/preview.gif) | ![Grape Bunch · three.js](grape-threejs/docs/preview.gif) | ![M4 Mascot Live2D](nanobanana-live2d/docs/preview.gif) | ![Mario · First Person](ds-m4-malia-demo/docs/preview.gif) | ![Twenty Styles · One Pelican](ds-tihun-demo/docs/preview.gif) | ![Last Light](m4-light-demo/docs/preview.gif) | ![Pelican Ride · Twenty Paintings](m4-tihun-demo/docs/preview.gif) | ![Pixel Wizard](ds-m4-wizard-demo/docs/preview.gif) | ![The Last Sigil](ds-wizard-demo/docs/preview.gif) | ![Loong: Six Worlds](ds-loong-demo/docs/preview.gif) |
+| [Emberline](pixel-game-demo/README.md) | [TORCHLIGHT DEPTHS](torchlight-depths/README.md) | [The Little Prince, scene by scene](little-prince/README.md) | [Slotbound Remake](slotbound-remake/README.md) | [Grape Bunch](grape-blender/README.md) | [Sky City](sky-city-blender/README.md) | [Grape Bunch · three.js](grape-threejs/README.md) | [M4 Mascot Live2D](nanobanana-live2d/README.md) | [Mario · First Person](ds-m4-malia-demo/README.md) | [Twenty Styles · One Pelican](ds-tihun-demo/README.md) | [Last Light](m4-light-demo/README.md) | [Pelican Ride · Twenty Paintings](m4-tihun-demo/README.md) | [Pixel Wizard](ds-m4-wizard-demo/README.md) | [The Last Sigil](ds-wizard-demo/README.md) | [Loong: Six Worlds](ds-loong-demo/README.md) | [Between Frames](ds-1214-tihun-demo/README.md) |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| ![Emberline](pixel-game-demo/docs/preview.gif) | ![TORCHLIGHT DEPTHS](torchlight-depths/docs/preview.gif) | ![The Little Prince, scene by scene](little-prince/docs/preview.gif) | ![Slotbound Remake](slotbound-remake/docs/preview.gif) | ![Grape Bunch](grape-blender/docs/preview.gif) | ![Sky City](sky-city-blender/docs/preview.gif) | ![Grape Bunch · three.js](grape-threejs/docs/preview.gif) | ![M4 Mascot Live2D](nanobanana-live2d/docs/preview.gif) | ![Mario · First Person](ds-m4-malia-demo/docs/preview.gif) | ![Twenty Styles · One Pelican](ds-tihun-demo/docs/preview.gif) | ![Last Light](m4-light-demo/docs/preview.gif) | ![Pelican Ride · Twenty Paintings](m4-tihun-demo/docs/preview.gif) | ![Pixel Wizard](ds-m4-wizard-demo/docs/preview.gif) | ![The Last Sigil](ds-wizard-demo/docs/preview.gif) | ![Loong: Six Worlds](ds-loong-demo/docs/preview.gif) | ![Between Frames](ds-1214-tihun-demo/docs/preview.gif) |
 
 ## Demos
 
@@ -28,6 +28,7 @@ A curated showcase of demos built with MiniMax Code (MCode). Each subdirectory i
 | [`ds-m4-wizard-demo`](ds-m4-wizard-demo/README.md) | Pixel Wizard | Animated 16-Bit Pixel Sprite (Single HTML) | DeepSeek-Flash; Canvas 2D (zero dependencies), Playwright, ffmpeg | 2026-12-13 | [PROMPT.md](ds-m4-wizard-demo/PROMPT.md) | [PROCESS.md](ds-m4-wizard-demo/PROCESS.md) · ~20 min | [index.html](ds-m4-wizard-demo/index.html) | [demo.mp4](ds-m4-wizard-demo/docs/demo.mp4) |
 | [`ds-wizard-demo`](ds-wizard-demo/README.md) | The Last Sigil | 128×96 Pixel Wizard Spell Loop (Single HTML) | DeepSeek-Flash; Canvas 2D (zero dependencies), Playwright, ffmpeg | 2026-12-13 | [PROMPT.md](ds-wizard-demo/PROMPT.md) | [PROCESS.md](ds-wizard-demo/PROCESS.md) · ~30 min | [index.html](ds-wizard-demo/index.html) | [demo.mp4](ds-wizard-demo/docs/demo.mp4) |
 | [`ds-loong-demo`](ds-loong-demo/README.md) | Loong: Six Worlds | One Dragon, Six Mediums, One Continuous Flight Path (Single HTML) | DeepSeek-Flash; Canvas 2D, Web Audio, Playwright, ffmpeg | 2026-12-14 | [PROMPT.md](ds-loong-demo/PROMPT.md) | [PROCESS.md](ds-loong-demo/PROCESS.md) · ~3 h | [index.html](ds-loong-demo/index.html) | [demo.mp4](ds-loong-demo/docs/demo.mp4) |
+| [`ds-1214-tihun-demo`](ds-1214-tihun-demo/README.md) | Between Frames | 20 Art Styles × 1 Pelican, a Code-Generated 60 s Film | DeepSeek-Flash; p5.js 2.4, p5.brush 3.3, Web Audio, Playwright, ffmpeg | 2026-12-14 | [PROMPT.md](ds-1214-tihun-demo/PROMPT.md) | [PROCESS.md](ds-1214-tihun-demo/PROCESS.md) · ~30 min | [index.html](ds-1214-tihun-demo/index.html) | [demo.mp4](ds-1214-tihun-demo/docs/demo.mp4) |
 
 ## Quick Start
 
@@ -87,6 +88,10 @@ open ds-m4-wizard-demo/index.html
 # The Last Sigil: demo video / open the single-file HTML directly in the browser
 open ds-wizard-demo/docs/demo.mp4
 open ds-wizard-demo/index.html
+
+# Between Frames: demo video / open directly in browser
+open ds-1214-tihun-demo/docs/demo.mp4
+open ds-1214-tihun-demo/index.html
 ```
 
 ## Conventions
@@ -121,3 +126,4 @@ Code and documentation in this repository are released under the [MIT License](L
 - `m4-light-demo/`: three.js r187 (MIT) is loaded from a CDN at run time and is not included in the repository; every texture, model and effect is generated by the code in that directory.
 - `m4-tihun-demo/vendor/`: p5.js 2.4.0 (LGPL-2.1) and p5.brush 3.3.2 (MIT), with their license files alongside; every frame and all music are generated by the code in that directory, and there is no other third-party material.
 - `ds-loong-demo/`: every frame, texture and note is generated by the code in that directory; there is no third-party material.
+- `ds-1214-tihun-demo/vendor/`: p5.js 2.4.0 (LGPL-2.1) and p5.brush 3.3.2 (MIT), with their license files alongside; every frame and all music are generated by the code in that directory, and there is no other third-party material.

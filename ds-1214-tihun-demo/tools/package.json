@@ -1,0 +1,9 @@
+{
+  "name": "ds-1214-tihun-demo-tools",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Deterministic frame and audio renderer for Between Frames",
+  "dependencies": {
+    "playwright-core": "1.65.0"
+  }
+}
