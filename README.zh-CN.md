@@ -4,9 +4,9 @@
 
 用 MiniMax Code（MCode）制作的 demo 仓库。每个子目录是一个独立案例，留下四样东西：给模型的 prompt、执行过程、产物、演示视频，用于现场演示、录屏和回看。
 
-| [余烬防线](pixel-game-demo/README.md) | [火把地牢](torchlight-depths/README.md) | [小王子](little-prince/README.md) | [转运军团复刻](slotbound-remake/README.md) | [葡萄建模](grape-blender/README.md) | [天空之城](sky-city-blender/README.md) | [葡萄 · three.js](grape-threejs/README.md) | [M4 看板娘 Live2D](nanobanana-live2d/README.md) | [第一人称马里奥](ds-m4-malia-demo/README.md) | [白鹈鹕的二十种画法](ds-tihun-demo/README.md) | [最后的灯](m4-light-demo/README.md) | [鹈鹕骑行 · 二十幅画](m4-tihun-demo/README.md) | [像素巫师](ds-m4-wizard-demo/README.md) | [最后一枚符文](ds-wizard-demo/README.md) |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| ![余烬防线](pixel-game-demo/docs/preview.gif) | ![火把地牢](torchlight-depths/docs/preview.gif) | ![小王子](little-prince/docs/preview.gif) | ![转运军团复刻](slotbound-remake/docs/preview.gif) | ![葡萄建模](grape-blender/docs/preview.gif) | ![天空之城](sky-city-blender/docs/preview.gif) | ![葡萄 · three.js](grape-threejs/docs/preview.gif) | ![M4 看板娘 Live2D](nanobanana-live2d/docs/preview.gif) | ![第一人称马里奥](ds-m4-malia-demo/docs/preview.gif) | ![白鹈鹕的二十种画法](ds-tihun-demo/docs/preview.gif) | ![最后的灯](m4-light-demo/docs/preview.gif) | ![鹈鹕骑行](m4-tihun-demo/docs/preview.gif) | ![像素巫师](ds-m4-wizard-demo/docs/preview.gif) | ![最后一枚符文](ds-wizard-demo/docs/preview.gif) |
+| [余烬防线](pixel-game-demo/README.md) | [火把地牢](torchlight-depths/README.md) | [小王子](little-prince/README.md) | [转运军团复刻](slotbound-remake/README.md) | [葡萄建模](grape-blender/README.md) | [天空之城](sky-city-blender/README.md) | [葡萄 · three.js](grape-threejs/README.md) | [M4 看板娘 Live2D](nanobanana-live2d/README.md) | [第一人称马里奥](ds-m4-malia-demo/README.md) | [白鹈鹕的二十种画法](ds-tihun-demo/README.md) | [最后的灯](m4-light-demo/README.md) | [鹈鹕骑行 · 二十幅画](m4-tihun-demo/README.md) | [像素巫师](ds-m4-wizard-demo/README.md) | [最后一枚符文](ds-wizard-demo/README.md) | [龙行六界](ds-loong-demo/README.md) |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| ![余烬防线](pixel-game-demo/docs/preview.gif) | ![火把地牢](torchlight-depths/docs/preview.gif) | ![小王子](little-prince/docs/preview.gif) | ![转运军团复刻](slotbound-remake/docs/preview.gif) | ![葡萄建模](grape-blender/docs/preview.gif) | ![天空之城](sky-city-blender/docs/preview.gif) | ![葡萄 · three.js](grape-threejs/docs/preview.gif) | ![M4 看板娘 Live2D](nanobanana-live2d/docs/preview.gif) | ![第一人称马里奥](ds-m4-malia-demo/docs/preview.gif) | ![白鹈鹕的二十种画法](ds-tihun-demo/docs/preview.gif) | ![最后的灯](m4-light-demo/docs/preview.gif) | ![鹈鹕骑行](m4-tihun-demo/docs/preview.gif) | ![像素巫师](ds-m4-wizard-demo/docs/preview.gif) | ![最后一枚符文](ds-wizard-demo/docs/preview.gif) | ![龙行六界](ds-loong-demo/docs/preview.gif) |
 
 ## 索引
 
@@ -27,6 +27,7 @@
 | [`m4-tihun-demo`](m4-tihun-demo/README.md) | 鹈鹕骑行 · 二十幅画 | 20 个时代的代码绘画与配乐，60 秒动画 | MiniMax M4，p5.js 2.4、p5.brush 3.3、Web Audio、Playwright、ffmpeg | 2026-12-13 | [PROMPT.md](m4-tihun-demo/PROMPT.md) | [PROCESS.md](m4-tihun-demo/PROCESS.md) · 约 1 小时 | [index.html](m4-tihun-demo/index.html) | [demo.mp4](m4-tihun-demo/docs/demo.mp4) |
 | [`ds-m4-wizard-demo`](ds-m4-wizard-demo/README.md) | 像素巫师 Pixel Wizard | 全代码绘制的 16 位像素精灵动画（单 HTML） | DeepSeek-Flash，Canvas 2D（零依赖）、Playwright、ffmpeg | 2026-12-13 | [PROMPT.md](ds-m4-wizard-demo/PROMPT.md) | [PROCESS.md](ds-m4-wizard-demo/PROCESS.md) · 约 20 分钟 | [index.html](ds-m4-wizard-demo/index.html) | [demo.mp4](ds-m4-wizard-demo/docs/demo.mp4) |
 | [`ds-wizard-demo`](ds-wizard-demo/README.md) | 最后一枚符文 The Last Sigil | 128×96 像素巫师循环动画（单 HTML） | DeepSeek-Flash，Canvas 2D（零依赖）、Playwright、ffmpeg | 2026-12-13 | [PROMPT.md](ds-wizard-demo/PROMPT.md) | [PROCESS.md](ds-wizard-demo/PROCESS.md) · 约 30 分钟 | [index.html](ds-wizard-demo/index.html) | [demo.mp4](ds-wizard-demo/docs/demo.mp4) |
+| [`ds-loong-demo`](ds-loong-demo/README.md) | 龙行六界 Loong: Six Worlds | 一条龙、六种材质、一条连续航迹（单 HTML） | DeepSeek-Flash，Canvas 2D、Web Audio、Playwright、ffmpeg | 2026-12-14 | [PROMPT.md](ds-loong-demo/PROMPT.md) | [PROCESS.md](ds-loong-demo/PROCESS.md) · 约 3 小时 | [index.html](ds-loong-demo/index.html) | [demo.mp4](ds-loong-demo/docs/demo.mp4) |
 
 ## 快速演示
 
@@ -119,3 +120,4 @@ open ds-wizard-demo/index.html
 - `slotbound-remake/dev/assets/`：角色、地块、界面、特效、音乐和音效来自 [Ninja Adventure](https://pixel-boy.itch.io/ninja-adventure-asset-pack)（CC0）；老虎机拉杆和心形图标来自 [0x72 DungeonTileset II](https://0x72.itch.io/dungeontileset-ii)（CC0）；符号图标来自 [Dungeon Crawl Stone Soup tiles](https://github.com/crawl/tiles)（CC0）；一个界面音来自 [Kenney Interface Sounds](https://kenney.nl/assets/interface-sounds)（CC0）；Fusion Pixel 12px 字体（OFL），从 `pixel-game-demo/assets/fonts/` 拷来。小丑符号是自绘的。许可文件在 `slotbound-remake/dev/assets/licenses/`。
 - `m4-light-demo/`：three.js r187（MIT）在运行时从 CDN 加载，没有随仓库分发；贴图、模型和效果全部由该目录下的代码生成。
 - `m4-tihun-demo/vendor/`：p5.js 2.4.0（LGPL-2.1）与 p5.brush 3.3.2（MIT），许可文件在同目录；画面与配乐全部由该目录的代码生成，没有其他第三方素材。
+- `ds-loong-demo/`：画面、纹理和每一个音符都由该目录的代码生成，没有第三方素材。

@@ -1,0 +1,20 @@
+const { chromium } = require('playwright-core');
+const path = require('path');
+(async () => {
+  const t = process.argv[2] || '4';
+  const soloArg = process.argv[3];
+  const solo = (soloArg && soloArg !== 'x') ? soloArg : null;
+  const out = process.argv[4] || path.join(__dirname, 'shot.png');
+  const browser = await chromium.launch({ channel: 'chrome', headless: true });
+  const page = await browser.newPage({ viewport: { width: 1600, height: 900 }, deviceScaleFactor: 1 });
+  const errs = [];
+  page.on('console', m => { if (m.type() === 'error') errs.push(m.text().slice(0, 300)); });
+  page.on('pageerror', e => errs.push('PAGEERROR ' + String(e).slice(0, 400)));
+  const url = 'file://' + path.resolve(__dirname, '..', 'index.html') + '?capture=1&t=' + t + (solo !== null ? '&solo=' + solo : '');
+  await page.goto(url, { waitUntil: 'load' });
+  await page.waitForFunction('window.__ready === true', { timeout: 20000 }).catch(() => {});
+  await page.waitForTimeout(150);
+  await page.screenshot({ path: out });
+  console.log('shot', out, 'errors', JSON.stringify(errs.slice(0, 6)));
+  await browser.close();
+})();
