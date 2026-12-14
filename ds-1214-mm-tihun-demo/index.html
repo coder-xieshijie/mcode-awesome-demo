@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:,">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>二十道画框 Twenty Frames — 一只白鹈鹕的 20 种画法</title>
+<style>
+  :root { color-scheme: dark; --ink:#efe7d7; --dim:rgba(239,231,215,.56); --accent:#e2aa4d; --line:rgba(239,231,215,.2); }
+  html, body { margin: 0; height: 100%; background: #0a0908; overflow: hidden; }
+  body { font-family: "Helvetica Neue", Helvetica, Arial, "PingFang SC", "Hiragino Sans GB", sans-serif; color: var(--ink); }
+  #app { height: 100%; display: flex; flex-direction: column; min-height: 0; }
+  #stageWrap { flex: 1; min-height: 0; display: grid; place-items: center; }
+  #stage {
+    position: relative; width: min(100vw, calc((100vh - 66px) * 16 / 9));
+    aspect-ratio: 16 / 9; background: #0d0b09; overflow: hidden;
+    box-shadow: 0 22px 90px rgba(0,0,0,.6);
+  }
+  #art, #hud { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
+  #art { z-index: 1; }
+  #art canvas { width: 100% !important; height: 100% !important; display: block; }
+  #svgWrap {
+    position: absolute; z-index: 3; display: none; pointer-events: none; overflow: hidden;
+    left: 55.15625%; top: 15.55556%; width: 40.46875%; height: 64.72222%;
+  }
+  #svgArt { width: 100%; height: 100%; display: block; overflow: visible; }
+  #hud { z-index: 5; pointer-events: none; }
+  #controls {
+    height: 66px; flex: 0 0 66px; width: min(100vw, 1280px); margin: 0 auto;
+    display: flex; align-items: center; gap: 12px; padding: 0 18px; box-sizing: border-box;
+    color: var(--ink); font-size: 13px;
+  }
+  #controls button {
+    background: transparent; color: var(--ink); border: 1px solid var(--line);
+    height: 34px; padding: 0 12px; border-radius: 999px; cursor: pointer; font: inherit;
+    transition: background .15s, border-color .15s, color .15s;
+  }
+  #controls button:hover { background: rgba(239,231,215,.08); border-color: rgba(239,231,215,.45); }
+  #controls button:focus-visible, #seek:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  #playBtn { width: 44px; padding: 0 !important; font-size: 12px; letter-spacing: -1px; }
+  #restartBtn { width: 38px; padding: 0 !important; font-size: 15px; }
+  #soundBtn.pulse { color: #1c160c; background: var(--accent); border-color: var(--accent); animation: pulse 1.7s ease-in-out infinite; }
+  #soundBtn.pulse:hover { background: #f0c171; }
+  #soundBtn:disabled { opacity: .65; cursor: progress; }
+  @keyframes pulse { 0%, 100% { box-shadow: 0 0 0 0 rgba(226,170,77,.35); } 50% { box-shadow: 0 0 0 7px rgba(226,170,77,0); } }
+  #time { min-width: 78px; color: var(--dim); font: 12px "SF Mono", ui-monospace, Menlo, Consolas, monospace; letter-spacing: .06em; }
+  #seek { flex: 1; height: 18px; accent-color: var(--accent); cursor: pointer; background: transparent; }
+  #sceneLabel { min-width: 154px; max-width: 200px; color: var(--dim); font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-align: right; }
+  #hintKey { color: rgba(239,231,215,.4); font-size: 11px; letter-spacing: .06em; white-space: nowrap; }
+  #hintKey kbd { font: inherit; border: 1px solid rgba(239,231,215,.22); border-radius: 4px; padding: 1px 5px; }
+  body.capture #controls { display: none; }
+  body.capture #stageWrap { display: block; }
+  body.capture #app { display: block; }
+  body.capture #stage { width: 100vw; height: 100vh; aspect-ratio: auto; max-width: none; max-height: none; box-shadow: none; }
+  @media (max-width: 900px) { #hintKey { display: none; } #sceneLabel { display: none; } #controls { gap: 8px; padding: 0 10px; } }
+</style>
+</head>
+<body>
+<div id="app">
+  <div id="stageWrap">
+    <div id="stage">
+      <div id="art"></div>
+      <div id="svgWrap"><svg id="svgArt" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 450" preserveAspectRatio="xMidYMid meet" role="img" aria-label="由代码逐笔生成的鹈鹕与自行车 SVG"></svg></div>
+      <canvas id="hud" width="1280" height="720"></canvas>
+    </div>
+  </div>
+  <div id="controls">
+    <button id="playBtn" aria-label="暂停或继续" title="空格：暂停 / 继续">❚❚</button>
+    <button id="soundBtn" class="pulse" aria-label="开启或关闭声音" title="M：声音">♪ 开启声音</button>
+    <span id="time">0:00</span>
+    <input id="seek" type="range" min="0" max="60" step="0.01" value="0" aria-label="播放进度">
+    <span id="sceneLabel">片头</span>
+    <button id="restartBtn" aria-label="从头播放" title="R：从头播放">↺</button>
+    <span id="hintKey"><kbd>Space</kbd> 暂停　<kbd>←</kbd> <kbd>→</kbd> 换幅　<kbd>M</kbd> 声音</span>
+  </div>
+</div>
+<script>
+// p5 2.x 会去取界面翻译文件；本片不联网，直接拒掉这类请求。
+(function () {
+  var f = window.fetch.bind(window);
+  window.fetch = function (url, opts) {
+    return /\.json(\?|$)|translations\//.test(String(url)) ? Promise.reject(new Error('offline')) : f(url, opts);
+  };
+})();
+</script>
+<script src="vendor/p5.v2.min.js"></script>
+<script>p5.disableFriendlyErrors = true;</script>
+<script src="vendor/p5.brush.js"></script>
+<script src="src/00-core.js"></script>
+<script src="src/10-rig.js"></script>
+<script src="src/20-scenes-a.js"></script>
+<script src="src/21-scenes-b.js"></script>
+<script src="src/22-scenes-c.js"></script>
+<script src="src/23-scenes-d.js"></script>
+<script src="src/30-audio.js"></script>
+<script src="src/40-editor.js"></script>
+<script src="src/50-film.js"></script>
+</body>
+</html>

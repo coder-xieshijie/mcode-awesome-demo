@@ -1,0 +1,9 @@
+{
+  "name": "ds-1214-mm-tihun-demo-tools",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Frame renderer and audio exporter for Twenty Frames",
+  "dependencies": {
+    "playwright-core": "1.65.0"
+  }
+}
