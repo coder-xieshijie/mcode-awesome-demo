@@ -103,7 +103,7 @@ function drawTitle(t) {
   if (seal > 0) {
     ctx.save();
     ctx.globalAlpha = seal;
-    ctx.translate(1030, 372);
+    ctx.translate(1140, 352);
     ctx.rotate(-.04);
     ctx.fillStyle = '#a92c24';
     ctx.fillRect(0, 0, 54, 54);

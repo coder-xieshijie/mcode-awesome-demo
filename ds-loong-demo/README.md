@@ -9,7 +9,7 @@
 | prompt | [PROMPT.md](PROMPT.md)：首轮输入原文 |
 | 过程 | [PROCESS.md](PROCESS.md)：MiniMax Code，DeepSeek-Flash，约 3 小时 |
 | 产物 | [index.html](index.html)：单文件，无依赖、无外部资源、运行时零网络请求 |
-| 视频 | [docs/demo.mp4](docs/demo.mp4)：52.5 秒，1440×810 / 30 fps，带合成配乐；[docs/preview.gif](docs/preview.gif)：6 秒预览 |
+| 视频 | [docs/demo.mp4](docs/demo.mp4)：52.5 秒，1440×810 / 30 fps，带合成配乐；[docs/preview.gif](docs/preview.gif)：5.6 秒预览，640×360 / 12 fps |
 
 ## 运行
 
