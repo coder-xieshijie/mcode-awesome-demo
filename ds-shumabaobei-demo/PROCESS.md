@@ -52,7 +52,7 @@
 7. **成片、预览与交互验证**（15:09–15:14，约 5 分钟）
    - 写 `tools/render.mjs`，第一次跑因 `spawn` 的 `stderr: 'inherit'` 返回 `null` 报空指针，改为 `'pipe'` 后正常。首版 CRF 18 成片 44.13 MB，超出 20 MB 约定；把颗粒透明度 0.46→0.38、改用 CRF 24 重录，得到 **18.16 MiB / 8.46 Mbps**。抽 1:1 裁切图确认平涂边缘仍清晰。
    - 写 `tools/sheet.mjs + tile.py` 生成九格总览；写 `tools/gif.sh`，前两次分别 9.5 MB 与 5.5 MB，缩到 600 宽 / 10 fps / 144 色后仍 5.5 MB，最后降到 128 色得到 **4.80 MiB**。
-   - 实时页首次测试发现内嵌音频 `readyState=0 / duration=null`：`<script>window.__AUDIO_SRC=...</script>` 被放在主脚本之后，主脚本执行时 `window.__AUDIO_SRC` 还未定义。把音频脚本移到主脚本之前，并在 `bootFilm` 里兜底赋值；再把播放循环改成「声音开启时以 `audio.currentTime` 为主时钟」。复测：点击后 `paused=false`、`duration=18`、`readyState=4`，画面与音频时间差 0.007 s，跳转、循环、暂停与章节按钮均正常。
+   - 实时页首次测试发现内嵌音频 `readyState=0 / duration=null`：`<script>window.__AUDIO_SRC=...</script>` 被放在主脚本之后，主脚本执行时 `window.__AUDIO_SRC` 还未定义。把音频脚本移到主脚本之前，并在 `bootFilm` 里兜底赋值；再把播放循环改成「声音开启时以 `audio.currentTime` 为主时钟」。复测：点击后 `paused=false`、`duration=18`、`readyState=4`，画面与音频时间差在 0.02 s 内（实测 0.007–0.014 s），跳转、循环、暂停与章节按钮均正常。
    - 把全部检查收进 `tools/verify.mjs`，**19/19 通过**。
 
 8. **文档与根索引**（15:14–15:20，约 6 分钟）
