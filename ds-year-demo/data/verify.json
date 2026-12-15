@@ -1,0 +1,654 @@
+{
+  "consoleErrors": [],
+  "pageErrors": [],
+  "views": {
+    "desktop": {
+      "real": {
+        "scrollWidth": 1440,
+        "innerWidth": 1440,
+        "overflow": [],
+        "overlapCount": 0,
+        "overlaps": [],
+        "pageHeight": 7716
+      },
+      "persona": {
+        "scrollWidth": 1440,
+        "innerWidth": 1440,
+        "overflow": [],
+        "overlapCount": 0,
+        "overlaps": [],
+        "pageHeight": 7816
+      },
+      "modeAfterToggle": "mode-persona | false | switch label: 当前：表面人设。点击切换到真实底色",
+      "excusesOpen": {
+        "scrollWidth": 1440,
+        "innerWidth": 1440,
+        "overflow": [],
+        "overlapCount": 0,
+        "overlaps": [],
+        "pageHeight": 8247
+      },
+      "afterKeys": {
+        "scrollWidth": 1440,
+        "innerWidth": 1440,
+        "overflow": [],
+        "overlapCount": 0,
+        "overlaps": [],
+        "pageHeight": 8061
+      }
+    },
+    "mobile": {
+      "real": {
+        "scrollWidth": 390,
+        "innerWidth": 390,
+        "overflow": [],
+        "overlapCount": 0,
+        "overlaps": [],
+        "pageHeight": 11783
+      },
+      "persona": {
+        "scrollWidth": 390,
+        "innerWidth": 390,
+        "overflow": [],
+        "overlapCount": 0,
+        "overlaps": [],
+        "pageHeight": 11820
+      },
+      "modeAfterToggle": "mode-persona | false | switch label: 当前：表面人设。点击切换到真实底色",
+      "excusesOpen": {
+        "scrollWidth": 390,
+        "innerWidth": 390,
+        "overflow": [],
+        "overlapCount": 0,
+        "overlaps": [],
+        "pageHeight": 12642
+      },
+      "afterKeys": {
+        "scrollWidth": 390,
+        "innerWidth": 390,
+        "overflow": [],
+        "overlapCount": 0,
+        "overlaps": [],
+        "pageHeight": 12332
+      }
+    },
+    "tablet": {
+      "real": {
+        "scrollWidth": 820,
+        "innerWidth": 820,
+        "overflow": [],
+        "overlapCount": 0,
+        "overlaps": [],
+        "pageHeight": 9627
+      },
+      "persona": {
+        "scrollWidth": 820,
+        "innerWidth": 820,
+        "overflow": [],
+        "overlapCount": 0,
+        "overlaps": [],
+        "pageHeight": 9686
+      },
+      "modeAfterToggle": "mode-persona | false | switch label: 当前：表面人设。点击切换到真实底色",
+      "excusesOpen": {
+        "scrollWidth": 820,
+        "innerWidth": 820,
+        "overflow": [],
+        "overlapCount": 0,
+        "overlaps": [],
+        "pageHeight": 10202
+      },
+      "afterKeys": {
+        "scrollWidth": 820,
+        "innerWidth": 820,
+        "overflow": [],
+        "overlapCount": 0,
+        "overlaps": [],
+        "pageHeight": 9999
+      }
+    }
+  },
+  "interactions": {
+    "desktop_excuses": [
+      {
+        "broken": true,
+        "expanded": "true",
+        "bustH": 186,
+        "tap": "收回借口 ↑"
+      },
+      {
+        "broken": true,
+        "expanded": "true",
+        "bustH": 186,
+        "tap": "收回借口 ↑"
+      },
+      {
+        "broken": true,
+        "expanded": "true",
+        "bustH": 159,
+        "tap": "收回借口 ↑"
+      }
+    ],
+    "desktop_excuseClose": {
+      "broken": false,
+      "expanded": "false",
+      "bustH": 62
+    },
+    "desktop_keys": {
+      "count": 8,
+      "results": [
+        {
+          "no": "0002",
+          "hit": "102",
+          "phrase": "「按推荐，都同意」",
+          "sub": "73 个会话",
+          "pressed": 1
+        },
+        {
+          "no": "0003",
+          "hit": "54",
+          "phrase": "「现在什么进度了？」",
+          "sub": "50 个会话",
+          "pressed": 1
+        },
+        {
+          "no": "0004",
+          "hit": "4",
+          "phrase": "「100 倍」",
+          "sub": "跨 3 条线",
+          "pressed": 1
+        },
+        {
+          "no": "0005",
+          "hit": "113",
+          "phrase": "「继续」",
+          "sub": "两个字",
+          "pressed": 1
+        },
+        {
+          "no": "0006",
+          "hit": "13",
+          "phrase": "「先给方案，别实现」",
+          "sub": "13 个会话",
+          "pressed": 1
+        },
+        {
+          "no": "0007",
+          "hit": "63",
+          "phrase": "「减法 / 轻量 / 不要过度」",
+          "sub": "56 个会话",
+          "pressed": 1
+        },
+        {
+          "no": "0008",
+          "hit": "36",
+          "phrase": "「三家理论」",
+          "sub": "22 个会话",
+          "pressed": 1
+        },
+        {
+          "no": "0009",
+          "hit": "19",
+          "phrase": "「一次写成，不要补丁」",
+          "sub": "18 个会话",
+          "pressed": 1
+        }
+      ]
+    },
+    "desktop_dialog": {
+      "open": true,
+      "card": {
+        "w": 470,
+        "h": 588,
+        "top": 179,
+        "bottom": 766
+      },
+      "vh": 1000,
+      "vw": 1440,
+      "outside": [],
+      "overlaps": [
+        {
+          "a": "年度精神鉴定",
+          "b": "2026",
+          "area": 23
+        },
+        {
+          "a": "2026",
+          "b": "确诊 · 可救",
+          "area": 12
+        }
+      ],
+      "items": [
+        {
+          "cls": "SPAN",
+          "top": 273,
+          "bottom": 282
+        },
+        {
+          "cls": "SPAN",
+          "top": 273,
+          "bottom": 282
+        },
+        {
+          "cls": "vc-kicker",
+          "top": 364,
+          "bottom": 374
+        },
+        {
+          "cls": "vc-quote",
+          "top": 382,
+          "bottom": 462
+        },
+        {
+          "cls": "vc-rx",
+          "top": 471,
+          "bottom": 495
+        },
+        {
+          "cls": "SPAN",
+          "top": 581,
+          "bottom": 599
+        },
+        {
+          "cls": "B",
+          "top": 596,
+          "bottom": 615
+        },
+        {
+          "cls": "I",
+          "top": 613,
+          "bottom": 627
+        },
+        {
+          "cls": "SPAN",
+          "top": 643,
+          "bottom": 654
+        },
+        {
+          "cls": "SPAN",
+          "top": 643,
+          "bottom": 654
+        },
+        {
+          "cls": "SPAN",
+          "top": 643,
+          "bottom": 654
+        },
+        {
+          "cls": "vc-grades",
+          "top": 657,
+          "bottom": 673
+        },
+        {
+          "cls": "vc-sign",
+          "top": 677,
+          "bottom": 687
+        }
+      ]
+    },
+    "desktop_dialogClosedEsc": true,
+    "desktop_dialogClosedBtn": true,
+    "mobile_excuses": [
+      {
+        "broken": true,
+        "expanded": "true",
+        "bustH": 325,
+        "tap": "收回借口 ↑"
+      },
+      {
+        "broken": true,
+        "expanded": "true",
+        "bustH": 281,
+        "tap": "收回借口 ↑"
+      },
+      {
+        "broken": true,
+        "expanded": "true",
+        "bustH": 253,
+        "tap": "收回借口 ↑"
+      }
+    ],
+    "mobile_excuseClose": {
+      "broken": false,
+      "expanded": "false",
+      "bustH": 62
+    },
+    "mobile_keys": {
+      "count": 8,
+      "results": [
+        {
+          "no": "0002",
+          "hit": "102",
+          "phrase": "「按推荐，都同意」",
+          "sub": "73 个会话",
+          "pressed": 1
+        },
+        {
+          "no": "0003",
+          "hit": "54",
+          "phrase": "「现在什么进度了？」",
+          "sub": "50 个会话",
+          "pressed": 1
+        },
+        {
+          "no": "0004",
+          "hit": "4",
+          "phrase": "「100 倍」",
+          "sub": "跨 3 条线",
+          "pressed": 1
+        },
+        {
+          "no": "0005",
+          "hit": "113",
+          "phrase": "「继续」",
+          "sub": "两个字",
+          "pressed": 1
+        },
+        {
+          "no": "0006",
+          "hit": "13",
+          "phrase": "「先给方案，别实现」",
+          "sub": "13 个会话",
+          "pressed": 1
+        },
+        {
+          "no": "0007",
+          "hit": "63",
+          "phrase": "「减法 / 轻量 / 不要过度」",
+          "sub": "56 个会话",
+          "pressed": 1
+        },
+        {
+          "no": "0008",
+          "hit": "36",
+          "phrase": "「三家理论」",
+          "sub": "22 个会话",
+          "pressed": 1
+        },
+        {
+          "no": "0009",
+          "hit": "19",
+          "phrase": "「一次写成，不要补丁」",
+          "sub": "18 个会话",
+          "pressed": 1
+        }
+      ]
+    },
+    "mobile_dialog": {
+      "open": true,
+      "card": {
+        "w": 359,
+        "h": 448,
+        "top": 170,
+        "bottom": 619
+      },
+      "vh": 844,
+      "vw": 390,
+      "outside": [],
+      "overlaps": [
+        {
+          "a": "年度精神鉴定",
+          "b": "2026",
+          "area": 27
+        },
+        {
+          "a": "2026",
+          "b": "确诊 · 可救",
+          "area": 32
+        }
+      ],
+      "items": [
+        {
+          "cls": "SPAN",
+          "top": 197,
+          "bottom": 208
+        },
+        {
+          "cls": "SPAN",
+          "top": 197,
+          "bottom": 208
+        },
+        {
+          "cls": "vc-kicker",
+          "top": 270,
+          "bottom": 280
+        },
+        {
+          "cls": "vc-quote",
+          "top": 289,
+          "bottom": 377
+        },
+        {
+          "cls": "vc-rx",
+          "top": 387,
+          "bottom": 413
+        },
+        {
+          "cls": "SPAN",
+          "top": 480,
+          "bottom": 499
+        },
+        {
+          "cls": "B",
+          "top": 497,
+          "bottom": 517
+        },
+        {
+          "cls": "I",
+          "top": 515,
+          "bottom": 530
+        },
+        {
+          "cls": "SPAN",
+          "top": 548,
+          "bottom": 560
+        },
+        {
+          "cls": "SPAN",
+          "top": 548,
+          "bottom": 560
+        },
+        {
+          "cls": "SPAN",
+          "top": 548,
+          "bottom": 560
+        },
+        {
+          "cls": "vc-grades",
+          "top": 564,
+          "bottom": 581
+        },
+        {
+          "cls": "vc-sign",
+          "top": 585,
+          "bottom": 596
+        }
+      ]
+    },
+    "mobile_dialogClosedEsc": true,
+    "mobile_dialogClosedBtn": true,
+    "tablet_excuses": [
+      {
+        "broken": true,
+        "expanded": "true",
+        "bustH": 203,
+        "tap": "收回借口 ↑"
+      },
+      {
+        "broken": true,
+        "expanded": "true",
+        "bustH": 186,
+        "tap": "收回借口 ↑"
+      },
+      {
+        "broken": true,
+        "expanded": "true",
+        "bustH": 186,
+        "tap": "收回借口 ↑"
+      }
+    ],
+    "tablet_excuseClose": {
+      "broken": false,
+      "expanded": "false",
+      "bustH": 62
+    },
+    "tablet_keys": {
+      "count": 8,
+      "results": [
+        {
+          "no": "0002",
+          "hit": "102",
+          "phrase": "「按推荐，都同意」",
+          "sub": "73 个会话",
+          "pressed": 1
+        },
+        {
+          "no": "0003",
+          "hit": "54",
+          "phrase": "「现在什么进度了？」",
+          "sub": "50 个会话",
+          "pressed": 1
+        },
+        {
+          "no": "0004",
+          "hit": "4",
+          "phrase": "「100 倍」",
+          "sub": "跨 3 条线",
+          "pressed": 1
+        },
+        {
+          "no": "0005",
+          "hit": "113",
+          "phrase": "「继续」",
+          "sub": "两个字",
+          "pressed": 1
+        },
+        {
+          "no": "0006",
+          "hit": "13",
+          "phrase": "「先给方案，别实现」",
+          "sub": "13 个会话",
+          "pressed": 1
+        },
+        {
+          "no": "0007",
+          "hit": "63",
+          "phrase": "「减法 / 轻量 / 不要过度」",
+          "sub": "56 个会话",
+          "pressed": 1
+        },
+        {
+          "no": "0008",
+          "hit": "36",
+          "phrase": "「三家理论」",
+          "sub": "22 个会话",
+          "pressed": 1
+        },
+        {
+          "no": "0009",
+          "hit": "19",
+          "phrase": "「一次写成，不要补丁」",
+          "sub": "18 个会话",
+          "pressed": 1
+        }
+      ]
+    },
+    "tablet_dialog": {
+      "open": true,
+      "card": {
+        "w": 470,
+        "h": 588,
+        "top": 269,
+        "bottom": 856
+      },
+      "vh": 1180,
+      "vw": 820,
+      "outside": [],
+      "overlaps": [
+        {
+          "a": "年度精神鉴定",
+          "b": "2026",
+          "area": 39
+        },
+        {
+          "a": "2026",
+          "b": "确诊 · 可救",
+          "area": 14
+        }
+      ],
+      "items": [
+        {
+          "cls": "SPAN",
+          "top": 323,
+          "bottom": 335
+        },
+        {
+          "cls": "SPAN",
+          "top": 323,
+          "bottom": 335
+        },
+        {
+          "cls": "vc-kicker",
+          "top": 417,
+          "bottom": 430
+        },
+        {
+          "cls": "vc-quote",
+          "top": 440,
+          "bottom": 544
+        },
+        {
+          "cls": "vc-rx",
+          "top": 555,
+          "bottom": 586
+        },
+        {
+          "cls": "SPAN",
+          "top": 674,
+          "bottom": 696
+        },
+        {
+          "cls": "B",
+          "top": 693,
+          "bottom": 717
+        },
+        {
+          "cls": "I",
+          "top": 715,
+          "bottom": 733
+        },
+        {
+          "cls": "SPAN",
+          "top": 754,
+          "bottom": 768
+        },
+        {
+          "cls": "SPAN",
+          "top": 754,
+          "bottom": 768
+        },
+        {
+          "cls": "SPAN",
+          "top": 754,
+          "bottom": 768
+        },
+        {
+          "cls": "vc-grades",
+          "top": 772,
+          "bottom": 793
+        },
+        {
+          "cls": "vc-sign",
+          "top": 798,
+          "bottom": 810
+        }
+      ]
+    },
+    "tablet_dialogClosedEsc": true,
+    "tablet_dialogClosedBtn": true
+  },
+  "download": {
+    "suggested": "xieshijie-2026-verdict.png",
+    "bytes": 222349
+  }
+}
