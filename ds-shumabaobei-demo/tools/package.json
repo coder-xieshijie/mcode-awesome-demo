@@ -1,0 +1,15 @@
+{
+  "name": "ds-shumabaobei-demo-tools",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Build, audio master, render and verification scripts for ds-shumabaobei-demo",
+  "scripts": {
+    "build": "node build.mjs",
+    "shoot": "node shoot.mjs",
+    "render": "node render.mjs",
+    "sheet": "node sheet.mjs"
+  },
+  "dependencies": {
+    "playwright-core": "1.65.0"
+  }
+}
