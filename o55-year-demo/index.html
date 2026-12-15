@@ -1,0 +1,891 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>(2026) 码审字第 1159 号 · MCode 特别法庭年度判决书</title>
+<meta name="description" content="被告人谢世杰与 MiniMax Code 相识 152 天的年度判决书：从轻情节、八项罪状、当庭对质、口头禅复读机、借口驳回与可截屏判词卡。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;900&family=Ma+Shan+Zheng&family=JetBrains+Mono:wght@400;700&family=Bodoni+Moda:opsz,wght@6..96,700;6..96,900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#efe8d8; --paper-2:#e6dcc6; --ink:#17140f; --ink-2:#3b352c; --mute:#7a7062;
+  --red:#b3261a; --red-2:#d2412c; --hl:rgba(236,205,70,.78); --rule:#17140f;
+  --serif:"Noto Serif SC","Songti SC","STSong","SimSun",serif;
+  --display:"Bodoni Moda","Noto Serif SC",serif;
+  --mono:"JetBrains Mono","SFMono-Regular",Menlo,Consolas,monospace;
+  --hand:"Ma Shan Zheng","Kaiti SC","STKaiti","KaiTi",cursive;
+  --pad:clamp(18px,4.2vw,56px);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{
+  margin:0;color:var(--ink);font-family:var(--serif);font-size:17px;line-height:1.75;
+  background-color:var(--paper);
+  background-image:
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.35  0 0 0 0 0.28  0 0 0 0 0.18  0 0 0 .22 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"),
+    radial-gradient(120% 80% at 50% 0%, rgba(255,255,255,.35), transparent 60%),
+    radial-gradient(140% 120% at 50% 120%, rgba(120,90,40,.16), transparent 60%);
+  overflow-x:hidden;
+}
+::selection{background:var(--red);color:var(--paper)}
+a{color:inherit}
+.sheet{max-width:1180px;margin:0 auto;padding:0 var(--pad) 80px;position:relative}
+
+/* ---------- 顶栏 ---------- */
+.topline{
+  display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
+  font-family:var(--mono);font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;
+  padding:18px 0 10px;border-bottom:1px solid var(--rule);
+}
+.topline span:nth-child(2){color:var(--red)}
+.mast{padding:clamp(28px,6vw,72px) 0 30px;border-bottom:6px double var(--rule);position:relative}
+.kicker{font-family:var(--mono);font-size:12px;letter-spacing:.24em;color:var(--red);margin:0 0 18px;text-transform:uppercase}
+.kicker b{background:var(--red);color:var(--paper);padding:2px 8px;margin-right:10px;letter-spacing:.1em}
+h1{
+  font-weight:900;font-size:clamp(44px,8.4vw,112px);line-height:1.04;letter-spacing:-.02em;
+  margin:0 0 26px;max-width:12.5em;
+}
+h1 .small{display:block;font-size:.34em;letter-spacing:.02em;font-weight:600;color:var(--ink-2);margin-bottom:.5em}
+h1 em{font-style:normal;background:linear-gradient(transparent 62%,var(--hl) 62%);padding:0 .06em}
+.deck{font-size:clamp(17px,1.9vw,21px);line-height:1.8;max-width:40em;margin:0;color:var(--ink-2)}
+.deck strong{color:var(--ink)}
+
+.party{display:grid;grid-template-columns:1fr 220px;gap:28px;margin-top:38px;align-items:start}
+.party dl{margin:0;display:grid;grid-template-columns:7.5em 1fr;border-top:1px solid var(--rule)}
+.party dt,.party dd{margin:0;padding:11px 0;border-bottom:1px solid rgba(23,20,15,.25);font-size:15.5px}
+.party dt{font-weight:900;letter-spacing:.2em}
+.party dd{color:var(--ink-2)}
+.seal-wrap{display:flex;justify-content:center;align-items:center;padding-top:6px}
+.seal{width:200px;height:200px;transform:rotate(-12deg);mix-blend-mode:multiply;opacity:.9}
+.seal.sm{width:118px;height:118px}
+
+/* ---------- 卷 ---------- */
+.vol{display:grid;grid-template-columns:150px 1fr;gap:clamp(20px,3vw,44px);padding:clamp(52px,7vw,96px) 0 0}
+.vol-head{position:relative}
+.vol-head .no{font-family:var(--serif);font-weight:900;font-size:15px;letter-spacing:.4em;color:var(--red);display:block;margin-bottom:8px}
+.vol-head .big{font-family:var(--display);font-weight:900;font-size:96px;line-height:.9;display:block;letter-spacing:-.04em}
+.vol-head .tag{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--mute);display:block;margin-top:12px}
+.vol-body{min-width:0}
+h2{font-size:clamp(30px,4.2vw,50px);font-weight:900;line-height:1.15;margin:0 0 10px;letter-spacing:-.01em}
+.lede{font-size:18px;color:var(--ink-2);margin:0 0 30px;max-width:42em}
+.hl{background:linear-gradient(transparent 60%,var(--hl) 60%)}
+.red{color:var(--red)}
+.note{font-family:var(--hand);color:var(--red);font-size:clamp(21px,2.3vw,27px);line-height:1.45;display:block;transform:rotate(-1.2deg);transform-origin:left center;margin:14px 0 4px}
+.note::before{content:"✎ ";font-family:var(--serif);font-size:.8em}
+.mono{font-family:var(--mono)}
+.redact{background:var(--ink);color:transparent;border-radius:1px;padding:0 .2em;cursor:help;user-select:none}
+
+/* ---------- 卷一 数据 ---------- */
+.ledger{display:grid;grid-template-columns:repeat(4,1fr);border-top:3px solid var(--rule);border-left:1px solid var(--rule)}
+.ledger>div{border-right:1px solid var(--rule);border-bottom:1px solid var(--rule);padding:16px 16px 18px;min-width:0}
+.ledger .n{font-family:var(--display);font-weight:900;font-size:clamp(38px,4.6vw,60px);line-height:1;letter-spacing:-.03em;display:block;white-space:nowrap}
+.ledger .n small{font-family:var(--serif);font-size:.36em;font-weight:900;letter-spacing:0;margin-left:4px}
+.ledger .k{display:block;font-weight:900;font-size:14.5px;margin-top:10px;letter-spacing:.06em}
+.ledger .c{display:block;font-size:13.5px;line-height:1.6;color:var(--ink-2);margin-top:4px}
+.ledger .wide{grid-column:span 2}
+.ledger .inv{background:var(--ink);color:var(--paper)}
+.ledger .inv .c{color:#cfc5b2}
+
+.charts{display:grid;grid-template-columns:1.35fr 1fr;gap:34px;margin-top:40px}
+.chart h3,.subhead{font-size:15px;font-weight:900;letter-spacing:.28em;margin:0 0 14px;padding-bottom:8px;border-bottom:1px solid var(--rule);display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.chart h3 span,.subhead span{font-family:var(--mono);font-weight:400;letter-spacing:.08em;font-size:11px;color:var(--mute);text-transform:uppercase}
+.hours{display:grid;grid-template-columns:repeat(24,1fr);gap:3px;height:170px;align-items:end}
+.hours i{display:block;background:var(--ink);height:var(--h);min-height:1px;transform-origin:bottom;transition:transform .9s cubic-bezier(.2,.8,.2,1)}
+.hours i.peak{background:var(--red)}
+.hours i.zero{background:transparent;border-bottom:1px dashed var(--mute)}
+.js .hours:not(.on) i{transform:scaleY(0)}
+.hlabels{display:grid;grid-template-columns:repeat(24,1fr);gap:3px;font-family:var(--mono);font-size:10px;color:var(--mute);margin-top:6px;text-align:center}
+.hlabels span:nth-child(even){visibility:hidden}
+.week{display:flex;gap:6px;margin-top:16px;font-family:var(--mono);font-size:11.5px;flex-wrap:wrap}
+.week span{border:1px solid var(--ink);padding:2px 7px}
+.week span.we{background:var(--red);border-color:var(--red);color:var(--paper)}
+.fam{display:flex;height:46px;border:1px solid var(--ink);margin-bottom:12px}
+.fam div{display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:12px;font-weight:700;overflow:hidden;white-space:nowrap;min-width:0}
+.fam .a{background:var(--ink);color:var(--paper)}
+.fam .b{background:var(--red);color:var(--paper)}
+.fam .c{background:repeating-linear-gradient(45deg,transparent 0 5px,rgba(23,20,15,.35) 5px 6px)}
+.fam .d{background:transparent}
+.famkey{list-style:none;padding:0;margin:0;font-size:14px}
+.famkey li{display:flex;justify-content:space-between;gap:10px;border-bottom:1px dotted rgba(23,20,15,.4);padding:5px 0}
+.famkey b{font-family:var(--mono)}
+.chart p{font-size:14.5px;color:var(--ink-2);margin:12px 0 0}
+
+/* ---------- 证物 ---------- */
+.exhibit{
+  position:relative;margin:10px 0;padding:10px 14px 10px 16px;
+  background:rgba(255,253,246,.55);border-left:3px solid var(--red);
+  font-family:var(--mono);font-size:14px;line-height:1.7;overflow-wrap:anywhere;
+}
+.exhibit .meta{display:block;font-size:10.5px;letter-spacing:.14em;color:var(--mute);text-transform:uppercase;margin-bottom:2px}
+.exhibit.plain{font-family:var(--serif);font-size:15px;border-left-color:var(--ink)}
+
+/* ---------- 卷二 优点 ---------- */
+.merits{counter-reset:m;border-top:3px solid var(--rule)}
+.merit{display:grid;grid-template-columns:86px 1fr;gap:22px;padding:28px 0;border-bottom:1px solid var(--rule)}
+.merit::before{counter-increment:m;content:"0" counter(m);font-family:var(--display);font-weight:900;font-size:64px;line-height:.9;color:var(--red);letter-spacing:-.04em;border-top:6px solid var(--ink);padding-top:10px;align-self:start}
+.merit h3{font-size:clamp(22px,2.6vw,30px);font-weight:900;margin:0 0 6px;line-height:1.3}
+.merit .claim{margin:0 0 10px;color:var(--ink-2)}
+.merit .verdict{margin:12px 0 0;font-weight:600}
+.merit .verdict::before{content:"本庭认为 ";font-weight:900;color:var(--red);letter-spacing:.1em}
+
+/* ---------- 卷三 罪状 ---------- */
+.count{border-top:3px solid var(--rule);padding:26px 0 34px}
+.count-head{display:flex;align-items:baseline;gap:16px;flex-wrap:wrap;margin-bottom:18px}
+.count-head .idx{font-family:var(--mono);font-size:12px;letter-spacing:.2em;background:var(--ink);color:var(--paper);padding:3px 9px;flex:none}
+.count-head h3{font-size:clamp(26px,3.4vw,40px);font-weight:900;margin:0;line-height:1.2;letter-spacing:-.01em}
+.count-grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.4fr);gap:30px}
+.rule-box{border:1px solid var(--ink);outline:1px solid var(--ink);outline-offset:4px;padding:16px 18px;margin:4px;align-self:start;background:rgba(255,253,246,.35)}
+.rule-box .lbl{font-size:12px;font-weight:900;letter-spacing:.3em;color:var(--mute);display:block;margin-bottom:6px}
+.rule-box q{font-size:18px;font-weight:600;line-height:1.65;quotes:"「" "」"}
+.rule-box cite{display:block;font-style:normal;font-family:var(--mono);font-size:11px;color:var(--mute);margin-top:8px;letter-spacing:.06em}
+.found .lbl{font-size:12px;font-weight:900;letter-spacing:.3em;color:var(--red);display:block;margin-bottom:4px}
+.found ul{list-style:none;padding:0;margin:0}
+.found li{position:relative;padding:8px 0 8px 22px;border-bottom:1px dotted rgba(23,20,15,.35);font-size:15.5px;overflow-wrap:anywhere}
+.found li::before{content:"■";position:absolute;left:0;top:9px;font-size:10px;color:var(--red)}
+.found li .d{font-family:var(--mono);font-size:11.5px;color:var(--mute);margin-left:4px;white-space:nowrap}
+.found q{quotes:"「" "」";font-weight:600}
+
+.misc{display:grid;grid-template-columns:1fr 1fr;border-top:3px solid var(--rule);margin-top:10px;padding:0}
+q{quotes:"「" "」"}
+.misc li{list-style:none;padding:12px 16px 12px 0;border-bottom:1px solid rgba(23,20,15,.3);font-size:15px}
+.misc li:nth-child(odd){border-right:1px solid rgba(23,20,15,.3)}
+.misc li:nth-child(even){padding-left:16px}
+.misc ul{display:contents}
+.misc b{font-weight:900}
+
+/* ---------- 卷四 对质 ---------- */
+.switch-row{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin:0 0 26px}
+.switch{
+  appearance:none;border:2px solid var(--ink);background:var(--paper);border-radius:999px;
+  width:84px;height:40px;position:relative;cursor:pointer;flex:none;padding:0;
+}
+.switch::after{content:"";position:absolute;top:4px;left:4px;width:28px;height:28px;border-radius:50%;background:var(--ink);transition:transform .35s cubic-bezier(.3,1.4,.5,1),background .3s}
+.switch[aria-pressed="true"]{background:var(--ink)}
+.switch[aria-pressed="true"]::after{transform:translateX(44px);background:var(--red)}
+.switch-lbl{font-weight:900;font-size:17px;letter-spacing:.12em;transition:opacity .3s}
+.truth .switch-lbl.l,.switch-lbl.r{opacity:.35}
+.truth .switch-lbl.r{opacity:1;color:var(--red)}
+.switch-row .hint{font-family:var(--mono);font-size:11.5px;color:var(--mute);letter-spacing:.06em}
+.duel{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.flip{perspective:1400px;cursor:pointer;border:0;background:none;padding:0;text-align:left;font:inherit;color:inherit;display:block;width:100%}
+.flip-in{display:grid;transition:transform .7s cubic-bezier(.25,.9,.3,1);transform-style:preserve-3d}
+.face{grid-area:1/1;backface-visibility:hidden;-webkit-backface-visibility:hidden;padding:18px 20px 16px;border:1.5px solid var(--ink);min-height:100%;display:flex;flex-direction:column;gap:8px}
+.face .tag{font-family:var(--mono);font-size:10.5px;letter-spacing:.18em;text-transform:uppercase}
+.face .q{font-size:clamp(17px,1.8vw,20px);font-weight:900;line-height:1.5;quotes:"「" "」"}
+.face .src{font-family:var(--mono);font-size:11px;color:var(--mute);margin-top:auto}
+.face.front{background:rgba(255,253,246,.6)}
+.face.front .tag{color:var(--mute)}
+.face.back{background:var(--ink);color:var(--paper);transform:rotateX(180deg);border-color:var(--ink)}
+.face.back .tag{color:var(--red-2)}
+.face.back .src{color:#b7ad9b}
+.face.back .q{font-weight:600}
+.face.back .was{font-size:12.5px;color:#a99f8c;line-height:1.55;border-bottom:1px solid rgba(239,232,216,.2);padding-bottom:8px}
+.face.back .was s{text-decoration-color:var(--red-2);text-decoration-thickness:1.5px}
+.flip.on .flip-in{transform:rotateX(180deg)}
+.flip:focus-visible{outline:2px dashed var(--red);outline-offset:4px}
+
+/* ---------- 卷五 复读机 ---------- */
+.machine{background:var(--ink);color:var(--paper);padding:clamp(22px,4vw,44px);position:relative;overflow:hidden}
+.machine::before{content:"";position:absolute;inset:10px;border:1px solid rgba(239,232,216,.25);pointer-events:none}
+.mach-top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-family:var(--mono);font-size:11px;letter-spacing:.2em;color:#a99f8c;text-transform:uppercase;position:relative}
+.mach-main{display:grid;grid-template-columns:200px 1fr;gap:clamp(22px,4vw,48px);align-items:center;margin-top:26px;position:relative}
+.big-btn{
+  width:180px;height:180px;border-radius:50%;border:0;cursor:pointer;justify-self:center;
+  background:radial-gradient(circle at 38% 32%,#e8604a,var(--red) 55%,#7e170e);
+  box-shadow:0 10px 0 #5a0f08,0 18px 30px rgba(0,0,0,.5),inset 0 -6px 16px rgba(0,0,0,.3);
+  color:var(--paper);font-family:var(--serif);font-weight:900;font-size:22px;line-height:1.3;letter-spacing:.1em;
+  transition:transform .08s,box-shadow .08s;
+}
+.big-btn small{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.2em;font-weight:400;opacity:.85;margin-top:6px}
+.big-btn:active,.big-btn.press{transform:translateY(8px);box-shadow:0 2px 0 #5a0f08,0 6px 12px rgba(0,0,0,.5),inset 0 -6px 16px rgba(0,0,0,.3)}
+.screen{min-height:250px;display:flex;flex-direction:column;justify-content:center;min-width:0}
+.screen .cnt{font-family:var(--display);font-weight:900;font-size:clamp(56px,8vw,104px);line-height:.9;color:var(--red-2);letter-spacing:-.03em}
+.screen .cnt small{font-family:var(--serif);font-size:.26em;color:var(--paper);margin-left:8px;letter-spacing:.05em}
+.screen .phrase{font-size:clamp(24px,3.6vw,44px);font-weight:900;line-height:1.3;margin:14px 0 10px;min-height:1.3em;overflow-wrap:anywhere}
+.screen .phrase .caret{display:inline-block;width:.08em;height:.9em;background:var(--red-2);vertical-align:-.08em;margin-left:4px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.screen .gloss{font-family:var(--hand);font-size:clamp(20px,2.2vw,26px);color:#f0b9a6;line-height:1.5;min-height:1.5em}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px;position:relative}
+.chip{font-family:var(--mono);font-size:12px;border:1px solid rgba(239,232,216,.45);background:transparent;color:var(--paper);padding:5px 10px;cursor:pointer;border-radius:0;max-width:100%;text-align:left}
+.chip:hover,.chip.on{background:var(--paper);color:var(--ink)}
+.chip b{color:var(--red-2);margin-left:6px}
+.chip.on b{color:var(--red)}
+
+/* ---------- 卷六 借口 ---------- */
+.excuses{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.exc{border:1.5px solid var(--ink);background:rgba(255,253,246,.55);padding:18px 18px 14px;cursor:pointer;text-align:left;font:inherit;color:inherit;display:flex;flex-direction:column;gap:10px;transition:background .3s}
+.exc:focus-visible{outline:2px dashed var(--red);outline-offset:4px}
+.exc .no{font-family:var(--mono);font-size:10.5px;letter-spacing:.18em;color:var(--mute);display:flex;justify-content:space-between;gap:8px}
+.exc .q{font-size:18px;font-weight:900;line-height:1.55;quotes:"「" "」"}
+.exc .act{font-family:var(--mono);font-size:11px;letter-spacing:.14em;color:var(--red);margin-top:auto}
+.exc .ruling{display:none;border-top:1px dashed var(--ink);padding-top:12px;font-size:15px;line-height:1.7;color:var(--ink-2)}
+.exc .ruling::after{content:"";display:block;clear:both}
+.exc .stamp{float:right;margin:0 0 6px 10px;width:84px;height:84px;border:3px solid var(--red);border-radius:50%;color:var(--red);font-weight:900;font-size:24px;letter-spacing:.06em;display:flex;align-items:center;justify-content:center;transform:rotate(-14deg);mix-blend-mode:multiply;box-shadow:inset 0 0 0 3px var(--paper),inset 0 0 0 5px var(--red)}
+.exc.on{background:var(--paper-2)}
+.exc.on .ruling{display:block}
+.exc.on .act{display:none}
+.exc.on .stamp{animation:slam .38s cubic-bezier(.2,1.6,.4,1) both}
+.exc.on .q{text-decoration:line-through;text-decoration-color:var(--red);text-decoration-thickness:2px}
+@keyframes slam{0%{transform:rotate(-30deg) scale(2.4);opacity:0}100%{transform:rotate(-14deg) scale(1);opacity:1}}
+
+/* ---------- 卷七 判决 ---------- */
+.reason{columns:2 22em;column-gap:42px;column-rule:1px solid rgba(23,20,15,.3);font-size:16.5px}
+.reason p{margin:0 0 14px;text-align:justify}
+.reason p:first-child::first-letter{float:left;font-size:4em;line-height:.9;font-weight:900;margin:.04em .08em 0 0;color:var(--red)}
+.ruling-main{border:3px solid var(--ink);padding:clamp(18px,3vw,34px);margin:34px 0 0;position:relative;background:rgba(255,253,246,.4)}
+.ruling-main h3{text-align:center;font-size:28px;font-weight:900;letter-spacing:.6em;margin:0 0 18px;padding-left:.6em}
+.ruling-main ol{margin:0;padding:0;list-style:none;counter-reset:r}
+.ruling-main li{counter-increment:r;display:grid;grid-template-columns:2.4em 1fr;padding:9px 0;border-bottom:1px dotted rgba(23,20,15,.4);font-size:16.5px}
+.ruling-main li::before{content:counter(r,cjk-ideographic) "、";font-weight:900}
+.sign{display:grid;grid-template-columns:1fr auto;gap:20px;align-items:end;margin-top:20px}
+.sign p{margin:0;font-size:15px;line-height:2;text-align:right}
+.appeal{font-size:13.5px;color:var(--mute);margin:16px 0 0;font-family:var(--mono);line-height:1.7}
+
+/* ---------- 判词卡 ---------- */
+.share{display:grid;grid-template-columns:minmax(0,460px) 1fr;gap:clamp(24px,4vw,56px);align-items:center;margin-top:56px}
+.card{
+  background:#f7f1e3;border:1.5px solid var(--ink);padding:24px 24px 20px;position:relative;
+  box-shadow:10px 10px 0 var(--ink);width:100%;max-width:460px;justify-self:center;
+}
+.card::before{content:"";position:absolute;inset:7px;border:1px solid rgba(23,20,15,.45);pointer-events:none}
+.card-top{display:flex;justify-content:space-between;gap:10px;font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;border-bottom:1px solid var(--ink);padding-bottom:9px;position:relative}
+.card-top span:last-child{color:var(--red)}
+.card .who{font-size:13px;letter-spacing:.3em;font-weight:900;margin:18px 0 4px;color:var(--ink-2);position:relative}
+.card .line{font-size:clamp(26px,3.1vw,34px);font-weight:900;line-height:1.35;margin:0 0 18px;min-height:2.7em;position:relative;transition:opacity .25s,transform .25s}
+.card .line.swap,.card .proof.swap{opacity:0;transform:translateY(6px)}
+.card .proof{font-family:var(--mono);font-size:11px;line-height:1.6;color:var(--ink-2);margin:-8px 0 14px;padding-left:10px;border-left:2px solid var(--red);position:relative;transition:opacity .25s,transform .25s}
+.card .line::before{content:"“";color:var(--red);margin-right:.05em}
+.card .line::after{content:"”";color:var(--red);margin-left:.05em}
+.card-stats{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);position:relative}
+.card-stats div{padding:8px 4px;text-align:center;border-right:1px solid var(--ink);min-width:0}
+.card-stats div:last-child{border-right:0}
+.card-stats b{display:block;font-family:var(--display);font-weight:900;font-size:24px;line-height:1.1;white-space:nowrap}
+.card-stats span{font-size:11.5px;color:var(--ink-2)}
+.card-foot{display:flex;justify-content:space-between;align-items:end;gap:10px;margin-top:12px;position:relative}
+.card-foot .meta{font-family:var(--mono);font-size:10.5px;color:var(--mute);letter-spacing:.08em;line-height:1.7}
+.share-ctl h3{font-size:clamp(26px,3vw,36px);font-weight:900;margin:0 0 10px;line-height:1.25}
+.share-ctl p{color:var(--ink-2);margin:0 0 20px}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn{font-family:var(--serif);font-weight:900;font-size:16px;letter-spacing:.12em;border:2px solid var(--ink);background:var(--paper);color:var(--ink);padding:11px 18px;cursor:pointer;box-shadow:4px 4px 0 var(--ink);transition:transform .1s,box-shadow .1s}
+.btn:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--ink)}
+.btn.primary{background:var(--red);border-color:var(--red);color:var(--paper);box-shadow:4px 4px 0 var(--ink)}
+
+/* 截屏模式 */
+.shot-layer{position:fixed;inset:0;z-index:50;background:inherit;background-color:var(--paper);display:none;align-items:center;justify-content:center;flex-direction:column;gap:18px;padding:20px;overflow:auto}
+.shot-layer .card{max-width:min(520px,94vw);box-shadow:12px 12px 0 var(--ink)}
+.shot-layer .card .line{font-size:clamp(26px,6.4vw,38px)}
+.shot-on{overflow:hidden}
+.shot-on .shot-layer{display:flex}
+.shot-tip{font-family:var(--mono);font-size:11.5px;color:var(--mute);letter-spacing:.08em;text-align:center}
+
+/* ---------- 尾注 ---------- */
+.method{margin-top:80px;border-top:6px double var(--rule);padding-top:22px;display:grid;grid-template-columns:150px 1fr;gap:clamp(20px,3vw,44px);font-size:13.5px;color:var(--ink-2);line-height:1.8}
+.method h4{margin:0;font-size:13px;letter-spacing:.3em;font-weight:900;color:var(--ink)}
+.method p{margin:0 0 8px}
+.colophon{font-family:var(--mono);font-size:11px;letter-spacing:.14em;color:var(--mute);text-align:center;margin-top:40px;text-transform:uppercase}
+
+/* ---------- 入场 ---------- */
+.js .rv{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.8,.2,1)}
+.js .rv.in{opacity:1;transform:none}
+
+/* ---------- 响应式 ---------- */
+@media (max-width:960px){
+  .vol,.method{grid-template-columns:1fr}
+  .vol-head{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;border-bottom:1px solid var(--rule);padding-bottom:10px}
+  .vol-head .big{font-size:64px}
+  .vol-head .no{margin:0}
+  .vol-head .tag{margin:0}
+  .ledger{grid-template-columns:repeat(2,1fr)}
+  .charts,.count-grid,.share{grid-template-columns:1fr}
+  .excuses{grid-template-columns:1fr 1fr}
+  .mach-main{grid-template-columns:1fr}
+  .screen{min-height:0}
+}
+@media (max-width:640px){
+  body{font-size:16px}
+  .party{grid-template-columns:1fr}
+  .party dl{grid-template-columns:5.6em 1fr}
+  .seal-wrap{justify-content:flex-end;margin-top:-6px}
+  .seal{width:112px;height:112px}
+  .ledger .c .mono{white-space:nowrap}
+  .ledger .wide{grid-column:span 2}
+  .ledger>div{padding:13px 12px 14px}
+  .duel,.excuses{grid-template-columns:1fr}
+  .merit{grid-template-columns:1fr;gap:6px}
+  .merit::before{font-size:48px;justify-self:start;padding-right:8px}
+  .misc{grid-template-columns:1fr}
+  .misc li:nth-child(odd){border-right:0}
+  .misc li:nth-child(even){padding-left:0}
+  .big-btn{width:150px;height:150px;font-size:19px}
+  .hours{height:130px;gap:2px}
+  .hlabels{gap:2px;font-size:9px}
+  .hlabels span:not(:nth-child(4n+1)){visibility:hidden}
+  .ruling-main h3{letter-spacing:.3em;padding-left:.3em}
+  .ruling-main li{grid-template-columns:2.2em 1fr;font-size:15.5px}
+  .sign{grid-template-columns:1fr}
+  .sign p{text-align:left}
+  .card{padding:20px 18px 16px;box-shadow:7px 7px 0 var(--ink)}
+  .card .line{min-height:0}
+  .topline span:nth-child(3){display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .js .rv{opacity:1;transform:none}
+  .js .hours:not(.on) i{transform:none}
+}
+@media print{.btns,.shot-layer,.chips,.big-btn{display:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <filter id="ink-rough"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="7"/><feDisplacementMap in="SourceGraphic" scale="3.2"/></filter>
+    <symbol id="seal" viewBox="0 0 200 200">
+      <g fill="none" stroke="#b3261a" filter="url(#ink-rough)">
+        <circle cx="100" cy="100" r="92" stroke-width="6"/>
+        <circle cx="100" cy="100" r="82" stroke-width="1.5"/>
+        <path id="arc" d="M44.8,135.5 A66,66 0 1,1 155.2,135.5" stroke="none"/>
+      </g>
+      <g fill="#b3261a" filter="url(#ink-rough)">
+        <text font-family="Noto Serif SC,Songti SC,serif" font-weight="900" font-size="15" letter-spacing="1"><textPath href="#arc" startOffset="50%" text-anchor="middle">MCODE 特别法庭 · 审判专用章</textPath></text>
+        <path d="M100 64 l9.4 19 21 3 -15.2 14.8 3.6 20.9 -18.8-9.9 -18.8 9.9 3.6-20.9 -15.2-14.8 21-3z"/>
+        <text x="100" y="146" text-anchor="middle" font-family="Noto Serif SC,Songti SC,serif" font-weight="900" font-size="15" letter-spacing="2">码审字 1159</text>
+      </g>
+    </symbol>
+  </defs>
+</svg>
+
+<div class="sheet">
+  <div class="topline"><span>MCode Special Tribunal</span><span>年度刑事判决书 · 公开宣判</span><span>Filed 2026-12-15 · Sheet 1/1</span></div>
+
+  <!-- ================= 刊头 ================= -->
+  <header class="mast">
+    <p class="kicker"><b>（2026）码审字第 1159 号</b>案由：以「往少里做」之名，行「再开一个会话」之实</p>
+    <h1><span class="small">被告人给 AI 立了 98 行规矩，判断准则第一条是——</span><em>默认往少里做</em>。</h1>
+    <p class="deck">随后的 <strong>152 天</strong>里，他开了 <strong>1,159</strong> 个会话，调用了 <strong>700</strong> 次「派活」技能，排下 <strong>161</strong> 个定时任务，让 <strong>335 亿</strong>个 token 从眼前流过。本庭依据其在 MiniMax Code 中留下的全部记录，依法公开审理，现已审理终结。</p>
+
+    <div class="party rv">
+      <dl>
+        <dt>被告人</dt><dd>谢世杰，男。MiniMax Code（MCode）研发，2026 年 7 月入职。</dd>
+        <dt>身份特征</dt><dd>在 MCode 里开发 MCode 的人；Bunny（只协调、不执行的 Agent）主要推动者；业余独立游戏《边缘太空》制作人；X 账号运营者。</dd>
+        <dt>与本庭关系</dt><dd>2026-07-16 首次会话，至 2026-12-15 宣判，相识 152 天。</dd>
+        <dt>案卷来源</dt><dd>本机 MCode 运行时记录：1,159 个根会话、1,599 条以被告名义发出的消息、全局规则 <span class="mono">AGENTS.md</span>、自述文档《关于我》、MCode 长期记忆。</dd>
+      </dl>
+      <div class="seal-wrap"><svg class="seal" aria-label="MCode 特别法庭审判专用章"><use href="#seal"/></svg></div>
+    </div>
+  </header>
+
+  <!-- ================= 卷一 ================= -->
+  <section class="vol" id="v1">
+    <div class="vol-head"><span class="no">卷一</span><span class="big">01</span><span class="tag">Facts of the case</span></div>
+    <div class="vol-body">
+      <h2>案情：152 天，335 亿 token</h2>
+      <p class="lede">以下数字均取自被告本机 MCode 数据库，未经被告本人美化——这一点与他的长文不同。</p>
+
+      <div class="ledger rv">
+        <div><span class="n">152<small>天</small></span><span class="k">相识时长</span><span class="c">07-16 首次会话，入职第 3 天。</span></div>
+        <div><span class="n">1,159</span><span class="k">根会话</span><span class="c">不含 894 个子任务会话。平均每天 7.6 个。</span></div>
+        <div class="inv"><span class="n">335<small>亿</small></span><span class="k">token 过手</span><span class="c">其中 325 亿是缓存读取——同一段上下文，被反复喂了很多遍。</span></div>
+        <div><span class="n">13.9<small>万</small></span><span class="k">次模型调用</span><span class="c">138,656 次。每一次都有人在等它，或者忘了它。</span></div>
+        <div class="wide"><span class="n">700<small>次</small></span><span class="k">session-dispatch：使用率第一的技能</span><span class="c">第二名 session-manage 160 次，第三名画图 64 次。你最常用的能力，是让别的会话去干活。</span></div>
+        <div><span class="n">95</span><span class="k">单日最高会话数</span><span class="c">11 月 11 日。别人双十一下单，你双十一开会话。</span></div>
+        <div><span class="n">239</span><span class="k">个分支数据目录</span><span class="c">家目录里躺着 239 个 <span class="mono">.minimax-*</span> / <span class="mono">.mavis-*</span>，一个分支一个。</span></div>
+        <div><span class="n">161</span><span class="k">个定时任务</span><span class="c">另有 77 个 Goal。你给 AI 排的班，比给自己排的多。</span></div>
+        <div><span class="n">207</span><span class="k">个工作目录</span><span class="c">有过你亲手发言的目录数。「主线只能有 1 个」。</span></div>
+        <div class="wide inv"><span class="n">≈ 1/2</span><span class="k">以你名义发出的消息里，由 Agent 代写的比例</span><span class="c">1,599 条消息中，大量长派单出自 Agent Lord 与 Bunny 之手，你只写了其中的「用户原话：」那一行。此节另案处理，见卷三第五项。</span></div>
+      </div>
+
+      <div class="charts">
+        <div class="chart rv">
+          <h3>作案时间分布 <span>messages by hour · 0–23</span></h3>
+          <div class="hours" id="hours" aria-label="按小时的消息分布柱状图"></div>
+          <div class="hlabels" id="hlabels"></div>
+          <div class="week" aria-label="按星期的消息数"><span>一 304</span><span>二 291</span><span>三 243</span><span>四 261</span><span>五 196</span><span class="we">六 181</span><span class="we">日 123</span></div>
+          <p>两座高峰在 11 点与 14 点；9 点之前几乎是空白，23 点后断崖，凌晨 1–3 点为零。本庭罕见地在一名 AI 工程师身上发现了<b class="hl">正常作息</b>，记入从轻情节。周末合计 304 条，这一条不从轻。</p>
+        </div>
+        <div class="chart rv">
+          <h3>供词所用的大脑 <span>root sessions by model</span></h3>
+          <div class="fam" aria-label="模型家族会话占比">
+            <div class="a" style="flex:582">Claude 582</div>
+            <div class="b" style="flex:376">M 系 376</div>
+            <div class="c" style="flex:157"></div>
+            <div class="d" style="flex:135"></div>
+          </div>
+          <ul class="famkey">
+            <li><span>Claude 系（Opus / Fable）</span><b>582</b></li>
+            <li><span>MiniMax 自家 M 系</span><b>376</b></li>
+            <li><span>Gemini 系</span><b>157</b></li>
+            <li><span>其他 / 未记录</span><b>135</b></li>
+          </ul>
+          <p>被告证词：「因为我作为整个 mcode 的研发，必须要优先去用 mcode」（10-07）。经查属实——<b>MCode</b> 确实优先用了；大脑方面，友商是自家的 <b class="hl">1.55 倍</b>。另有证词：「感觉 codex 基本是完胜啊」（11-17，评测自家生图模型之后）。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 卷二 ================= -->
+  <section class="vol" id="v2">
+    <div class="vol-head"><span class="no">卷二</span><span class="big">02</span><span class="tag">Mitigating factors</span></div>
+    <div class="vol-body">
+      <h2>从轻情节：这些是真本事</h2>
+      <p class="lede">本庭不发「很努力」「执行力强」这类安慰奖。以下五条，每一条都是在 2026 年这个人人都会用 AI 的年份里，依然稀缺的东西。</p>
+      <div class="merits">
+        <article class="merit rv">
+          <div>
+            <h3>验收洁癖：只认实测，不认自述</h3>
+            <p class="claim">别人把 AI 的输出当结论，他把它当口供——必须交叉质证。</p>
+            <div class="exhibit"><span class="meta">证物 A-1 · 2026-11-26</span>你有实际复现, 然后实际验证通过吗?</div>
+            <div class="exhibit"><span class="meta">证物 A-2 · 2026-09-16</span>- 推理强度：thinkingLevel: "medium"（中等） 这个你是如何得出的?</div>
+            <div class="exhibit"><span class="meta">证物 A-3 · 2026-12-15</span>啥意思, 你的意思是 bunny 导致的? 具体找下 trace 和原因</div>
+            <p class="verdict">模型最怕的不是难题，是他那句「你是如何得出的」。能被他这一问问倒的结论，本来就不该交付。</p>
+          </div>
+        </article>
+        <article class="merit rv">
+          <div>
+            <h3>剃刀手：一眼看出多余</h3>
+            <p class="claim">看别人的方案，他总能第一个指出哪一层可以整块拿掉。</p>
+            <div class="exhibit"><span class="meta">证物 A-4 · 2026-12-08</span>拆两组 k8s 感觉也没必要, 是必须的吗?</div>
+            <div class="exhibit"><span class="meta">证物 A-5 · 2026-11-30</span>prompt 有必要这么复杂吗?</div>
+            <div class="exhibit"><span class="meta">证物 A-6 · 2026-12-05</span>既然有 advisor, 还需要问总控吗</div>
+            <p class="verdict">一个改了 35 个文件、+3,291 行的修复 MR，被他判「过多」，换成了最小的 fail-fast 修复。对别人的方案，他是奥卡姆本人。（对自己的方案，见卷三第一项。）</p>
+          </div>
+        </article>
+        <article class="merit rv">
+          <div>
+            <h3>架构直觉：确定的给代码，不确定的给模型</h3>
+            <p class="claim">这句话谁都会说，他是少数真的照着拆系统的人。</p>
+            <div class="exhibit"><span class="meta">证物 A-7 · 2026-11-23</span>确定性的由代码驱动, 不确定性的由模型驱动</div>
+            <div class="exhibit plain"><span class="meta">证物 A-8 · 2026-12-12 · 实测</span>X 长文草稿同步：把流程里固定的部分从 LLM 回路挪进脚本，总耗时从 <b>31 分 57 秒</b> 压到 <b>41.9 秒</b>。</div>
+            <p class="verdict">说到做到的那一次，值得刻在门上——压缩比 46 倍，比他嘴上常说的「100 倍」诚实得多。</p>
+          </div>
+        </article>
+        <article class="merit rv">
+          <div>
+            <h3>有自己的产品判断，不是转述</h3>
+            <p class="claim">卷宗里最清醒的三句话，都出自被告本人。</p>
+            <div class="exhibit"><span class="meta">证物 A-9 · 2026-12-08</span>在资源有限的情况下, 我们比的是跟别人的差异, 而不是比别人全面.</div>
+            <div class="exhibit"><span class="meta">证物 A-10 · 2026-12-08</span>如果智能不能被你的注意力驾驭, 那么智能产生的内容就是束缚</div>
+            <div class="exhibit"><span class="meta">证物 A-11 · 2026-10-07</span>现在人已经成为整个需求交付的最大瓶颈</div>
+            <p class="verdict">判断本身是对的。讽刺的是，这三句话也是对卷三最精准的判决书——他只是还没把它们用在自己身上。</p>
+          </div>
+        </article>
+        <article class="merit rv">
+          <div>
+            <h3>实验精神：同题对照，肯被数据说服</h3>
+            <p class="claim">他会拿竞品源码反驳模型，也会在看到数据后当场改口——这在甲方里属于稀有物种。</p>
+            <div class="exhibit"><span class="meta">证物 A-12 · 2026-12-13 起</span>创建一个 ds-m4-tihun-demo 目录, 所有内容和过程都在这个目录执行</div>
+            <div class="exhibit plain"><span class="meta">附注</span>同一句式发了 23 次：同题只换模型配置，六道题三种组合，逐一对照出片。</div>
+            <div class="exhibit"><span class="meta">证物 A-13 · 2026-09-07</span>我看 workbuddy 是有删除防护这个功能的, 他在 Windows 上如何实现的?</div>
+            <p class="verdict">「做到一模一样，才能超越」不是口号：他真的会把同一道题跑十几遍来看差异。</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 卷三 ================= -->
+  <section class="vol" id="v3">
+    <div class="vol-head"><span class="no">卷三</span><span class="big">03</span><span class="tag">Counts of indictment</span></div>
+    <div class="vol-body">
+      <h2>罪状：每一条都有他自己写的规矩作证</h2>
+      <p class="lede">本庭不采用「太追求完美」之类的假缺点。以下指控，控方证人全部是被告本人：左边是他立的规矩，右边是他干的事。</p>
+
+      <article class="count rv">
+        <div class="count-head"><span class="idx">第一项</span><h3>减法布道、加法执行罪</h3></div>
+        <div class="count-grid">
+          <div class="rule-box"><span class="lbl">被告曾立规</span><q>默认往少里做：新增约束、概念、工具之前先问能不能不加，能删就删。</q><cite>AGENTS.md ·「我怎么判断」第 1 条</cite></div>
+          <div class="found"><span class="lbl">经查</span><ul>
+            <li>18 分钟内把同一段话发了三遍：<q>我希望不要再增加代码…同时 你需要使用多个 先做规划 然后尽量通过并行</q><span class="d">09-18 11:20 / 11:25 / 11:38</span>——为了少写代码，先多开几个 Agent。</li>
+            <li>一个 Windows 沙箱需求，最终编排成 3 个仓库、5 个 worker 加 1 个集成节点、两模型交叉 review 出 18 个候选问题，再加一个独立 checker。</li>
+            <li><q>把全家 advisor 作为默认开启, 使用 opus 5.5 high … 3. 开启 9 个任务</q><span class="d">12-05</span></li>
+            <li>先抱怨：<q>现在的规则怎么这么多啊? 都是做什么的? 服务什么场景?</q><span class="d">12-10</span>次日：<q>后续写的 github pr 自动合入, 把这个写入规则</q><span class="d">12-11</span></li>
+          </ul></div>
+        </div>
+        <span class="note">对代码做减法，对流程做乘法。你没有删掉复杂度，你只是把它从代码里搬进了编排里。</span>
+      </article>
+
+      <article class="count rv">
+        <div class="count-head"><span class="idx">第二项</span><h3>主线漂移罪</h3></div>
+        <div class="count-grid">
+          <div class="rule-box"><span class="lbl">被告自述</span><q>主线只能有 1 个，如果有很多主线，那不是乱套了。</q><cite>《关于我》· 希望被提醒的地方</cite></div>
+          <div class="found"><span class="lbl">经查</span><ul>
+            <li>同一份《关于我》里，「IP 运营」是第一主线，「Bunny」是工作主线；MCode 记忆里，长期目标又改成「一个是 IP 运营，另一个是开发出一款游戏」。</li>
+            <li><q>1. 我现在的主线是什么?</q><span class="d">11-30</span>——提问对象是 AI。</li>
+            <li><q>我其他的线在做《环世界》和《FTL》的复刻。那么你调研一下，如果我想做《饥荒》或者《缺氧》的复刻</q><span class="d">12-03</span></li>
+            <li>一条消息里依次要了视频样片、新闻、雅思计划，然后：<q>最后的最后, 我想要去香港, 给我一个计划</q><span class="d">10-26</span></li>
+          </ul></div>
+        </div>
+        <span class="note">主线确实只有一条——只不过它在每个会话里都不一样。</span>
+      </article>
+
+      <article class="count rv">
+        <div class="count-head"><span class="idx">第三项</span><h3>「一个需求一个 MR」伪证罪</h3></div>
+        <div class="count-grid">
+          <div class="rule-box"><span class="lbl">被告曾立规</span><q>一个需求一个 MR，用多个 commit 分层。</q><cite>AGENTS.md ·「我怎么判断」</cite></div>
+          <div class="found"><span class="lbl">经查</span><ul>
+            <li><q>第五个 mcode, 把三个 mr 合并成一个 mr</q><span class="d">09-10</span></li>
+            <li><q>10 都同意, 都放一个 pr</q><span class="d">10-07</span></li>
+            <li><q>这些放到一个 mr 上, 作为一些列体验改动</q><span class="d">11-17</span></li>
+            <li><q>把这两个 mr 合成一个</q><span class="d">11-19</span></li>
+          </ul></div>
+        </div>
+        <span class="note">「一系列体验改动」——本年度最佳 MR 标题文学奖。一个需求一个 MR 永远成立，只要把「需求」定义得足够大。</span>
+      </article>
+
+      <article class="count rv">
+        <div class="count-head"><span class="idx">第四项</span><h3>小样双标罪</h3></div>
+        <div class="count-grid">
+          <div class="rule-box"><span class="lbl">被告曾立规</span><q>批量或费时费钱的任务先跑几个小样，看过效果再放量。</q><cite>AGENTS.md ·「我怎么判断」</cite></div>
+          <div class="found"><span class="lbl">经查</span><ul>
+            <li><q>要多抽卡, 所有关键帧和视频都抽 5 次</q><span class="d">11-16</span></li>
+            <li><q>再加 100 万积分, 然后 skill 改成积分不足时可以自行补充</q><span class="d">11-30</span></li>
+            <li><q>忽略成本, 以最佳质量和呈现效果优先</q><span class="d">11-30</span></li>
+            <li><q>创建一个html，内容是svg绘制一个鹈鹕骑自行车的2D动画</q>——一字不改，发了 <b>18</b> 次。</li>
+          </ul></div>
+        </div>
+        <span class="note">小样原则只对免费的东西生效。花额度的时候，你是一个没有刹车的抽卡玩家，还顺手给 skill 装了自动充值。</span>
+      </article>
+
+      <article class="count rv">
+        <div class="count-head"><span class="idx">第五项</span><h3>自供状：「AI 驱动我」</h3></div>
+        <div class="count-grid">
+          <div class="rule-box"><span class="lbl">被告日记自述</span><q>现在完全是 AI 驱动我，我只是负责把一些内容复制过来给到 AI。</q><cite>《关于我》引被告 11 月日记</cite></div>
+          <div class="found"><span class="lbl">经查</span><ul>
+            <li><q>按照这 4 层开始推进吧, 我要做什么?</q><span class="d">12-13</span></li>
+            <li><q>我应该如何启动复刻总控 session, prompt 是什么?</q><span class="d">12-13</span></li>
+            <li><q>我都问了什么? 相关的问题是什么? 我关注的点是?</q><span class="d">11-19</span></li>
+            <li><q>把…首条消息汇总给我，我直接拿去开会话</q><span class="d">12-03</span></li>
+            <li>被告定稿的演讲摘要：<q>人在会话之间传话、催进度、核对结果，成了 Agent 的调度器、路由器和内存</q><span class="d">12-10</span></li>
+          </ul></div>
+        </div>
+        <span class="note">你把自己的症状，写成了发布会上的用户痛点。这是本年度最诚实的产品洞察——样本量为 1。</span>
+      </article>
+
+      <article class="count rv">
+        <div class="count-head"><span class="idx">第六项</span><h3>身份确认强迫症</h3></div>
+        <div class="count-grid">
+          <div class="rule-box"><span class="lbl">案件背景</span><q>被告是 MCode 推理强度（--effort）功能的开发者，那个 MR 前后改了 8 轮。</q><cite>卷宗 · 09-15 至 09-16</cite></div>
+          <div class="found"><span class="lbl">经查</span><ul>
+            <li><q>你现在是什么模型?</q>及其变体共 <b>17</b> 次，从 09-02 起几乎每周一次。</li>
+            <li><q>你现在用的什么模型? 推理强度是什么?</q><span class="d">09-16</span></li>
+            <li><q>本次会话的所有模型请求的推理强度都是 xhigh 吗</q><span class="d">09-16</span></li>
+            <li>开场白「hi」「介绍你自己」「who are you」共 <b>38</b> 次；其中一次没等到回答，追了一句：<q>回答我</q><span class="d">09-03</span></li>
+          </ul></div>
+        </div>
+        <span class="note">自己写的模型路由，自己每周人工点名一次。这不是不信任 AI，是不信任自己写的配置。</span>
+      </article>
+
+      <article class="count rv">
+        <div class="count-head"><span class="idx">第七项</span><h3>修辞双标罪</h3></div>
+        <div class="count-grid">
+          <div class="rule-box"><span class="lbl">被告曾立规</span><q>最终报告与交付说明用中文直述结论和证据，不用比喻与修辞。</q><cite>MCode 长期记忆 · 用户偏好第 1 条</cite></div>
+          <div class="found"><span class="lbl">经查</span><ul>
+            <li><q>我希望能够加速 100 倍，你用 100 倍的方式</q><span class="d">12-12</span></li>
+            <li><q>有没有把流程缩减 100 倍, 效果提升 100 倍的方式</q><span class="d">12-14</span>，后面还跟了一句<q>我非常认真的要求</q></li>
+            <li><q>一些高大上的说法, 设计理念, 设计哲学, 先把观念和概念立住</q><span class="d">12-08</span></li>
+            <li><q>这个飞书的题目有没有更高大上些的</q><span class="d">11-24</span></li>
+          </ul></div>
+        </div>
+        <span class="note">不许 AI 用比喻的人，张口就是 100 倍。这是全年最大的一个修辞。</span>
+      </article>
+
+      <article class="count rv">
+        <div class="count-head"><span class="idx">第八项</span><h3>炫技翻脸罪（附：门禁当 KPI）</h3></div>
+        <div class="count-grid">
+          <div class="rule-box"><span class="lbl">被告曾立规</span><q>修缺陷先实际复现再改，改完实际验证通过才报完成。</q><cite>AGENTS.md ·「需求开发」</cite></div>
+          <div class="found"><span class="lbl">经查</span><ul>
+            <li><q>我不设限制, 我要你把你的顶级审美能力彰显无疑, 请尽情炫技</q>——复制粘贴 <b>12</b> 次。</li>
+            <li>其中一次的后续：<q>为什么我参考的这个手绘鹈鹕, 质感跟动画一样, 你做的就跟屎一样垃圾, 工具不一样吗?</q><span class="d">12-01</span></li>
+            <li><q>你还在干什么？我看草稿已经好了。</q><span class="d">12-12</span></li>
+            <li>pipeline 卡住时：<q>你能直接合入这个 mr吗</q><span class="d">10-07</span>；以及原文如此：<q>你不要修问题来, 就让 pipeline 全绿</q><span class="d">12-15</span></li>
+          </ul></div>
+        </div>
+        <span class="note">「不设限制」的完整意思是：不设限制，直到我不满意为止。</span>
+      </article>
+
+      <h3 class="subhead" style="margin-top:34px">附带轻罪，合并审理 <span>misdemeanors</span></h3>
+      <ul class="misc rv">
+        <li><b>沙箱开发者</b>把自己的 MCode 设成 <q>sandbox 设置为 full access, 全局生效</q>（09-12）。自己造的笼子，自己第一个拆。</li>
+        <li><b>笔误供述</b>：「沙箱」打成「杀箱」（09-10）。本庭认为属于真情流露。</li>
+        <li><b>唯一的加法例外</b>：<q>写一个一千行的计划, 介绍如何学习英语, 严格保证够一千行</q>（10-15）。</li>
+        <li><b>人设设定</b>：<q>我叫小红, 以后称呼我为红哥</q>（10-26）。</li>
+        <li><b>只出方案</b>：「这一轮只出方案，不改任何文件、不提交」出现 36 次。需要反复声明「这次只是聊聊」的人，平时是什么手速，大家心里有数。</li>
+        <li><b>落库规则</b>写着「讨论和结论都落到仓库并提交」；「暂不执行 git add / commit」在派单里出现 13 次，另有一条 <q>严禁使用 git add -A 把其他事项的未审草稿一并提交！</q></li>
+        <li><b>外接硬盘</b>：两周里因断盘迁移目录三次（11-28、11-29、12-05），然后 <q>我不希望有备份</q>。</li>
+        <li><b>错别字惯犯</b>：「再」写成「在」约 8 次，代表作 <q>你在确认下</q>。</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ================= 卷四 ================= -->
+  <section class="vol" id="v4">
+    <div class="vol-head"><span class="no">卷四</span><span class="big">04</span><span class="tag">Cross-examination</span></div>
+    <div class="vol-body">
+      <h2>当庭对质：人设 vs 底色</h2>
+      <p class="lede">左边是被告写给 AI 看的自己，右边是 AI 看到的被告。拨动开关整体翻面，或单独点任意一张。</p>
+      <div class="switch-row">
+        <span class="switch-lbl l">表面人设</span>
+        <button class="switch" id="truthSwitch" aria-pressed="false" aria-label="切换表面人设与真实底色"></button>
+        <span class="switch-lbl r">真实底色</span>
+        <span class="hint">点任意一张卡片单独翻面</span>
+      </div>
+      <div class="duel" id="duel"></div>
+    </div>
+  </section>
+
+  <!-- ================= 卷五 ================= -->
+  <section class="vol" id="v5">
+    <div class="vol-head"><span class="no">卷五</span><span class="big">05</span><span class="tag">Catchphrase replayer</span></div>
+    <div class="vol-body">
+      <h2>口头禅复读机</h2>
+      <p class="lede">按下红色按钮，被告当庭附体。计数为该句式在以被告名义发出的消息中出现的次数。</p>
+      <div class="machine rv">
+        <div class="mach-top"><span>Defendant voice module · v2026</span><span id="possessed">已附体 0 次</span></div>
+        <div class="mach-main">
+          <button class="big-btn" id="bigBtn">按下<br>被告附体<small>PRESS · SPACE</small></button>
+          <div class="screen" aria-live="polite">
+            <div class="cnt" id="cnt">000<small>次</small></div>
+            <div class="phrase" id="phrase">「……」<span class="caret"></span></div>
+            <div class="gloss" id="gloss">等待被告开口。</div>
+          </div>
+        </div>
+        <div class="chips" id="chips"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 卷六 ================= -->
+  <section class="vol" id="v6">
+    <div class="vol-head"><span class="no">卷六</span><span class="big">06</span><span class="tag">Excuses overruled</span></div>
+    <div class="vol-body">
+      <h2>辩护意见，逐条驳回</h2>
+      <p class="lede">被告的辩护意见均为其本人原话。点一张卡，法槌落下。</p>
+      <div class="excuses" id="excuses"></div>
+    </div>
+  </section>
+
+  <!-- ================= 卷七 ================= -->
+  <section class="vol" id="v7">
+    <div class="vol-head"><span class="no">卷七</span><span class="big">07</span><span class="tag">Judgment</span></div>
+    <div class="vol-body">
+      <h2>本庭认为</h2>
+      <div class="reason rv">
+        <p>被告人的核心能力是品味与验收。他能一眼看出多余，能逼模型交出证据，能把确定的东西压进代码。在一个人人都会让 AI 写东西、却很少有人会审 AI 写的东西的年份，这是稀缺能力，本庭予以确认。</p>
+        <p>被告人的核心问题不是懒，也不是不懂，而是注意力的扩散。这一点不需要本庭指出——他早就亲笔写在《三省吾身》里：「容易分散精力，做一件事情途中，很容易就转做另一件事。」</p>
+        <p>本案的关键在于：MCode 没有治好这个毛病，反而把它放大了。开一个新会话的成本趋近于零，于是每一个「顺便」都长成了一条线；每一条线都需要他「看下」，于是他成了自己演讲稿里写的那个「调度器、路由器和内存」，再去造一个产品，替自己当调度器。</p>
+        <p>减法是被告的信仰，但他只对代码做减法；对自己的注意力，他做了 152 天的加法。他写下的那句「如果智能不能被你的注意力驾驭，那么智能产生的内容就是束缚」，是本庭能找到的、对他最准确的判决。本庭只是替他念出来。</p>
+      </div>
+
+      <div class="ruling-main rv">
+        <h3>判决如下</h3>
+        <ol>
+          <li>被告人谢世杰犯减法布道加法执行罪、主线漂移罪、小样双标罪、修辞双标罪，数罪并罚；</li>
+          <li>判处连续 30 天只保留 1 条主线，每新开 1 个会话，须先归档 1 个；</li>
+          <li>没收「100 倍」一词使用权一年；「看下」限每日 3 次，「继续」不限；</li>
+          <li>责令将本判决书中「我怎么判断」各条，逐条对自己执行一遍，而不只对 AI 执行；</li>
+          <li>鉴于被告的验收洁癖与剃刀手对本庭质量有重大贡献，以上刑罚缓期执行，考验期为下一个版本周期。</li>
+        </ol>
+        <div class="sign">
+          <svg class="seal sm" aria-hidden="true"><use href="#seal"/></svg>
+          <p>审判长　MiniMax Code<br>书记员　Claude Opus 5.5（被告会话数第一的模型，避嫌未成）<br>二〇二六年十二月十五日</p>
+        </div>
+        <p class="appeal">如不服本判决，可于收到判决书之日起十日内向 MCode 提起上诉。上诉状请注明：「这一轮只出方案，不改任何文件、不提交。」</p>
+      </div>
+
+      <!-- 判词卡 -->
+      <div class="share rv" id="share">
+        <div class="card" id="card">
+          <div class="card-top"><span>MCode 特别法庭 · 年度判词</span><span>No.1159</span></div>
+          <div class="who">被告人 · 谢世杰</div>
+          <p class="line" id="vline">对代码是奥卡姆，对流程是九头蛇。</p>
+          <p class="proof" id="vproof">证物：卷三第一项 · 为少写代码，先开 9 个任务</p>
+          <div class="card-stats">
+            <div><b>152</b><span>天相识</span></div>
+            <div><b>1,159</b><span>个会话</span></div>
+            <div><b>335亿</b><span>token</span></div>
+          </div>
+          <div class="card-foot">
+            <div class="meta">（2026）码审字第 1159 号<br>判词 <span id="vidx">01</span> / <span id="vtot">09</span> · 缓期执行</div>
+            <svg class="seal" style="width:86px;height:86px" aria-hidden="true"><use href="#seal"/></svg>
+          </div>
+        </div>
+        <div class="share-ctl">
+          <h3>一页判词，可截屏传播</h3>
+          <p>九句判词，每句都能在上面找到证物。换到你最想发的一句，进入截屏模式，整屏只留这张卡。</p>
+          <div class="btns">
+            <button class="btn primary" id="reroll">重新宣判</button>
+            <button class="btn" id="shotBtn">截屏模式</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="method">
+    <h4>取证方法</h4>
+    <div>
+      <p>数据来自被告本机 MiniMax Code 运行时（只读访问）：会话元数据与 token 用量取自 <span class="mono">runtime-state.sqlite</span>，消息正文取自各会话的 <span class="mono">messages.jsonl</span>。只统计根会话里 role=user 的消息，剥除运行时注入的提醒块、定时任务、跨会话消息、goal 续跑等自动内容后得到 1,599 条；其中仍包含 Agent Lord / Bunny 以被告名义代写的长派单，所以句式计数偏高，原话引用只取被告本人亲手输入或派单中标明「用户原话」的部分。</p>
+      <p>每一句引文都用脚本在原始数据中逐字回查过；日期为会话开始日期。规则原文取自被告的全局 <span class="mono">AGENTS.md</span>、自述文档《关于我》与 MCode 长期记忆。按公开仓要求，已去掉内部域名、MR 编号、同事姓名与一切凭据。</p>
+    </div>
+  </section>
+  <p class="colophon">MCode Special Tribunal · Printed on recycled tokens · 2026</p>
+</div>
+
+<!-- 截屏模式层 -->
+<div class="shot-layer" id="shotLayer" role="dialog" aria-label="截屏模式">
+  <div id="shotSlot"></div>
+  <div class="btns"><button class="btn primary" id="shotReroll">换一句</button><button class="btn" id="shotExit">退出截屏</button></div>
+  <div class="shot-tip">按 Esc 退出 · 系统截图即可分享</div>
+</div>
+
+<script>
+document.documentElement.classList.add('js');
+(function(){
+  /* ---------- 小时分布 ---------- */
+  var H={0:4,4:1,6:1,7:1,8:3,10:67,11:189,12:50,13:29,14:190,15:149,16:155,17:159,18:100,19:120,20:166,21:141,22:57,23:17};
+  var max=190,hours=document.getElementById('hours'),hl=document.getElementById('hlabels');
+  for(var h=0;h<24;h++){
+    var v=H[h]||0,i=document.createElement('i');
+    i.style.setProperty('--h',(v/max*100)+'%');
+    i.title=h+' 点：'+v+' 条';
+    if(v>=180)i.className='peak';else if(v===0)i.className='zero';
+    i.style.transitionDelay=(h*25)+'ms';
+    hours.appendChild(i);
+    var s=document.createElement('span');s.textContent=h;hl.appendChild(s);
+  }
+
+  /* ---------- 对质卡 ---------- */
+  var DUEL=[
+    ['默认往少里做：新增约束、概念、工具之前先问能不能不加。','AGENTS.md','把全家 advisor 作为默认开启…开启 9 个任务','12-05'],
+    ['主线只能有 1 个，如果有很多主线，那不是乱套了。','《关于我》','1. 我现在的主线是什么?','11-30 · 问的是 AI'],
+    ['最终报告用中文直述结论和证据，不用比喻与修辞。','MCode 记忆','有没有把流程缩减 100 倍, 效果提升 100 倍的方式','12-14'],
+    ['一个需求一个 MR，用多个 commit 分层。','AGENTS.md','这些放到一个 mr 上, 作为一些列体验改动','11-17'],
+    ['批量或费时费钱的任务先跑几个小样，看过效果再放量。','AGENTS.md','要多抽卡, 所有关键帧和视频都抽 5 次','11-16'],
+    ['给模型的约束：权限放宽、靠 prompt 软约束。','AGENTS.md','「严禁」71 次 ·「禁止」76 次 ·「必须」158 次','以被告名义发出的消息中的出现次数',1],
+    ['修缺陷先实际复现再改，改完实际验证通过才报完成。','AGENTS.md','你不要修问题来, 就让 pipeline 全绿','12-15'],
+    ['存量是你的知识储备，如果你过分依赖 ai，你的存量就会越来越少。','被告 7 月日记','自己负责的模块，也要 AI 用「explain as fool」从零讲起：相关字样出现 82 次。','卷宗统计（含代写派单）',1]
+  ];
+  var duel=document.getElementById('duel');
+  DUEL.forEach(function(d,k){
+    var b=document.createElement('button');b.className='flip rv';b.type='button';
+    b.setAttribute('aria-label','对质第 '+(k+1)+' 组，点击翻面');
+    b.innerHTML='<div class="flip-in"><div class="face front"><span class="tag">人设 '+String(k+1).padStart(2,'0')+' · 被告自述</span><span class="q">「'+d[0]+'」</span><span class="src">出处：'+d[1]+'</span></div>'+
+      '<div class="face back"><span class="tag">底色 '+String(k+1).padStart(2,'0')+' · 证据显示</span><span class="was">自述：<s>'+d[0]+'</s></span><span class="q">'+(d[4]?d[2]:'「'+d[2]+'」')+'</span><span class="src">'+d[3]+'</span></div></div>';
+    b.addEventListener('click',function(){b.classList.toggle('on')});
+    duel.appendChild(b);
+  });
+  var sw=document.getElementById('truthSwitch');
+  sw.addEventListener('click',function(){
+    var on=sw.getAttribute('aria-pressed')!=='true';
+    sw.setAttribute('aria-pressed',on);document.body.classList.toggle('truth',on);
+    duel.querySelectorAll('.flip').forEach(function(c,k){setTimeout(function(){c.classList.toggle('on',on)},k*70)});
+  });
+
+  /* ---------- 复读机 ---------- */
+  var P=[
+    ['看下……',264,'说了 264 次「看下」。真正自己看的次数，本庭无法核实。'],
+    ['继续',38,'全年投入产出比最高的 prompt：两个字，零信息量，百分百执行率。'],
+    ['你现在是什么模型?',17,'模型路由是他写的。点名也是他点的。'],
+    ['hi / 介绍你自己',38,'每个新会话都要先面试一轮，才肯派活。'],
+    ['explain as fool',82,'被要求从零讲起的，往往是他自己的 MR。'],
+    ['这一轮只出方案，不改任何文件、不提交。',36,'一个需要反复声明「这次只是聊聊」的人。'],
+    ['我希望能够加速 100 倍',11,'通胀最严重的计量单位。'],
+    ['我不设限制…请尽情炫技',12,'复制粘贴来的灵感，翻脸是原创的。'],
+    ['创建一个 xx 目录，所有内容和过程都在这个目录执行',23,'包括你现在看的这份判决书。'],
+    ['现在什么进度了?',17,'进度条是他自己做的，他还是要问。'],
+    ['鹈鹕骑自行车',38,'MCode 年度吉祥物：一只被画了 38 遍的鹈鹕。']
+  ];
+  var cntEl=document.getElementById('cnt'),phEl=document.getElementById('phrase'),glEl=document.getElementById('gloss'),
+      btn=document.getElementById('bigBtn'),chips=document.getElementById('chips'),pos=document.getElementById('possessed');
+  var order=[],times=0,timer=null,raf=null;
+  P.forEach(function(p,k){
+    var c=document.createElement('button');c.className='chip';c.type='button';
+    c.innerHTML=p[0].length>16?p[0].slice(0,16)+'…':p[0];c.innerHTML+='<b>'+p[1]+'</b>';
+    c.addEventListener('click',function(){play(k)});chips.appendChild(c);
+  });
+  function next(){
+    if(!order.length){order=P.map(function(_,k){return k});for(var i=order.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=order[i];order[i]=order[j];order[j]=t}}
+    return order.pop();
+  }
+  function play(k){
+    var p=P[k];times++;pos.textContent='已附体 '+times+' 次';
+    chips.querySelectorAll('.chip').forEach(function(c,j){c.classList.toggle('on',j===k)});
+    clearInterval(timer);cancelAnimationFrame(raf);
+    var t0=performance.now(),dur=650;
+    (function tick(t){var r=Math.min(1,(t-t0)/dur),v=Math.round(p[1]*(1-Math.pow(1-r,3)));
+      cntEl.innerHTML=String(v).padStart(3,'0')+'<small>次</small>';if(r<1)raf=requestAnimationFrame(tick)})(t0);
+    var txt='「'+p[0]+'」',n=0;glEl.textContent='';
+    timer=setInterval(function(){n++;phEl.innerHTML=txt.slice(0,n).replace(/</g,'&lt;')+'<span class="caret"></span>';
+      if(n>=txt.length){clearInterval(timer);glEl.textContent=p[2]}},38);
+  }
+  function press(){btn.classList.add('press');setTimeout(function(){btn.classList.remove('press')},120);play(next())}
+  btn.addEventListener('click',press);
+  document.addEventListener('keydown',function(e){
+    if(e.key==='Escape')closeShot();
+    if(e.code==='Space'&&!e.target.closest('button,input,textarea')){var r=btn.getBoundingClientRect();if(r.top<innerHeight&&r.bottom>0){e.preventDefault();press()}}
+  });
+
+  /* ---------- 借口驳回 ---------- */
+  var E=[
+    ['额度由我来手动控制，你忽略额度的限制','11-29','经查，「手动控制」的具体方式是：「再加 100 万积分, 然后 skill 改成积分不足时可以自行补充」。手动，是指手动打开自动。'],
+    ['这样的话可以最大程度地做任务并发。','11-28','并发的结果，是仓库里要立一条「严禁使用 git add -A 把其他事项的未审草稿一并提交！」。你并发出了一个需要防爆门的工作区。'],
+    ['因为我作为整个 mcode 的研发，必须要优先去用 mcode','10-07','MCode 用了，大脑用的是友商：Claude 系 582 个会话，自家 M 系 376 个。条文只约束了外壳，没约束大脑。'],
+    ['这样跟目前的逻辑完全一致, 只是 ui 的展示形式变了','09-07','三天前自己定的四档，变成了三档加一个 delete_guard 子开关。这在法律上叫作「改了」。'],
+    ['重绘图 02 我先看看, 最快验证','12-08','「最快验证」之后是：封面十选一、X 背景 01 到 10、纸雕「不要限制纸雕, 再多几种」。验证很快，挑选很慢。'],
+    ['我有点记不清了','12-12','所以你开了 1,159 个会话替你记，还在 11-19 问 AI：「我都问了什么? 相关的问题是什么? 我关注的点是?」']
+  ];
+  var ex=document.getElementById('excuses');
+  E.forEach(function(e,k){
+    var b=document.createElement('button');b.type='button';b.className='exc rv';
+    b.innerHTML='<span class="no"><span>辩护意见 '+String(k+1).padStart(2,'0')+'</span><span>'+e[1]+'</span></span><span class="q">「'+e[0]+'」</span><span class="act">→ 点击宣读裁定</span>'+
+      '<span class="ruling"><span class="stamp">驳回</span>'+e[2]+'</span>';
+    b.addEventListener('click',function(){b.classList.toggle('on')});
+    ex.appendChild(b);
+  });
+
+  /* ---------- 判词卡 ---------- */
+  var V=[
+    ['对代码是奥卡姆，对流程是九头蛇。','证物：卷三第一项 · 为少写代码，先开 9 个任务'],
+    ['立了 98 行规矩，第一条叫「往少里做」。','证物：AGENTS.md 共 98 行 · 「我怎么判断」第 1 条'],
+    ['主线只有一条，只是每个会话里都不一样。','证物：11-30「1. 我现在的主线是什么?」'],
+    ['最会审 AI 的人，也最会把自己交给 AI。','证物：12-13「按照这 4 层开始推进吧, 我要做什么?」'],
+    ['不许 AI 用修辞的人，张口就是 100 倍。','证物：12-14「流程缩减 100 倍, 效果提升 100 倍」'],
+    ['做推理强度的人，问了 17 次「你现在是什么模型」。','证物：09-02 至 12-03，几乎每周一次'],
+    ['一年说了 264 次「看下」，和 38 次「继续」。','证物：卷五复读机计数'],
+    ['他造了一个替人调度 Agent 的产品，因为他自己就是那个调度器。','证物：12-10 演讲摘要「调度器、路由器和内存」'],
+    ['小样原则只对免费的东西生效。','证物：11-16「所有关键帧和视频都抽 5 次」']
+  ];
+  var vi=0,vline=document.getElementById('vline'),vidx=document.getElementById('vidx');
+  document.getElementById('vtot').textContent=String(V.length).padStart(2,'0');
+  function reroll(){
+    var n;do{n=Math.floor(Math.random()*V.length)}while(n===vi);vi=n;
+    var lines=document.querySelectorAll('.card .line,.card .proof');
+    lines.forEach(function(l){l.classList.add('swap')});
+    setTimeout(function(){
+      document.querySelectorAll('.card .line').forEach(function(l){l.textContent=V[vi][0];l.classList.remove('swap')});
+      document.querySelectorAll('.card .proof').forEach(function(l){l.textContent=V[vi][1];l.classList.remove('swap')});
+      document.querySelectorAll('#vidx,.shot-layer .vidx').forEach(function(x){x.textContent=String(vi+1).padStart(2,'0')});
+    },220);
+  }
+  document.getElementById('reroll').addEventListener('click',reroll);
+  document.getElementById('shotReroll').addEventListener('click',reroll);
+  var layer=document.getElementById('shotLayer'),slot=document.getElementById('shotSlot');
+  function openShot(){
+    var c=document.getElementById('card').cloneNode(true);c.removeAttribute('id');
+    c.querySelectorAll('[id]').forEach(function(x){x.classList.add(x.id);x.removeAttribute('id')});
+    slot.innerHTML='';slot.appendChild(c);document.body.classList.add('shot-on');
+  }
+  function closeShot(){document.body.classList.remove('shot-on')}
+  document.getElementById('shotBtn').addEventListener('click',openShot);
+  document.getElementById('shotExit').addEventListener('click',closeShot);
+
+  /* ---------- 入场 ---------- */
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add(e.target.id==='hours'?'on':'in');io.unobserve(e.target)}})},{threshold:.12,rootMargin:'0px 0px -6% 0px'});
+  document.querySelectorAll('.rv').forEach(function(el){io.observe(el)});
+  io.observe(hours);
+})();
+</script>
+</body>
+</html>

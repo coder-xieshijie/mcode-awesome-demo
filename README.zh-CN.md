@@ -4,9 +4,9 @@
 
 用 MiniMax Code（MCode）制作的 demo 仓库。每个子目录是一个独立案例，留下四样东西：给模型的 prompt、执行过程、产物、演示视频，用于现场演示、录屏和回看。
 
-| [余烬防线](pixel-game-demo/README.md) | [火把地牢](torchlight-depths/README.md) | [小王子](little-prince/README.md) | [转运军团复刻](slotbound-remake/README.md) | [葡萄建模](grape-blender/README.md) | [天空之城](sky-city-blender/README.md) | [葡萄 · three.js](grape-threejs/README.md) | [M4 看板娘 Live2D](nanobanana-live2d/README.md) | [第一人称马里奥](ds-m4-malia-demo/README.md) | [白鹈鹕的二十种画法](ds-tihun-demo/README.md) | [最后的灯](m4-light-demo/README.md) | [鹈鹕骑行 · 二十幅画](m4-tihun-demo/README.md) | [像素巫师](ds-m4-wizard-demo/README.md) | [最后一枚符文](ds-wizard-demo/README.md) | [龙行六界](ds-loong-demo/README.md) | [画框之间](ds-1214-tihun-demo/README.md) | [龙行六界 · 六材一骨](ds-1214-mm-loong-demo/README.md) | [二十道画框](ds-1214-mm-tihun-demo/README.md) | [白鹈鹕 · 二十种画法](ds-1214-mm-internal-tihun-demo/README.md) | [究极进化](ds-shumabaobei-demo/README.md) |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| ![余烬防线](pixel-game-demo/docs/preview.gif) | ![火把地牢](torchlight-depths/docs/preview.gif) | ![小王子](little-prince/docs/preview.gif) | ![转运军团复刻](slotbound-remake/docs/preview.gif) | ![葡萄建模](grape-blender/docs/preview.gif) | ![天空之城](sky-city-blender/docs/preview.gif) | ![葡萄 · three.js](grape-threejs/docs/preview.gif) | ![M4 看板娘 Live2D](nanobanana-live2d/docs/preview.gif) | ![第一人称马里奥](ds-m4-malia-demo/docs/preview.gif) | ![白鹈鹕的二十种画法](ds-tihun-demo/docs/preview.gif) | ![最后的灯](m4-light-demo/docs/preview.gif) | ![鹈鹕骑行](m4-tihun-demo/docs/preview.gif) | ![像素巫师](ds-m4-wizard-demo/docs/preview.gif) | ![最后一枚符文](ds-wizard-demo/docs/preview.gif) | ![龙行六界](ds-loong-demo/docs/preview.gif) | ![画框之间](ds-1214-tihun-demo/docs/preview.gif) | ![龙行六界 · 六材一骨](ds-1214-mm-loong-demo/docs/preview.gif) | ![二十道画框](ds-1214-mm-tihun-demo/docs/preview.gif) | ![白鹈鹕 · 二十种画法](ds-1214-mm-internal-tihun-demo/docs/preview.gif) | ![究极进化](ds-shumabaobei-demo/docs/preview.gif) |
+| [余烬防线](pixel-game-demo/README.md) | [火把地牢](torchlight-depths/README.md) | [小王子](little-prince/README.md) | [转运军团复刻](slotbound-remake/README.md) | [葡萄建模](grape-blender/README.md) | [天空之城](sky-city-blender/README.md) | [葡萄 · three.js](grape-threejs/README.md) | [M4 看板娘 Live2D](nanobanana-live2d/README.md) | [第一人称马里奥](ds-m4-malia-demo/README.md) | [白鹈鹕的二十种画法](ds-tihun-demo/README.md) | [最后的灯](m4-light-demo/README.md) | [鹈鹕骑行 · 二十幅画](m4-tihun-demo/README.md) | [像素巫师](ds-m4-wizard-demo/README.md) | [最后一枚符文](ds-wizard-demo/README.md) | [龙行六界](ds-loong-demo/README.md) | [画框之间](ds-1214-tihun-demo/README.md) | [龙行六界 · 六材一骨](ds-1214-mm-loong-demo/README.md) | [二十道画框](ds-1214-mm-tihun-demo/README.md) | [白鹈鹕 · 二十种画法](ds-1214-mm-internal-tihun-demo/README.md) | [究极进化](ds-shumabaobei-demo/README.md) | [年度判决书](o55-year-demo/README.md) |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| ![余烬防线](pixel-game-demo/docs/preview.gif) | ![火把地牢](torchlight-depths/docs/preview.gif) | ![小王子](little-prince/docs/preview.gif) | ![转运军团复刻](slotbound-remake/docs/preview.gif) | ![葡萄建模](grape-blender/docs/preview.gif) | ![天空之城](sky-city-blender/docs/preview.gif) | ![葡萄 · three.js](grape-threejs/docs/preview.gif) | ![M4 看板娘 Live2D](nanobanana-live2d/docs/preview.gif) | ![第一人称马里奥](ds-m4-malia-demo/docs/preview.gif) | ![白鹈鹕的二十种画法](ds-tihun-demo/docs/preview.gif) | ![最后的灯](m4-light-demo/docs/preview.gif) | ![鹈鹕骑行](m4-tihun-demo/docs/preview.gif) | ![像素巫师](ds-m4-wizard-demo/docs/preview.gif) | ![最后一枚符文](ds-wizard-demo/docs/preview.gif) | ![龙行六界](ds-loong-demo/docs/preview.gif) | ![画框之间](ds-1214-tihun-demo/docs/preview.gif) | ![龙行六界 · 六材一骨](ds-1214-mm-loong-demo/docs/preview.gif) | ![二十道画框](ds-1214-mm-tihun-demo/docs/preview.gif) | ![白鹈鹕 · 二十种画法](ds-1214-mm-internal-tihun-demo/docs/preview.gif) | ![究极进化](ds-shumabaobei-demo/docs/preview.gif) | ![年度判决书](o55-year-demo/docs/preview.gif) |
 
 ## 索引
 
@@ -33,6 +33,7 @@
 | [`ds-1214-mm-tihun-demo`](ds-1214-mm-tihun-demo/README.md) | 二十道画框 Twenty Frames | 20 种画风 × 1 只白鹈鹕，穿过画框的 60 秒全代码动画 | DeepSeek-Flash，p5.js 2.4、p5.brush 3.3、Web Audio、Playwright、ffmpeg | 2026-12-14 | [PROMPT.md](ds-1214-mm-tihun-demo/PROMPT.md) | [PROCESS.md](ds-1214-mm-tihun-demo/PROCESS.md) · 约 35 分钟 | [index.html](ds-1214-mm-tihun-demo/index.html) | [demo.mp4](ds-1214-mm-tihun-demo/docs/demo.mp4) |
 | [`ds-1214-mm-internal-tihun-demo`](ds-1214-mm-internal-tihun-demo/README.md) | 白鹈鹕 · 二十种画法 | 20 种画风 × 1 只白鹈鹕，全代码生成的 60 秒动画 | DeepSeek-Flash，p5.js 2.4、p5.brush 3.3、Web Audio、Playwright、ffmpeg | 2026-12-14 | [PROMPT.md](ds-1214-mm-internal-tihun-demo/PROMPT.md) | [PROCESS.md](ds-1214-mm-internal-tihun-demo/PROCESS.md) · 约 25 分钟 | [index.html](ds-1214-mm-internal-tihun-demo/index.html) | [demo.mp4](ds-1214-mm-internal-tihun-demo/docs/demo.mp4) |
 | [`ds-shumabaobei-demo`](ds-shumabaobei-demo/README.md) | 数码宝贝 · 究极进化 Ultimate Evolution | 1999 赛璐璐风 18 秒进化动画：亚古兽 → 战斗暴龙兽（单 HTML，含原创摇滚配乐与旁白） | DeepSeek-Flash，Canvas 2D、Matrix TTS / 音乐生成、Node 音效合成与母带、Playwright、ffmpeg | 2026-12-15 | [PROMPT.md](ds-shumabaobei-demo/PROMPT.md) | [PROCESS.md](ds-shumabaobei-demo/PROCESS.md) · 约 35 分钟 | [index.html](ds-shumabaobei-demo/index.html) | [demo.mp4](ds-shumabaobei-demo/docs/demo.mp4) |
+| [`o55-year-demo`](o55-year-demo/README.md) | MCode 特别法庭 · 年度判决书 | 读完本机 MCode 全部会话写成的年度锐评单页（单 HTML，三个交互机关 + 可截屏判词卡） | Claude Opus 5.5（Antigravity），SQLite、Python、Playwright、ffmpeg | 2026-12-15 | [PROMPT.md](o55-year-demo/PROMPT.md) | [PROCESS.md](o55-year-demo/PROCESS.md) · 约 40 分钟 | [index.html](o55-year-demo/index.html) | [demo.mp4](o55-year-demo/docs/demo.mp4) |
 
 ## 快速演示
 
@@ -112,6 +113,10 @@ open ds-1214-mm-internal-tihun-demo/index.html
 # 数码宝贝 · 究极进化：演示视频 / 浏览器直接打开单文件 HTML
 open ds-shumabaobei-demo/docs/demo.mp4
 open ds-shumabaobei-demo/index.html
+
+# MCode 特别法庭 · 年度判决书：演示视频 / 浏览器直接打开单文件 HTML
+open o55-year-demo/docs/demo.mp4
+open o55-year-demo/index.html
 ```
 
 ## 约定
@@ -151,3 +156,4 @@ open ds-shumabaobei-demo/index.html
 - `ds-1214-mm-tihun-demo/vendor/`：p5.js 2.4.0（LGPL-2.1）与 p5.brush 3.3.2（MIT），许可文件在同目录；画面与配乐全部由该目录的代码生成，没有其他第三方素材。
 - `ds-1214-mm-internal-tihun-demo/vendor/`：p5.js 2.4.0（LGPL-2.1）与 p5.brush 3.3.2（MIT），许可文件在同目录；画面与配乐全部由该目录的代码生成，没有其他第三方素材。
 - `ds-shumabaobei-demo/`：画面、角色骨架、特效与全部音效由该目录代码生成；内嵌的 192 kbps 总轨混入了一段 Matrix 生成的原创摇滚配乐与热血少年音中文旁白（原件在 `assets/audio/`），没有其他第三方画面、音乐或配音素材。数码宝贝及相关角色名称归其权利人所有，本片为非商业、非官方的同人代码绘制致敬作品。
+- `o55-year-demo/`：只有文字、数据和代码绘制的印章，无第三方图片或代码；字体从 Google Fonts 加载（Noto Serif SC、Ma Shan Zheng、Bodoni Moda、JetBrains Mono，SIL OFL），离线时回退系统字体；会话内容只以统计和短引文形式出现。
