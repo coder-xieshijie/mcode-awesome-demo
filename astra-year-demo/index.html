@@ -1,0 +1,447 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#fff5d9">
+<title>贪吃蛇是我。｜SHIJIE × MCode 2026 年度回放</title>
+<style>
+:root{--paper:#fff5d9;--ink:#20231e;--red:#ef482b;--green:#a2d141;--cream:#fffbeb;--line:3px solid var(--ink);--mono:'SFMono-Regular',Consolas,'Liberation Mono',monospace}
+*{box-sizing:border-box}body,h1,h2,h3,p,figure,blockquote{margin:0}body{font:16px/1.7 'PingFang SC','Microsoft YaHei',system-ui,sans-serif;color:var(--ink);background-color:var(--paper);background-image:radial-gradient(#af8b3926 .76px,transparent .9px);background-size:5px 5px}
+body:after{position:fixed;inset:0;z-index:20;pointer-events:none;content:"";opacity:.055;background:url("data:image/svg+xml,%3Csvg viewBox='0 0 130 130' width='130' height='130' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.74' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath fill='%23000' filter='url(%23n)' d='M0 0h130v130H0z'/%3E%3C/svg%3E")}
+button,a{color:inherit;font:inherit;cursor:pointer;touch-action:manipulation;text-decoration:none}button{border:0;padding:0;background:none}button:focus-visible,a:focus-visible{outline:4px solid #006a55;outline-offset:6px}canvas{display:block;image-rendering:pixelated}
+.wrap{width:min(88%,1200px);margin-inline:auto}
+header,.brand,.nav,.lives,.press,.kicker,.tape,.deck,.next,.chapter,.meta,footer,.posterbar,.data{display:flex;align-items:center}
+header{height:90px;justify-content:space-between;border-bottom:var(--line)}
+.brand{font:1000 clamp(19px,2vw,26px)/1 Arial,sans-serif;letter-spacing:-1.25px;gap:10px}
+.brand b{font-size:21px;color:var(--red)}.brand canvas{width:44px;margin-right:2px}
+.nav{gap:28px}.lives{gap:6px}.lives canvas{width:22px}
+.press{justify-content:center;gap:10px;background:var(--cream);padding:9px 17px;border:var(--line);font-weight:850;line-height:1.3;font-size:15px;box-shadow:4px 4px var(--ink);transition:transform .12s,box-shadow .12s}
+.press:hover{transform:translate(-2px,-2px);box-shadow:6px 6px var(--ink)}.press:active{transform:translate(3px,3px);box-shadow:1px 1px var(--ink)}
+.press canvas{width:17px}.hero{display:grid;grid-template-columns:41% 59%;align-items:center;padding:clamp(45px,4.1vw,65px) 0 clamp(51px,4.5vw,75px)}
+.kicker,.meta{font-weight:750;font-size:14px;letter-spacing:2.5px;gap:12px}
+.kicker i{width:40px;height:16px;background:repeating-linear-gradient(-58deg,var(--red) 0 5px,transparent 5px 8px)}
+.kicker time{font:700 17px/1 var(--mono);letter-spacing:-.6px}
+h1{margin:24px 0 22px;width:min(88%,414px)}h1 canvas{width:100%}.lead{font-weight:600;font-size:clamp(16px,1.4vw,20px);line-height:1.7;letter-spacing:.02em}
+.play{width:fit-content;background:var(--red);color:var(--cream);font-weight:850;letter-spacing:2px;font-size:19px;padding:15px 29px;gap:16px;margin-top:28px;box-shadow:5px 5px var(--ink);border-color:var(--ink)}
+.play:before{content:'';width:15px;height:18px;background:currentColor;clip-path:polygon(0 0,20% 0,20% 10%,40% 10%,40% 20%,60% 20%,60% 30%,80% 30%,80% 40%,100% 40%,100% 60%,80% 60%,80% 70%,60% 70%,60% 80%,40% 80%,40% 90%,20% 90%,20% 100%,0 100%)}
+.hero-art{width:100%;margin-left:0}.hero-art canvas{width:100%;aspect-ratio:226/166}
+.deck{background:var(--ink);color:var(--paper);min-height:106px}
+.tape{gap:24px;min-height:106px}.decktitle{display:flex;align-items:center;gap:13px;font-size:16px;letter-spacing:1.5px;font-weight:750;white-space:nowrap}.decktitle canvas{width:39px}.sep{width:1px;height:39px;border-left:2px dashed #736f5f}
+.readout{display:flex;gap:15px;align-items:center;flex:1;flex-wrap:wrap}.readout strong{font-size:clamp(20px,2vw,29px);letter-spacing:.02em;line-height:1.3}.readout b{color:#c6eb59;font:bold 24px/1 var(--mono)}
+#joke{color:#ede5cb;font-size:15px}.next{color:var(--paper);border:2px solid currentColor;font-size:15px;font-weight:650;padding:8px 16px;gap:10px;white-space:nowrap}
+.next svg{width:18px;fill:currentColor}.next:hover{color:#c6eb59}.next:focus-visible{outline-color:var(--paper)}
+#log{padding-top:86px;scroll-margin-top:-30px}.chapter{justify-content:space-between;gap:12px;border-bottom:6px solid;padding-bottom:22px}
+h2{font-size:clamp(34px,4vw,55px);line-height:1.15;letter-spacing:-.04em;font-weight:950}.chapter small{font:700 14px/1.6 var(--mono);text-align:right;letter-spacing:.05em}
+.intro{display:grid;grid-template-columns:24% 1fr;column-gap:3%;padding:30px 0;border-bottom:2px dashed #a99972;font-size:17px}.intro p{grid-column:2;max-width:780px}.intro p+p{margin-top:6px;font-weight:700}.intro .meta{margin:0;align-self:start;line-height:2}
+.record{display:grid;grid-template-columns:24% 1fr;gap:3%;border-bottom:2px solid;padding:44px 0;align-items:start}
+.stamp{font:900 clamp(52px,6.7vw,90px)/.95 var(--mono);letter-spacing:-.08em;display:flex;gap:14px;align-items:center}
+.stamp canvas{width:clamp(33px,4vw,56px)}.meta{font-size:14px;letter-spacing:.1em;margin-top:13px}
+h3{text-wrap:balance;font-size:clamp(22px,2.15vw,30px);line-height:1.4;letter-spacing:-.025em;font-weight:850}
+.story{font-size:clamp(16px,1.35vw,19px);line-height:1.85;max-width:780px}.story p{margin:14px 0 18px}
+blockquote{border-left:5px solid var(--green);background:#efebc6;padding:13px 19px;line-height:1.75;font-size:.93em;font-weight:550}
+.bad blockquote{border-color:var(--red);background:#ffe3c3}
+blockquote div+div{margin-top:5px}blockquote time{font:700 14px/1.6 var(--mono);margin-right:1em;display:inline-block;color:#50533c}
+.story em{font-style:normal;font-weight:800;background:linear-gradient(transparent 60%,#ffcc4a 60%)}
+.story .reply{font-size:15px;margin:12px 0 0;color:#645d49}
+.ending{display:grid;grid-template-columns:1fr auto;align-items:center;margin:70px 0 40px;gap:28px}
+.ending h2{font-size:clamp(25px,3vw,42px);margin:12px 0;line-height:1.4}.ending p{max-width:750px;font-size:17px}
+.ending .play{margin:0}.ending .play:before{display:none}.ending .play canvas{width:20px;filter:brightness(0) invert(1)}
+.data{font:700 14px/1.5 var(--mono);gap:9px;letter-spacing:.05em}.data:before{content:'';width:11px;height:11px;background:var(--red)}
+.actions{display:grid;justify-items:center;gap:22px}.actions .play{order:0}#appeal{font-size:16px;font-weight:750;border-bottom:2px dashed;padding:2px 3px}#appeal:hover{color:#a02e16}
+#ruling{grid-column:1/-1;padding:clamp(18px,4vw,46px);background:#ffe3c3;border:var(--line);box-shadow:6px 6px var(--ink);scroll-margin-top:30px}
+#ruling h3{ text-wrap:balance;margin:14px 0 10px}#ruling .receipt{font-size:clamp(13px,1.55vw,18px);padding:16px 0;margin:14px 0;border-block:2px dashed #bc885d;line-height:2}.receipt time{font:bold .96em var(--mono);margin-right:.6em}.notes{padding:26px 0;border-top:2px dashed #a99972;font-size:13px;color:#675f49;line-height:1.9}
+footer{border-top:var(--line);justify-content:space-between;padding:20px 0 45px;gap:10px;font:bold 13px/1.4 var(--mono)}footer a{font-size:15px}
+dialog{max-height:96dvh;max-width:94vw;width:min(52vh,445px);background:var(--paper);border:var(--line);padding:12px;box-shadow:6px 6px var(--ink);color:var(--ink)}
+dialog::backdrop{background:#151810ca}.posterbar{justify-content:space-between;gap:8px;font-size:15px;font-weight:800;margin:0 0 9px}.close{font:900 25px/1 Arial;width:32px;height:32px;border:2px solid}
+#poster{display:block;width:100%;border:2px solid var(--ink)}.download{background:var(--green);margin:12px 3px 5px 0}
+@media(max-width:1030px){.tape{gap:16px}.readout{gap:6px 14px}.readout span{flex-basis:100%}.lead{font-size:15px}.hero{grid-template-columns:43% 57%}.kicker{font-size:13px;gap:8px;letter-spacing:1.4px}.play{padding:13px 24px}.hero-art{width:100%;margin-left:0}.stamp{gap:9px}.meta{letter-spacing:0}.ending{grid-template-columns:1fr}.actions{display:flex;flex-wrap:wrap;gap:20px 30px;align-items:center}}
+@media(max-width:760px){
+.wrap{width:89%}header{height:70px}.nav{gap:10px}.lives{display:none}.brand{font-size:19px;letter-spacing:-1px;gap:6px}.brand b{font-size:16px}.brand canvas{width:33px;margin:0}.nav .press{font-size:13px;padding:7px 10px;border-width:2px;box-shadow:3px 3px var(--ink);gap:7px}.nav canvas{width:14px}
+.hero{display:flex;flex-direction:column;align-items:center;text-align:center;padding:28px 0 34px}.copy{display:contents}.kicker{order:1;font-size:13px;letter-spacing:1.6px}.kicker time{font-size:15px}.kicker i{height:12px;width:26px}
+h1{order:2;margin:16px 0 16px;width:min(100%,455px)}h1 canvas{display:none}h1 #compact{display:block;width:100%}.hero-art{order:3;margin:0;width:min(100%,440px)}.lead{order:4;margin-top:13px;font-size:clamp(14px,3.85vw,17px);line-height:1.65;letter-spacing:0}.play{order:5;margin-top:18px;font-size:17px;padding:12px 24px}
+.intro{display:block;font-size:16px;padding:22px 0}.intro .meta{margin:0 0 10px}.tape{display:grid;grid-template-columns:1fr auto;gap:10px 8px;padding:20px 0 22px}.sep{display:none}.decktitle{font-size:14px;gap:10px}.decktitle canvas{width:29px}.next{grid-area:1/2;font-size:13px;padding:6px 11px}.readout{grid-column:span 2;gap:5px 14px}.readout strong{font-size:23px}.readout b{font-size:21px}#joke{font-size:14px}
+#log{padding-top:55px}.chapter{padding-bottom:14px;border-width:4px}.chapter small{font-size:11px}.record{display:block;padding:28px 0}.stamp{font-size:28px;gap:8px}.stamp canvas{width:20px}.meta{font-size:13px;margin:0}.badge{display:flex;align-items:center;gap:12px;margin-bottom:14px}.story p{margin:10px 0 14px}.story .reply{font-size:14px}blockquote{padding:11px 13px}blockquote time{font-size:13px;margin-right:10px}.ending{margin:42px 0 30px;gap:20px}.ending p{font-size:16px}footer{font-size:11px}footer a{font-size:13px}
+}
+@media(min-width:761px){#compact{display:none}}
+@media(max-width:450px){.actions{display:grid;justify-content:center}}@media(max-width:365px){.wrap{width:92%}.brand{font-size:16px;gap:4px}.brand canvas{width:27px}.nav .press{font-size:12px}.chapter h2{font-size:28px}.lead{font-size:13px}.hero-art{width:100%}}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}.pop{animation:pop .23s steps(3)}@keyframes pop{from{transform:translateY(5px);opacity:.45}}}
+</style>
+</head>
+<body id="top">
+<header class="wrap">
+ <div class="brand"><canvas data-icon="pad" aria-hidden="true"></canvas>SHIJIE <b>×</b> MCode</div>
+ <div class="nav"><div class="lives" aria-hidden="true"><canvas data-icon="heart"></canvas><canvas data-icon="heart"></canvas><canvas data-icon="heart"></canvas></div><button class="press share" aria-haspopup="dialog"><canvas data-icon="save"></canvas>年度判词卡</button></div>
+</header>
+<main>
+ <section class="hero wrap" aria-label="2026 年度回放">
+  <div class="copy">
+   <div class="kicker"><i></i>我和 MCode 的 <time>2026</time></div>
+   <h1 aria-label="贪吃蛇是我。"><canvas id="logo" width="78" height="52"></canvas><canvas id="compact" width="148" height="24"></canvas></h1>
+   <p class="lead">认识第一晚，我让 MCode 写贪吃蛇。<br>五个月后，才发现每接一个任务，<br>长一截尾巴的是我。</p>
+   <a href="#log" class="play press">开始回放</a>
+  </div>
+  <figure class="hero-art"><canvas id="cover" width="226" height="166" role="img" aria-label="戴红耳机的绿蛇盘在老式电脑旁，伸出舌头够一颗苹果"></canvas></figure>
+ </section>
+ <section class="deck" aria-label="口头禅播放器">
+  <div class="tape wrap">
+   <div class="decktitle"><canvas data-icon="speech"></canvas>年度口头禅</div><div class="sep"></div>
+   <div class="readout" aria-live="polite" aria-atomic="true"><strong>「继续」</strong><b>× 32</b><span id="joke">两个字，省的是你的输入法。</span></div>
+   <button class="next"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 1h6v2h2v2h2V2h1v6h-6V6h2V5h-2V3H5v2H3v2H1V5h2V3h2zm6 14H5v-2H3v-2H1v3H0V8h6v2H4v1h2v2h5v-2h2V9h2v2h-2v2h-2z"/></svg>换一句</button>
+  </div>
+ </section>
+ <section id="log" class="wrap">
+  <div class="chapter"><h2>玩家实录</h2><small>2026.07.16 — 12.15<br>SHIJIE / PLAYER 01</small></div>
+  <div class="intro">
+   <div class="meta">07.16　初次见面</div>
+   <p>20:54，你说「hi」。一分钟后，你交代了职业「我是后端」，接着敲下「/plan-mode 构建一个贪吃蛇」。到了 21:06，你换了个会话，问「我是谁?」</p>
+   <p>这个问题，五个月后有了长答案。</p>
+  </div>
+  <article class="record">
+   <div class="badge"><div class="stamp">01<canvas data-icon="plus"></canvas></div><div class="meta">08.18　交接</div></div>
+   <div class="story">
+    <h3>你知道，一份好计划得经得起换人。</h3>
+    <p>你给执行计划出了道闭卷题。把刚才聊过的背景全拿走，换个没听过会的助手，它还能不能开工？这比让人「再写详细点」管用。<em>前者能查出漏了什么，后者通常只能查出还能写多长。</em></p>
+    <blockquote><div><time>08.18</time>「任何一个 Agent 按照这个执行计划可以去实现代码，不需要其他的上下文」</div><div><time>12.02</time>「我要是开的话, 在 2 个新的 session 直接复制 prompt 并执行就可以了吗」</div></blockquote>
+   </div>
+  </article>
+  <article class="record bad">
+   <div class="badge"><div class="stamp">02<canvas data-icon="minus"></canvas></div><div class="meta">11.16　返工</div></div>
+   <div class="story">
+    <h3>你的「统一」，有效期只有 16 分 46 秒。</h3>
+    <p>改游戏美术文档，你先让 MCode 把点名的模型换成通用写法。MCode 回报已改了 24 个文件。<em>同一晚</em>，你又让它把通用称谓换成具体模型名，再补一句「旧的也改成 opus55」。</p>
+    <blockquote><div><time>20:05:48</time>「所有是 Claude 的地方都改成使用通用 agent, 不局限 Claude」</div><div><time>20:22:34</time>「把通用 agent 也改成 opus55, 说明这是用 opus55 作为核心推荐模型」</div></blockquote>
+    <p class="reply">推荐一款模型，当然也可以允许用别的。问题在于，改一行先看看的事，你让 24 个文件陪你打了个草稿。</p>
+   </div>
+  </article>
+  <article class="record">
+   <div class="badge"><div class="stamp">03<canvas data-icon="plus"></canvas></div><div class="meta">11.21　试样</div></div>
+   <div class="story">
+    <h3>你用八个字，让 MCode 改了口。</h3>
+    <p>讨论游戏美术到底用什么办法做，你让它先做一件制药台。MCode 做完同一件家具的对照，当场改口。代码能让零件严丝合缝地对上，画面看着却像玩具。<em>你挑了一个能让建议输掉的例子。</em></p>
+    <blockquote><div><time>你　15:33</time>「做一件制药台来比」</div><div><time>MCode</time>「看完以后，我上一轮的推荐要改一处」</div></blockquote>
+    <p class="reply">第二天看人物走路，你又把「动画效果做得也太烂了吧」拆成了「版本 1 感觉走路有点滑步」和「版本 2 人物边缘会随着动作的发生出现类似于毛刺或抖动的现象」。这两句，开发看完知道该盯哪一帧。</p>
+   </div>
+  </article>
+  <article class="record bad">
+   <div class="badge"><div class="stamp">04<canvas data-icon="minus"></canvas></div><div class="meta">12.05　超载</div></div>
+   <div class="story">
+    <h3>机器的配置你查了，自己的没查。</h3>
+    <p>9 月你问「为什么不能多派点, 只要不依赖, 不能都派出去吗」。10 月写文章，你已经说中了瓶颈。12 月你还是一口气要开 9 个任务。48 分钟后，又说刚把 9 个会话连总控一起归档了，让它重新派发。</p>
+    <blockquote><div><time>10.07</time>「我们现在不缺写代码的能力，缺少的是决策。」</div><div><time>12.05</time>「最大! 这台机器性能很好」</div><div><time>12.06</time>「我现在要做什么? 在等什么? 要决策什么?」</div></blockquote>
+    <p class="reply">九路并行，一人拍板。<em>这台机器最慢的配件，坐在屏幕前面。</em></p>
+   </div>
+  </article>
+  <article class="record bad">
+   <div class="badge"><div class="stamp">05<canvas data-icon="minus"></canvas></div><div class="meta">12.11　失忆</div></div>
+   <div class="story">
+    <h3>你把交接写给了所有人，漏了明天的自己。</h3>
+    <p>做美术、排游戏任务、盘点最近两天的工作。三次你都得停下来，重新问自己正在做什么，或者下一步该做什么。给陌生助手的标准是拿走上下文也能开工，轮到自己，<em>隔两天得找聊天记录办一次入职。</em></p>
+    <blockquote><div><time>11.22</time>「我现在有点乱，不知道该如何推进了」</div><div><time>12.06</time>「我之前要做的任务是什么?」</div><div><time>12.11</time>「我最近 48 小时都让你做什么了? 感觉现在有点乱?」</div></blockquote>
+   </div>
+  </article>
+  <article class="record">
+   <div class="badge"><div class="stamp">06<canvas data-icon="plus"></canvas></div><div class="meta">12.13　对照</div></div>
+   <div class="story">
+    <h3>你连鹈鹕都不许赢在起跑线上。</h3>
+    <p>20:50:11、20:50:24、20:50:52。41 秒里，你发了三次同一道题，让一只白鹈鹕骑车穿过二十幅画，只换交付目录。等到三个视频并排看，你又发现画面没对齐。</p>
+    <blockquote><div><time>20:50</time>「一只白鹈鹕骑着自行车，穿过二十幅不同时代的画」</div><div><time>23:05</time>「我希望同一个风格能够展现的是同一种画面，稍微对齐一点。」</div></blockquote>
+    <p class="reply">把不同画风的两帧摆一起，观众很可能在选自己喜欢的画。你连播放时机都要校准，才好让人比较谁把同一题做得更好。</p>
+   </div>
+  </article>
+  <div class="ending">
+   <div><div class="data">12.15　年度判词</div><h2>你给每条任务都配了助手，<br>给所有助手配了同一个你。</h2>
+   <p>从七月的贪吃蛇，到十二月让三只鹈鹕同场比赛，你越来越会设计一场公平的较量。只是参赛的模型越多，评委越累。</p><p style="margin-top:12px">明年试一条规则。每开一条新任务，先写一句「它替掉了哪一条」。答不上来，苹果就先放那儿。</p></div>
+   <div class="actions"><button class="press play share" aria-haspopup="dialog"><canvas data-icon="save"></canvas>收下判词卡</button>
+   <button id="appeal" aria-expanded="false" aria-controls="ruling">不服，申请复审 ↗</button></div>
+   <div id="ruling" hidden>
+    <div class="data">12.15　追加证据</div>
+    <h3>驳回。连反省你都开了三路并行。</h3>
+    <p>这次写年终总结，MCode 在 63 秒内收到了三份同题请求。开头一样，结尾换了交付目录。</p>
+    <div class="receipt"><time>19:44:20</time>「总结我和你认识的这一年」<br><time>19:44:46</time>「总结我和你认识的这一年」<br><time>19:45:23</time>「总结我和你认识的这一年」</div>
+    <strong>复审到此为止。别再开两个。</strong>
+   </div>
+  </div>
+  <aside class="notes"><b>存档说明</b>　取自本机 MiniMax Code 主档，截至 2026 年 12 月 15 日 19:45。7 月 16 日起有记录，横跨 102 个有输入的日期。按消息 ID 去重后，统计 922 个会话中的 2,823 条输入，含测试提示和早期无来源标记的普通输入，不等于本人手打次数。排除子任务、定时来源、问卷和助手转述。口头禅只算整句，「现在什么进度了」合并有无问号两种写法。证词为对话原文节选，保留标点。MCode 的回报只代表当时的说法。评价只针对这些对话里看得见的习惯。</aside>
+ </section>
+</main>
+<footer class="wrap"><span>SHIJIE × MCode　/　2026</span><a href="#top">↑ 回到开场</a></footer>
+<dialog aria-labelledby="cardtitle">
+ <div class="posterbar"><span id="cardtitle">年度判词卡　/　2026</span><button aria-label="关闭" class="close">×</button></div>
+ <img id="poster" alt="贪吃蛇是我。你给每条任务都配了助手，给所有助手配了同一个你。">
+ <a class="press download" download="shijie-mcode-2026.png">保存图片 ↓</a>
+</dialog>
+<script>
+// Original 226 × 166 pixel cover. Scanline fills keep diagonals on the pixel grid.
+const ink='#20231e',paper='#fff5d9',red='#ef482b';
+const palette={k:ink,p:paper,w:'#fffceb',y:'#ffbb36',o:'#f88728',r:red,b:'#ae3926',l:'#d5ec57',g:'#93c83d',h:'#57923e',d:'#296041',e:'#163e34',c:'#fdde8f',s:'#c8ab73',u:'#8e7956',n:'#453d32',a:'#ff8772',f:'#ffe8b5',t:'#f8d688'};
+function tools(c){
+ const col=t=>palette[t]||t;
+ function R(t,x,y,w,h){c.fillStyle=col(t);c.fillRect(x,y,w,h)}
+ function L(t,x,y,X,Y,w=1){
+  const steps=Math.max(Math.abs(X-x),Math.abs(Y-y),1);
+  for(let i=0;i<=steps;i++)R(t,Math.round(x+(X-x)*i/steps),Math.round(y+(Y-y)*i/steps),w,w)
+ }
+ function P(t,...a){
+  let ys=a.filter((_,i)=>i%2);
+  for(let y=Math.min(...ys);y<Math.max(...ys);y++){
+   let spans=[];
+   for(let i=0,j=a.length-2;i<a.length;j=i,i+=2){
+    const v=y+.5;
+    if((a[i+1]>v)!=(a[j+1]>v))spans.push(Math.round(a[i]+(v-a[i+1])*(a[j]-a[i])/(a[j+1]-a[i+1])))
+   }
+   spans.sort((a,b)=>a-b);
+   for(let i=0;i<spans.length;i+=2)R(t,spans[i],y,spans[i+1]-spans[i],1)
+  }
+ }
+ function B(t,x,y,w,h,s=2){
+  R(t,x+s,y,w-2*s,h);R(t,x,y+s,w,h-2*s);
+  for(let i=1;i<s;i++)R(t,x+s-i,y+i,w-2*s+i*2,h-2*i)
+ }
+ function E(t,x,y,a,b=a){
+  for(let i=-b;i<=b;i++){let n=Math.round(a*Math.sqrt(1-(i/(b+.25))**2));R(t,x-n,y+i,n*2+1,1)}
+ }
+ function D(t,x,y,w,h,q=2){for(let i=0;i<h;i++)for(let j=i%q;j<w;j+=q)R(t,x+j,y+i,1,1)}
+ function sprite(rows,x,y,s=1){rows.forEach((row,i)=>[...row].forEach((v,j)=>{if(v!=='.')R(v,x+j*s,y+i*s,s,s)}))}
+ return {R,L,P,B,E,D,sprite}
+}
+const heart=['.kk..kk.','krrkkrrk','kwrrrrrk','krrrrrrk','.krrbrk.','..krbk..','...kk...'];
+const fruit=['...........kkk..','.....kk..kkggk..','......kk.kghk...','.......kkk......','...kkkkkakkkk...','..krrrrkrrrrrk..','.krrawrrrrrrrbk.','krwwrrrrrrrrrrbk','krwrrrrrrrrrrrbk','krrrrrrrrrrrrrbk','krrrrrrrrrrrrbbk','.krrrrrrrrrrbbk.','.krrrrrrrrrbbbk.','..krrrrrbbbbbk..','...kbbbkbbbbk...','....kkk.kkkk....'];
+function sparkle(c,x,y,s,t='k'){
+ const {R}=tools(c);
+ R(t,x,y-s,1,2*s+1);R(t,x-s,y,2*s+1,1);if(s>=3){R(t,x-1,y-1,3,3);if(s>=5){R(t,x-1,y-2,3,5);R(t,x-2,y-1,5,3);R('y',x,y,1,1)}}
+}
+function illustration(c,phase=0,blink=false){
+ const {R,L,P,B,E,D,sprite}=tools(c);
+ c.clearRect(0,0,226,166);
+ // Late afternoon behind the workstation
+ for(let i=-60;i<=60;i++){
+  let w=Math.round(Math.sqrt(3600-i*i));
+  if(i>28&&i%6<3||i>12&&i%6<2||i>0&&i%6<1)continue;
+  R(i<0?'#ffcc4a':i<21?'y':'#ffab33',118-w,77+i,w*2,1)
+ }
+ function cloud(x,y){
+  P('c',x,y,x,y-3,x+6,y-3,x+6,y-7,x+11,y-7,x+11,y-10,x+15,y-10,x+15,y-13,x+25,y-13,x+25,y-10,x+30,y-10,x+30,y-6,x+39,y-6,x+39,y-3,x+44,y-3,x+44,y);
+  R('f',x+4,y-3,36,2);R('f',x+12,y-7,15,4);R('f',x+16,y-11,8,5);R('c',x-5,y+2,26,1);R('c',x+24,y+2,3,1)
+ }
+ cloud(18,42);cloud(175,65);R('c',187,69,28,1);
+ // Worktop and contact shadows
+ R('k',11,142,201,2);R('k',5,142,4,2);R('k',215,142,5,2);
+ R('s',28,146,173,4);D('s',9,145,21,5);D('s',180,146,30,5);
+ R('k',23,150,17,1);R('k',13,153,7,1);R('k',190,153,13,1);R('k',206,150,8,1);
+ // Snake's neck and coils
+ P('k',125,48,159,45,173,60,179,78,178,91,171,104,150,117,131,125,138,131,169,130,184,120,195,120,195,135,184,145,169,149,119,149,93,138,97,108,128,89,139,78,137,66);
+ P('g',132,50,158,48,170,61,176,78,175,90,168,102,149,114,127,124,134,134,170,133,185,124,192,125,191,134,182,142,168,146,120,146,96,136,99,110,130,91,142,78,140,65);
+ P('h',160,54,170,62,176,78,175,90,168,102,149,114,127,125,119,122,153,100,164,87,165,74);
+ P('d',171,92,166,101,144,113,124,123,119,121,151,104);
+ P('k',133,60,153,61,157,76,153,90,137,106,117,116,111,103,130,89,138,78);
+ P('c',134,61,150,63,154,76,150,89,134,104,115,114,112,104,130,89,138,78);
+ L('u',137,78,153,80,1);L('u',132,88,147,92,1);L('u',125,96,140,99,1);
+ P('h',125,58,163,51,169,69,162,75,153,79,139,77);
+ B('d',163,72,6,4,1);B('h',159,81,5,5,1);B('l',158,94,5,3,1);R('d',167,78,2,2);D('d',166,87,6,6)
+ // Upturned tail
+ P('k',161,128,182,113,193,112,201,106,204,96,204,89,209,89,215,96,218,108,215,120,206,133,193,140,184,142,164,142);
+ P('g',165,129,183,116,194,115,204,108,207,98,207,93,212,98,215,108,212,119,204,130,193,137,183,139,164,139);
+ P('h',174,130,202,121,211,113,214,104,215,111,211,121,204,130,193,137,178,139);
+ L('l',204,109,209,101,2);L('l',195,116,202,111,2);B('d',205,118,4,4,1);B('d',200,125,3,3,1);
+ // Headphones arch
+ B('k',110,3,55,54,15);B('r',113,6,49,48,14);B('k',115,10,45,47,13);
+ R('a',124,6,25,2);L('a',117,11,121,7,2);
+ // Broad snout
+ P('k',79,46,85,39,99,37,103,25,113,15,126,11,143,11,157,17,166,29,166,49,157,62,141,69,116,69,109,66,94,66,85,62,79,55);
+ P('g',82,47,87,42,101,40,106,26,115,18,126,14,142,14,155,20,163,30,163,47,154,60,140,66,117,66,110,63,94,63,87,60,82,54);
+ P('l',83,47,87,42,101,40,106,26,115,18,126,14,142,14,150,18,127,18,115,23,110,30,107,43,91,44,85,48);
+ P('h',149,27,160,37,162,54,150,64,125,66,113,63,133,55);
+ B('h',137,27,5,4,1);B('h',129,23,4,3,1);R('h',138,21,2,2);R('l',128,49,4,2);
+ // Smile
+ P('c',84,54,98,56,113,55,123,50,133,51,137,56,133,62,122,66,116,66,109,63,94,63,87,60);
+ P('p',88,57,108,57,121,53,129,52,122,57,110,60,94,60);
+ L('k',82,52,93,55,2);R('k',93,55,15,2);L('k',108,55,121,50,2);R('k',119,49,6,2);
+ R('k',88,47,2,3);R('k',96,46,2,3);R('p',89,42,7,1);
+ B('a',126,44,10,5,2);L('r',129,45,128,47);L('r',133,45,132,47);
+ // Eye
+ if(!blink){
+  B('k',109,26,16,20,6);B('p',111,28,12,15,5);B('k',111,31,10,13,3);
+  R('w',113,31,4,4);R('w',118,39,2,2)
+ }else {L('k',110,37,115,34,2);L('k',115,34,122,37,2)}
+ L('k',112,24,118,21,2);R('k',118,21,5,2);
+ // Forked tongue reaching for the apple
+ L('k',97,56,88,61,4);L('k',88,61,72,57+phase,4);L('k',72,57+phase,66,54+phase,3);L('k',72,58+phase,66,62+phase,3);
+ L('r',98,57,89,62,2);L('r',89,62,73,58+phase,2);L('r',72,58+phase,67,55+phase);L('r',72,59+phase,67,63+phase);
+ // Headset
+ P('k',136,10,143,10,153,18,158,31,146,34,144,22);
+ L('r',142,11,149,19,3);L('r',149,19,152,30,3);
+ B('k',139,29,32,32,9);B('n',142,32,26,26,8);B('k',146,30,27,29,8);B('r',149,33,21,23,6);
+ P('b',150,49,159,51,166,47,170,40,170,50,164,56,155,56);
+ R('a',155,34,9,2);L('p',152,39,155,36,2);
+ R('k',156,40,3,8);R('k',161,39,3,8);R('p',157,40,1,3);
+ // Apple
+ sprite(fruit,31,38+phase,2);
+ // Back of keyboard cable
+ R('k',109,131,59,8);R('n',122,133,34,2);
+ // Terminal shell with stepped corners and shading
+ B('k',40,75,86,61,5);B('s',43,78,80,55,4);R('u',111,82,12,47);R('s',112,87,11,35);
+ for(let y=90;y<116;y+=4)R('k',116,y,7,2);
+ B('k',36,72,79,63,5);B('f',39,75,73,57,3);R('w',42,75,67,2);R('w',39,78,2,44);
+ P('s',109,79,112,78,112,130,109,132,42,132,40,129,107,129,109,126);
+ B('u',43,79,65,43,4);B('s',45,80,63,42,4);B('w',45,81,63,41,3);
+ B('k',46,82,60,38,5);B('e',49,85,54,32,4);B('#102e2b',50,86,52,30,3);
+ for(let y=89;y<115;y+=3)R('#193a31',51,y,50,1);
+ L('d',51,92,56,87,2);R('d',57,87,12,2);
+ // Tiny command prompt and three lives
+ L('l',56,94,61,99,3);L('l',61,99,56,104,3);R('l',66,104,10,3);
+ sprite(heart,81,99);sprite(heart,90,99);
+ R('k',47,125,18,2);R('u',67,125,2,2);B('k',96,124,9,4,1);R('g',98,125,4,2);
+ R('k',46,134,62,8);R('u',49,135,56,4);R('s',52,135,43,2);
+ // Foreground coil
+ P('k',108,133,109,122,118,112,136,105,155,104,177,109,191,120,195,131,191,142,180,149,135,149,120,141);
+ P('g',111,132,112,123,120,115,136,108,155,107,176,112,188,122,192,131,188,140,179,146,136,146,122,139);
+ P('h',119,128,135,135,160,136,177,133,186,126,186,121,192,131,188,140,179,146,136,146,122,139);
+ P('d',125,133,140,141,172,141,188,136,185,142,177,146,136,146);
+ L('l',117,122,122,117,2);L('l',122,117,137,110,2);R('l',138,109,16,2);L('l',155,110,165,112,2);
+ B('h',149,115,8,5,2);B('h',142,120,5,4,1);B('h',155,122,4,4,1);B('d',178,132,5,4,1);R('l',132,115,4,2);
+ D('d',159,136,12,5);D('h',166,126,12,6);
+ // Keyboard
+ P('k',49,136,120,136,134,149,134,155,34,155,34,149);
+ P('f',50,138,119,138,130,150,38,150);R('s',37,150,94,3);
+ for(let i=0;i<3;i++)for(let j=0;j<11+i;j++){
+  let x=51-3*i+6*j,y=139+3*i;
+  R('u',x,y,5,2);R('p',x,y,4,1);R('k',x,y+1,4,1)
+ }
+ R('k',63,148,36,1);R('r',111,145,9,3);R('b',111,148,9,1);
+ // Mouse
+ L('k',139,141,137,136,2);R('k',137,134,24,2);L('k',160,134,166,141,2);
+ B('k',153,139,24,14,5);B('s',155,141,20,10,4);B('p',156,141,16,7,3);
+ R('k',163,141,2,5);R('u',157,146,15,1);R('r',161,142,2,3);
+ // Takeaway coffee
+ B('k',10,121,15,16,3);B('c',12,123,12,12,2);R('p',14,125,7,8);
+ B('k',17,119,26,27,3);B('r',20,122,20,21,2);R('b',36,122,4,20);R('a',21,124,2,14);R('p',20,121,20,2);
+ sprite(heart,26,129);R('p',29,131,2,2);
+ for(let i=0;i<2;i++){
+  let x=24+i*7,y=114-i*4+phase;
+  L('u',x,y,x-2,y-3,2);L('u',x-2,y-3,x+1,y-7,2);L('u',x+1,y-7,x-1,y-10,2)
+ }
+ // Highlights
+ for(const [x,y,s,a] of [[66,25,5],[24,76,3],[43,17,2],[86,18,2],[191,27,5],[196,81,3],[184,99,2],[12,55,3],[151,158,2],[208,37,2],[19,91,2],[69,43,2],[6,100,1],[93,9,1],[202,13,1]])sparkle(c,x,y,s);
+ L('k',175,28,179,20,2);L('k',180,33,187,30,2);R('k',181,39,6,2);
+ R('k',53,160,46,1);R('k',102,160,5,1);R('k',120,157,18,1)
+}
+// Five block letters for the cover, drawn on a 24-unit grid.
+function title(c){
+ const {R,P,L}=tools(c);
+ const bar=(x,y,w,h)=>R(ink,x,y,w,h);
+ // 贪
+ P(ink,9,0,15,0,20,3,24,4,24,8,18,6,12,3,6,6,0,8,0,4,4,3);
+ bar(10,5,4,3);bar(4,7,16,3);P(ink,15,9,20,9,17,13,12,13);
+ bar(2,11,20,3);bar(2,14,4,6);bar(18,14,4,6);
+ bar(10,15,4,4);
+ P(ink,10,17,14,17,14,18,23,21,23,24,20,24,12,21,4,24,1,24,1,21,10,18);
+ // 吃
+ c.save();c.translate(27,0);
+ bar(0,3,9,18);R('#fff',3,7,3,10);c.clearRect(3,7,3,10);
+ P(ink,12,0,16,0,15,3,24,3,24,7,14,7,13,9,9,9);
+ bar(11,9,12,4);P(ink,17,12,23,12,15,19,15,20,20,20,20,17,24,17,24,22,22,24,12,24,10,22,10,18);
+ c.restore();
+ // 蛇
+ c.save();c.translate(54,0);
+ bar(0,5,11,11);c.clearRect(3,8,5,5);bar(4,0,3,21);
+ P(ink,0,21,9,19,10,22,0,24);bar(8,17,3,6);
+ bar(16,0,4,3);bar(12,3,12,6);c.clearRect(15,6,6,3);
+ bar(13,9,4,13);P(ink,17,13,23,10,24,14,17,17);
+ bar(14,20,9,4);bar(20,17,4,6);c.restore();
+ // 是
+ c.save();c.translate(0,28);
+ R(red,3,0,18,11);c.clearRect(7,3,10,1);c.clearRect(7,7,10,1);
+ R(red,0,12,24,3);R(red,11,14,4,8);R(red,14,16,8,3);
+ P(red,4,16,9,16,8,18,13,20,24,20,24,24,12,24,6,21,4,24,0,24,0,22);
+ c.restore();
+ // 我
+ c.save();c.translate(27,28);
+ P(red,0,2,11,0,11,4,0,6);R(red,5,4,4,19);R(red,1,21,7,3);
+ R(red,0,7,24,4);P(red,0,15,12,12,12,16,0,19);
+ P(red,12,0,16,0,16,9,18,15,21,19,22,17,24,17,24,22,22,24,19,24,14,18,12,11);
+ P(red,20,11,24,13,19,19,11,24,10,21,16,16);
+ P(red,17,2,20,0,24,4,21,7);c.restore();
+ // Full stop
+ R(red,56,43,9,9);c.clearRect(59,46,3,3);
+}
+const icons={
+pad:['....kkkkkkkk.....','...kppkppppk.....','...kppkkkkkk.....','..kkkkkkkkkkkk...','.kppppppppppppk..','.kpkkppppppprpk..','kpkkkkppppprrppk.','kppkkpppprrppppk.','ksssskkkkkkssssk.','kssk.k....k.kssk.','.kk..........kk..'],
+save:['kkkkkkkkkk..','kppkkkkppkk.','kppkkkkpppkk','kppkkkkppppk','kppppppppppk','kkkkkkkkkkkk','kk........kk','kk.kkkkkk.kk','kk........kk','kk.kkkkkk.kk','kk........kk','kkkkkkkkkkkk'],
+speech:['..kkkkkkkkkkk..','.kgggggggggggk.','kgggggggggggggk','kggkkgggggkkggk','kggkkgggggkkggk','kggkkgggggkkggk','khggggggggggghk','.khggggggggghk.','..kkkkkggkkkk..','......kgk......','......kk.......'],
+plus:['....kkkk....','....kllk....','....kggk....','....kggk....','kkkkkggkkkkk','klgggggggggk','kggggggggghk','kkkkkggkkkkk','....kggk....','....kggk....','....kghk....','....kkkk....'],
+minus:['............','............','............','............','kkkkkkkkkkkk','kaaaaaaaaaak','krrrrrrrrrrk','kbbbbbbbbbbk','kkkkkkkkkkkk','............','............','............']
+};
+const $=s=>document.querySelector(s);
+const logo=$('#logo'),compact=$('#compact'),cover=$('#cover');
+title(logo.getContext('2d'));
+const wide=compact.getContext('2d');
+wide.drawImage(logo,0,0,78,24,0,0,78,24);
+wide.drawImage(logo,0,28,65,24,83,0,65,24);
+document.querySelectorAll('[data-icon]').forEach(el=>{
+ const rows=el.dataset.icon==='heart'?heart:icons[el.dataset.icon];
+ el.width=rows[0].length;el.height=rows.length;
+ tools(el.getContext('2d')).sprite(rows,0,0)
+});
+const phases=[[0,false],[-1,false],[0,false],[1,false],[1,true],[1,false],[0,false],[-1,false]];
+const ctx=cover.getContext('2d'),still=matchMedia('(prefers-reduced-motion: reduce)');
+illustration(ctx);
+let step=0;
+function tick(){
+ if(!document.hidden&&!still.matches&&cover.getBoundingClientRect().bottom>0){
+  step=(step+1)%phases.length;illustration(ctx,...phases[step])
+ }
+ setTimeout(tick,step===4?145:510)
+}
+setTimeout(tick,510);
+const quotes=[
+ ['继续',32,'两个字，省的是你的输入法。'],
+ ['hi',31,'开场白只差一票，输给了加时赛。'],
+ ['现在什么进度了',12,'六次带问号，六次连问号都赶时间。'],
+ ['都按推荐',3,'决策已外包。验收权仍归甲方。'],
+ ['我是谁?',2,'七月问一次，九月又来抽查。'],
+ ['提交并推送',3,'本年度少有的、听上去像句号的话。']
+];
+let pos=0;
+$('.next').onclick=()=>{
+ const [word,num,joke]=quotes[pos=(pos+1)%quotes.length],row=$('.readout');
+ row.querySelector('strong').textContent='「'+word+'」';row.querySelector('b').textContent='× '+num;$('#joke').textContent=joke;
+ row.classList.remove('pop');void row.offsetWidth;row.classList.add('pop')
+};
+const appeal=$('#appeal'),ruling=$('#ruling');
+appeal.onclick=()=>{
+ ruling.hidden=!ruling.hidden;
+ appeal.setAttribute('aria-expanded',String(!ruling.hidden));
+ appeal.textContent=ruling.hidden?'不服，申请复审 ↗':'收起复审结果 ↑';
+ if(!ruling.hidden){ruling.classList.add('pop');ruling.scrollIntoView({block:'nearest'})}
+};
+const dialog=$('dialog');
+function makePoster(){
+ const card=document.createElement('canvas');card.width=1080;card.height=1440;
+ const c=card.getContext('2d');c.imageSmoothingEnabled=false;
+ c.fillStyle=paper;c.fillRect(0,0,1080,1440);c.fillStyle='#eddfb9';
+ for(let x=0;x<1080;x+=11)for(let y=0;y<1440;y+=11)c.fillRect(x,y,2,2);
+ const type=(t,x,y,size,color=ink,face='sans-serif')=>{
+  c.font='900 '+size+'px '+face;c.fillStyle=color;c.fillText(t,x,y,936)
+ };
+ c.fillStyle=ink;c.fillRect(62,124,956,6);
+ type('SHIJIE × MCode',62,95,44);type('2026 / 年度判词',688,94,40);
+ c.drawImage(compact,96,176,888,144);
+ const art=document.createElement('canvas');art.width=226;art.height=166;
+ illustration(art.getContext('2d'));c.drawImage(art,88,350,904,664);
+ type('你给每条任务都配了助手，',72,1094,65);
+ type('给所有助手配了同一个你。',72,1180,65);
+ c.fillStyle=ink;c.fillRect(0,1246,1080,194);
+ type('「最大! 这台机器性能很好」',52,1320,45,paper);
+ type('「我现在要做什么? 在等什么? 要决策什么?」',52,1393,44,'#c6eb59');
+ const url=card.toDataURL();$('#poster').src=url;$('.download').href=url
+}
+document.querySelectorAll('.share').forEach(btn=>btn.onclick=()=>{
+ if(!$('#poster').src)makePoster();
+ dialog.showModal()
+});
+$('.close').onclick=()=>dialog.close();
+dialog.onclick=e=>{if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close()}};
+</script>
+</body>
+</html>
