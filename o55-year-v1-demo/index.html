@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>年度鉴定书 · 删档重建侠</title>
+<style>
+:root{
+  --paper:#e8e3d4;--ink:#17160f;--ink2:#4c4739;--ink3:#857e69;
+  --stamp:#b23a2e;--mark:#cfdc4b;--rule:#bcb39d;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Courier New",monospace;
+  --serif:"Songti SC","STSong","Noto Serif SC","Source Han Serif SC",Georgia,serif;
+  --sans:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;padding:clamp(8px,2.2vw,30px);background:#c9c2ad;color:var(--ink);
+  font-family:var(--sans);line-height:1.5;
+  background-image:radial-gradient(rgba(23,22,15,.10) .6px,transparent .6px);background-size:4px 4px}
+.sheet{position:relative;max-width:1000px;margin:0 auto;padding:clamp(16px,2.6vw,34px);
+  background:var(--paper);border:1px solid var(--ink);
+  box-shadow:0 0 0 3px var(--paper),0 0 0 4px rgba(23,22,15,.55),0 20px 44px rgba(23,22,15,.3);
+  background-image:radial-gradient(rgba(23,22,15,.055) .6px,transparent .6px);background-size:3px 3px;
+  transition:opacity .4s,filter .4s}
+.sheet::after{content:"";position:absolute;inset:6px;border:1px solid rgba(23,22,15,.22);pointer-events:none}
+
+[data-piece]{transition:opacity .42s ease,transform .42s ease,filter .42s ease}
+.sheet.blown [data-piece]{opacity:0;transform:translate(var(--dx,0),var(--dy,0)) rotate(var(--rot,0deg)) scale(.94);filter:blur(2px)}
+.sheet.rebuilt [data-piece]{animation:reb .46s cubic-bezier(.2,.9,.3,1) both;animation-delay:calc(var(--i,0)*45ms)}
+@keyframes reb{from{opacity:0;transform:translateY(9px) scale(.985)}to{opacity:1;transform:none}}
+
+/* header */
+.head{position:relative;display:grid;grid-template-columns:1fr auto;gap:6px 14px;align-items:start;
+  padding-bottom:14px;border-bottom:2px solid var(--ink)}
+.headmeta{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:4px 12px;
+  font-family:var(--mono);font-size:clamp(9px,1.5vw,11px);letter-spacing:.1em;color:var(--ink3);text-transform:uppercase}
+.headmeta span::before{content:"▚ ";color:var(--stamp)}
+h1{margin:2px 0 0;font-family:var(--serif);font-weight:700;letter-spacing:.14em;
+  font-size:clamp(27px,6.4vw,50px);line-height:1.1}
+.sub{margin:6px 0 0;display:flex;flex-wrap:wrap;gap:2px 10px;font-size:clamp(11px,1.7vw,13px);color:var(--ink2)}
+.seal{width:clamp(64px,13vw,84px);height:clamp(64px,13vw,84px);border-radius:50%;
+  border:2.5px solid var(--stamp);box-shadow:inset 0 0 0 1.5px rgba(178,58,46,.4);
+  background:transparent;color:var(--stamp);font-family:var(--mono);cursor:pointer;
+  display:grid;place-content:center;gap:1px;padding:0;line-height:1.25;letter-spacing:.12em;
+  transform:rotate(-11deg);opacity:.85;transition:transform .2s,opacity .2s}
+.seal span{display:block;font-size:clamp(7px,1.35vw,9px)}
+.seal .b{font-size:clamp(10px,2vw,13px);font-weight:700;letter-spacing:.06em}
+.seal:hover,.seal:focus-visible{opacity:1;transform:rotate(-11deg) scale(1.05)}
+.seal.on{opacity:1;transform:rotate(-11deg) scale(1.06);animation:stampIn .34s ease}
+@keyframes stampIn{0%{transform:rotate(-11deg) scale(1.5);opacity:0}100%{transform:rotate(-11deg) scale(1.06);opacity:1}}
+
+/* sections */
+.sec{padding-top:clamp(16px,3vw,26px)}
+h2{display:flex;align-items:baseline;gap:9px;margin:0 0 12px;font-family:var(--serif);
+  font-size:clamp(15px,2.7vw,20px);letter-spacing:.1em;font-weight:700}
+h2 i{font-family:var(--mono);font-style:normal;font-size:11px;color:var(--stamp);letter-spacing:.16em}
+h2 em{margin-left:auto;font-family:var(--mono);font-style:normal;font-size:9px;color:var(--ink3);
+  letter-spacing:.2em;white-space:nowrap}
+
+/* 01 */
+.codename{margin:0;display:inline-block;font-family:var(--serif);font-weight:700;
+  font-size:clamp(30px,8.4vw,56px);line-height:1.16;letter-spacing:.06em;
+  background:linear-gradient(transparent 62%,var(--mark) 62%,var(--mark) 94%,transparent 94%);
+  padding:0 .12em}
+.verdict{margin:10px 0 0;font-family:var(--serif);font-size:clamp(14px,2.5vw,18px);line-height:1.65;
+  border-left:3px solid var(--stamp);padding-left:12px;color:var(--ink)}
+.attrs{margin:16px 0 0;padding:0;list-style:none;display:grid;gap:11px}
+.attrs li{display:grid;grid-template-columns:auto 1fr auto;gap:1px 10px;align-items:center}
+.attrs b{font-size:clamp(12px,2vw,14px);font-weight:600;letter-spacing:.05em}
+.attrs .bar{height:9px;background:repeating-linear-gradient(90deg,var(--rule) 0 1px,transparent 1px 7px);
+  border-bottom:1px solid var(--rule);position:relative;min-width:44px}
+.attrs .bar i{position:absolute;left:0;top:0;bottom:0;width:var(--v);background:var(--ink);
+  background-image:repeating-linear-gradient(-45deg,rgba(232,227,212,.55) 0 1.5px,transparent 1.5px 4px)}
+.attrs em{font-family:var(--mono);font-style:normal;font-size:clamp(11px,1.9vw,13px);color:var(--stamp)}
+.attrs small{grid-column:1/-1;font-size:clamp(11px,1.75vw,12.5px);color:var(--ink3);letter-spacing:.02em}
+
+/* 02 */
+.duel{display:grid;gap:0;border-top:1px solid var(--rule)}
+.row{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid var(--rule)}
+.row p{margin:0;padding:10px 12px 10px 0;font-size:clamp(12px,2vw,14px);line-height:1.55;
+  display:grid;grid-template-columns:auto 1fr;gap:8px;align-items:start}
+.row .g{color:var(--ink)}
+.row .b2{color:var(--ink2);border-left:1px dashed var(--rule);padding-left:12px;padding-right:0}
+.row .row b{font-family:var(--mono);font-size:10px;line-height:1.9;letter-spacing:.1em;padding:0 5px;
+  border:1px solid currentColor;border-radius:1px;color:var(--ink3)}
+.row .g b{color:#5c6b2f;border-color:#5c6b2f}
+.row .b2 b{color:var(--stamp);border-color:var(--stamp)}
+
+/* 03 */
+.slap{margin:0;padding:0;list-style:none;display:grid;gap:12px}
+.slap li{border:1px solid var(--rule);background:rgba(241,236,224,.6);padding:11px 12px}
+.flag,.act{margin:0;font-size:clamp(12px,2vw,14px);line-height:1.62}
+.flag{color:var(--ink2)}
+.flag .q{background:linear-gradient(transparent 55%,rgba(207,220,75,.85) 55%,rgba(207,220,75,.85) 96%,transparent 96%)}
+.act{margin-top:7px;padding-top:7px;border-top:1px dotted var(--rule);color:var(--ink)}
+.tag{font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;border:1px solid;padding:1px 4px;
+  margin-right:6px;vertical-align:1.5px;white-space:nowrap}
+.flag .tag{color:var(--ink3)}
+.act .tag{color:var(--stamp);border-color:var(--stamp)}
+
+/* 04 */
+.toy{border:2px solid var(--ink);padding:14px 12px;background:
+  repeating-linear-gradient(0deg,rgba(23,22,15,.05) 0 1px,transparent 1px 22px),rgba(241,236,224,.5)}
+.nuke{display:block;width:100%;margin:0;padding:12px 10px;font-family:var(--serif);font-weight:700;
+  font-size:clamp(15px,2.9vw,19px);letter-spacing:.12em;color:var(--paper);background:var(--ink);
+  border:0;cursor:pointer;transition:transform .12s,background .2s}
+.nuke:hover{background:#2b2820}
+.nuke:active{transform:translateY(2px)}
+.note{margin:9px 0 0;font-size:clamp(11px,1.8vw,12.5px);color:var(--ink2);line-height:1.6}
+.note b{font-family:var(--mono);color:var(--stamp)}
+
+/* 05 share card */
+.share{margin:clamp(16px,3vw,24px) auto 0;max-width:430px;background:var(--paper);
+  border:1px solid var(--ink);box-shadow:4px 4px 0 var(--ink);position:relative}
+.share::before{content:"";position:absolute;left:-1px;right:-1px;top:0;height:6px;
+  background:repeating-linear-gradient(90deg,var(--stamp) 0 14px,transparent 14px 28px)}
+.share-in{padding:16px 15px 12px}
+.share-top{display:flex;justify-content:space-between;gap:8px;font-family:var(--mono);font-size:9px;
+  letter-spacing:.16em;color:var(--ink3);text-transform:uppercase}
+.share-name{margin:8px 0 0;font-family:var(--serif);font-weight:700;font-size:clamp(26px,7vw,34px);
+  letter-spacing:.08em;line-height:1.1}
+.share dl{margin:10px 0 0;padding:0;display:grid;gap:6px}
+.share .r{display:grid;grid-template-columns:auto 1fr;gap:8px;align-items:start;
+  border-top:1px dotted var(--rule);padding-top:6px}
+.share dt{font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;color:var(--stamp);
+  white-space:nowrap;padding-top:2px}
+.share dd{margin:0;font-size:clamp(11.5px,1.95vw,13px);line-height:1.55}
+.share .rx{font-family:var(--serif);font-weight:700;font-size:clamp(13px,2.3vw,15px);letter-spacing:.02em}
+.share-foot{margin-top:10px;padding-top:7px;border-top:1.5px solid var(--ink);display:flex;
+  justify-content:space-between;gap:8px;font-family:var(--mono);font-size:9px;letter-spacing:.1em;
+  color:var(--ink2)}
+
+/* footer */
+.foot{margin-top:clamp(18px,3vw,28px);padding-top:10px;border-top:1px solid var(--rule);
+  font-family:var(--mono);font-size:clamp(9.5px,1.6vw,11px);line-height:1.75;color:var(--ink3);letter-spacing:.03em}
+.redact{background:var(--ink);color:var(--ink);padding:0 2px;border-radius:1px;
+  transition:background .3s,color .3s}
+.redact.in{background:linear-gradient(transparent 48%,var(--mark) 48%,var(--mark) 100%);color:var(--ink)}
+
+@media (max-width:620px){
+  .row{grid-template-columns:1fr}
+  .row p{padding:9px 0 9px 0}
+  .row .b2{border-left:0;border-top:1px dashed var(--rule);padding:9px 0 3px}
+  .head{gap:2px 10px}
+}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.001s!important;transition-duration:.001s!important}}
+</style>
+</head>
+<body>
+<main class="sheet" id="sheet">
+
+  <header class="head" data-piece>
+    <div class="headmeta">
+      <span>档案 MCODE-2026-1216</span><span>对象 谢世杰</span><span>实勘 14 天 · 12-03 → 12-16</span>
+    </div>
+    <h1>年度鉴定书</h1>
+    <button class="seal" id="seal" aria-pressed="false" title="盖章解封数据">
+      <span class="b">MCODE</span><span>档案科</span><span>点击解封</span>
+    </button>
+    <p class="sub">
+      <span>依据 <b class="redact" data-v="51">██</b> 次提交</span>
+      <span><b class="redact" data-v="6459">████</b> 字全局规则</span>
+      <span><b class="redact" data-v="80">██</b> 个 Skill</span>
+    </p>
+  </header>
+
+  <section class="sec" data-piece>
+    <h2><i>01</i>年度物种鉴定<em>SPECIES</em></h2>
+    <p class="codename">删档重建侠</p>
+    <p class="verdict">删得比谁都干净，建得比谁都勤快，删的和建的是同一批。</p>
+    <ul class="attrs">
+      <li><b>规则通胀</b><span class="bar"><i style="--v:96%"></i></span><em>96</em>
+        <small>文件第一条写着「能删就删」，长成 6459 字</small></li>
+      <li><b>备份恐惧</b><span class="bar"><i style="--v:100%"></i></span><em>100</em>
+        <small>一年里删掉 <b class="redact" data-v="502">███</b> 个文件，不另做备份</small></li>
+      <li><b>复刻执念</b><span class="bar"><i style="--v:88%"></i></span><em>88</em>
+        <small>「一模一样」做到第 5 条 P0 就收官停工</small></li>
+      <li><b>发布定力</b><span class="bar"><i style="--v:18%"></i></span><em>18</em>
+        <small>原话：rush 一段之后「开始摆烂」</small></li>
+      <li><b>主线数量</b><span class="bar"><i style="--v:100%"></i></span><em>6/1</em>
+        <small>原话「主线只能有 1 个」，实际两条线加五个仓</small></li>
+    </ul>
+  </section>
+
+  <section class="sec" data-piece>
+    <h2><i>02</i>真本事 vs 致命死穴<em>DUEL</em></h2>
+    <div class="duel">
+      <div class="row">
+        <p class="g"><b>1</b><span>把判断写成文件，换个 agent 也不丢。</span></p>
+        <p class="b2"><b>1</b><span>写文件成了主业，规则越删越多。</span></p>
+      </div>
+      <div class="row">
+        <p class="g"><b>2</b><span>敢真删，不被沉没成本绑架。</span></p>
+        <p class="b2"><b>2</b><span>删完立刻重建，删的和建的是同一批。</span></p>
+      </div>
+      <div class="row">
+        <p class="g"><b>3</b><span>认账，commit 里改数字：「耗时按实际改为约 20 分钟」。</span></p>
+        <p class="b2"><b>3</b><span>认账认到底：「现在完全是 AI 驱动我」，存量也交出去了。</span></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" data-piece>
+    <h2><i>03</i>打脸现场<em>FLAGS VS FACTS</em></h2>
+    <ul class="slap">
+      <li>
+        <p class="flag"><span class="tag">嘴上</span><span class="q">「默认往少里做……能删就删。」</span></p>
+        <p class="act"><span class="tag">实际</span>同一个规则文件长到 100 行，Skill 装到 80 个，还在考虑再加。</p>
+      </li>
+      <li>
+        <p class="flag"><span class="tag">嘴上</span><span class="q">「我授权删除时直接删，不另做备份。」</span></p>
+        <p class="act"><span class="tag">实际</span>12-15 写三份年度复盘（精神鉴定报告／特别法庭判决书／贪吃蛇是我），12-16 全删，同日 17:54 开做第四份——本页。</p>
+      </li>
+      <li>
+        <p class="flag"><span class="tag">嘴上</span><span class="q">「主线只能有 1 个，如果有很多主线，那不是乱套了。」</span></p>
+        <p class="act"><span class="tag">实际</span>两条主线、五个主仓、80 个 Skill，今天再开一个新目录。</p>
+      </li>
+    </ul>
+  </section>
+
+  <section class="sec" data-piece>
+    <h2><i>04</i>按规范执行<em>EXPERIMENT</em></h2>
+    <div class="toy">
+      <button class="nuke" id="nuke">直接删，不另做备份</button>
+      <p class="note">点一下按你的规范执行：整页销毁后自动重建，不留恢复副本。已重建 <b id="count">0</b> 次。<br>另一个机关在右上角印章：盖章解封本页所有涂黑数据。</p>
+    </div>
+  </section>
+
+  <section class="sec" data-piece>
+    <h2><i>05</i>结论页<em>TAKE A SCREENSHOT</em></h2>
+    <div class="share">
+      <div class="share-in">
+        <div class="share-top"><span>2026 年度鉴定</span><span>NO.1216</span></div>
+        <p class="share-name">删档重建侠</p>
+        <dl>
+          <div class="r"><dt>高光</dt><dd>判断存进 6459 字文件，删 502 个文件不手抖。</dd></div>
+          <div class="r"><dt>死穴</dt><dd>规则越删越多；rush 完就摆烂。</dd></div>
+          <div class="r"><dt>2027 医嘱</dt><dd class="rx">少写一条规则，多交一次稿。</dd></div>
+        </dl>
+        <div class="share-foot"><span>MCode · claude-opus-5-5</span><span>盖章有效</span></div>
+      </div>
+    </div>
+  </section>
+
+  <p class="foot" data-piece>
+    本页数字取自本机 git 与全局规则文件的实查，未推断。所谓「这一年」，档案只到 12-03，其余靠记忆补齐。
+  </p>
+
+</main>
+
+<script>
+(function(){
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var sheet = document.getElementById('sheet');
+  var pieces = [].slice.call(document.querySelectorAll('[data-piece]'));
+  pieces.forEach(function(p,i){ p.style.setProperty('--i', i); });
+
+  var nuke = document.getElementById('nuke');
+  var countEl = document.getElementById('count');
+  var builds = 0, busy = false;
+  nuke.addEventListener('click', function(){
+    if (busy) return;
+    builds++; countEl.textContent = builds;
+    if (reduce) return;
+    busy = true;
+    pieces.forEach(function(p){
+      p.style.setProperty('--dx', (Math.random()*110-55).toFixed(0)+'px');
+      p.style.setProperty('--dy', (Math.random()*70-35).toFixed(0)+'px');
+      p.style.setProperty('--rot', (Math.random()*7-3.5).toFixed(1)+'deg');
+    });
+    sheet.classList.add('blown');
+    setTimeout(function(){
+      sheet.classList.remove('blown');
+      sheet.classList.add('rebuilt');
+      setTimeout(function(){ sheet.classList.remove('rebuilt'); busy = false; }, 900);
+    }, 430);
+  });
+
+  var seal = document.getElementById('seal');
+  seal.addEventListener('click', function(){
+    if (seal.getAttribute('aria-pressed') === 'true') return;
+    seal.setAttribute('aria-pressed','true');
+    seal.classList.add('on');
+    [].slice.call(document.querySelectorAll('.redact')).forEach(function(el,i){
+      setTimeout(function(){
+        el.textContent = el.getAttribute('data-v');
+        el.classList.add('in');
+      }, reduce ? 0 : i*110);
+    });
+  });
+})();
+</script>
+</body>
+</html>
