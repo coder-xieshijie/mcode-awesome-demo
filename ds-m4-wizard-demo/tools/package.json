@@ -1,7 +1,0 @@
-{
-  "private": true,
-  "description": "Headless-Chrome frame recorder for the pixel wizard demo",
-  "dependencies": {
-    "playwright-core": "1.65.0"
-  }
-}

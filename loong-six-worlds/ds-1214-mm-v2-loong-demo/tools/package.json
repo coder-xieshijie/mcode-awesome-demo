@@ -1,0 +1,9 @@
+{
+  "name": "ds-1214-mm-v2-loong-demo-tools",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Build, audio and video tools for 龙行六界",
+  "dependencies": {
+    "playwright-core": "1.65.0"
+  }
+}

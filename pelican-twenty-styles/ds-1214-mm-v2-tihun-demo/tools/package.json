@@ -1,0 +1,9 @@
+{
+  "name": "ds-1214-mm-v2-tihun-demo-tools",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Deterministic frame, audio and video tools for Twenty Frames for One Pelican",
+  "dependencies": {
+    "playwright-core": "1.65.0"
+  }
+}

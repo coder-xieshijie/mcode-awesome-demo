@@ -1,0 +1,16 @@
+import { chromium } from 'playwright-core';
+import fs from 'node:fs';
+import path from 'node:path';
+import { pathToFileURL } from 'node:url';
+const out = process.argv[2] || 'out/score.wav';
+const browser = await chromium.launch({ executablePath: '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', headless: true, args: ['--allow-file-access-from-files'] });
+const page = await browser.newPage({ viewport: { width: 1280, height: 720 } });
+page.on('console', m => { if (m.type() === 'error') console.log('[console]', m.text()); });
+page.on('pageerror', e => console.log('[pageerror]', e.stack || e.message));
+await page.goto(pathToFileURL(path.resolve('index.html')).href + '?capture=1');
+await page.waitForFunction('window.__LOONG_READY__ === true', null, { timeout: 30000 });
+const t0 = Date.now();
+const res = await page.evaluate(async () => await window.__loong.renderWav());
+fs.writeFileSync(out, Buffer.from(res.base64, 'base64'));
+console.log('wrote', out, 'seconds', res.seconds.toFixed(3), 'sr', res.sampleRate, 'rawPeak', res.peak.toFixed(3), 'rawRms', res.rms.toFixed(4), 'size', fs.statSync(out).size, 'ms', Date.now() - t0);
+await browser.close();

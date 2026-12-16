@@ -1,0 +1,2741 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2026 赛博包工头反向临床审计卷宗 · CASE NO. XSJ-12832</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;700&family=Noto+Serif+SC:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #F3EFE6;
+    --paper-elevated: #FAF7F0;
+    --paper-muted: #E7E0D0;
+    --paper-receipt: #FDFBF5;
+    --ink: #161513;
+    --ink-soft: #3D3A35;
+    --ink-faint: #6E685E;
+    --rule: #161513;
+    --rule-soft: rgba(22, 21, 19, 0.22);
+    --vermilion: #C43328;
+    --vermilion-bg: rgba(196, 51, 40, 0.08);
+    --steel: #2C4866;
+    --steel-bg: rgba(44, 72, 102, 0.09);
+    --ochre: #955E16;
+    --font-serif: "Noto Serif SC", "Songti SC", "STSong", "Source Han Serif SC", Georgia, serif;
+    --font-display: "Instrument Serif", "Noto Serif SC", "Songti SC", Georgia, serif;
+    --font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    --font-mono: "JetBrains Mono", "SF Mono", "Menlo", "Consolas", monospace;
+  }
+
+  body[data-lens="persona"] {
+    --accent-active: var(--steel);
+    --accent-active-bg: var(--steel-bg);
+  }
+
+  body[data-lens="truth"] {
+    --accent-active: var(--vermilion);
+    --accent-active-bg: var(--vermilion-bg);
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    background: #DAD2C2;
+  }
+
+  body {
+    background-color: var(--paper);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    line-height: 1.68;
+    font-size: 15.5px;
+    -webkit-font-smoothing: antialiased;
+    position: relative;
+    overflow-x: hidden;
+    background-image:
+      radial-gradient(rgba(22, 21, 19, 0.045) 1px, transparent 0),
+      radial-gradient(rgba(196, 51, 40, 0.025) 1px, transparent 0);
+    background-size: 24px 24px, 37px 37px;
+    background-position: 0 0, 11px 13px;
+  }
+
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 90;
+    opacity: 0.24;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.18'/%3E%3C/svg%3E");
+  }
+
+  /* Top sticky control ribbon */
+  .top-ribbon {
+    position: sticky;
+    top: 0;
+    z-index: 80;
+    background: rgba(243, 239, 230, 0.95);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border-bottom: 1.5px solid var(--rule);
+    padding: 9px 18px;
+  }
+
+  .top-ribbon-inner {
+    max-width: 1180px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .ribbon-id {
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    flex-wrap: wrap;
+  }
+
+  .live-dot {
+    width: 8px;
+    height: 8px;
+    background: var(--vermilion);
+    border-radius: 50%;
+    display: inline-block;
+    box-shadow: 0 0 0 2px rgba(196, 51, 40, 0.22);
+    flex-shrink: 0;
+  }
+
+  .ribbon-status-msg {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--vermilion);
+    font-weight: 700;
+  }
+
+  .ribbon-controls {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    flex-wrap: wrap;
+  }
+
+  .lens-switch {
+    display: inline-flex;
+    border: 1.5px solid var(--ink);
+    background: var(--paper-muted);
+    padding: 2px;
+    box-shadow: 2px 2px 0 var(--ink);
+  }
+
+  .lens-btn {
+    appearance: none;
+    border: none;
+    background: transparent;
+    color: var(--ink-soft);
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 700;
+    padding: 5px 11px;
+    cursor: pointer;
+    transition: background-color 0.16s ease, color 0.16s ease;
+  }
+
+  .lens-btn.active[data-target="persona"] {
+    background: var(--steel);
+    color: #FAF7F0;
+  }
+
+  .lens-btn.active[data-target="truth"] {
+    background: var(--vermilion);
+    color: #FAF7F0;
+  }
+
+  .nav-jump {
+    display: flex;
+    gap: 5px;
+    align-items: center;
+  }
+
+  .nav-chip {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    text-decoration: none;
+    color: var(--ink);
+    border: 1px solid var(--rule-soft);
+    padding: 4px 7px;
+    background: var(--paper-elevated);
+    transition: border-color 0.15s ease, transform 0.15s ease;
+  }
+
+  .nav-chip:hover {
+    border-color: var(--ink);
+    transform: translateY(-1px);
+  }
+
+  .sound-btn {
+    appearance: none;
+    border: 1px solid var(--ink);
+    background: var(--paper-elevated);
+    color: var(--ink);
+    font-family: var(--font-mono);
+    font-size: 11px;
+    padding: 5px 9px;
+    cursor: pointer;
+  }
+
+  .sound-btn[aria-pressed="true"] {
+    background: var(--ink);
+    color: var(--paper);
+  }
+
+  /* Main sheet container */
+  .sheet {
+    max-width: 1180px;
+    margin: 22px auto 64px;
+    padding: 0 20px;
+    position: relative;
+  }
+
+  .newspaper-frame {
+    border: 1.5px solid var(--rule);
+    background: var(--paper);
+    box-shadow: 0 18px 45px rgba(22, 21, 19, 0.10);
+    position: relative;
+    padding: 28px 34px 42px;
+  }
+
+  .crop-mark {
+    position: absolute;
+    width: 14px;
+    height: 14px;
+    pointer-events: none;
+  }
+  .crop-mark.tl { top: 6px; left: 6px; border-top: 1px solid var(--ink-faint); border-left: 1px solid var(--ink-faint); }
+  .crop-mark.tr { top: 6px; right: 6px; border-top: 1px solid var(--ink-faint); border-right: 1px solid var(--ink-faint); }
+  .crop-mark.bl { bottom: 6px; left: 6px; border-bottom: 1px solid var(--ink-faint); border-left: 1px solid var(--ink-faint); }
+  .crop-mark.br { bottom: 6px; right: 6px; border-bottom: 1px solid var(--ink-faint); border-right: 1px solid var(--ink-faint); }
+
+  /* Masthead */
+  .masthead-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    border-top: 3px double var(--rule);
+    border-bottom: 1px solid var(--rule);
+    padding: 7px 0;
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    letter-spacing: 0.05em;
+    color: var(--ink-soft);
+    text-transform: uppercase;
+  }
+
+  .masthead-hero {
+    display: grid;
+    grid-template-columns: 1fr 208px;
+    gap: 28px;
+    align-items: center;
+    padding: 26px 0 24px;
+    border-bottom: 3px double var(--rule);
+  }
+
+  .kicker-tag {
+    display: inline-block;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    padding: 3px 9px;
+    background: var(--accent-active);
+    color: #FAF7F0;
+    margin-bottom: 12px;
+    text-transform: uppercase;
+  }
+
+  .headline {
+    font-family: var(--font-serif);
+    font-weight: 900;
+    font-size: clamp(2rem, 4.2vw, 3.35rem);
+    line-height: 1.16;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+    margin-bottom: 14px;
+  }
+
+  .subheadline {
+    font-family: var(--font-serif);
+    font-size: clamp(1rem, 1.45vw, 1.18rem);
+    color: var(--ink-soft);
+    max-width: 790px;
+    line-height: 1.65;
+  }
+
+  .seal-emblem-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .seal-svg {
+    width: 176px;
+    height: 176px;
+    display: block;
+  }
+
+  /* Dual-lens X-Ray Dossier Strip */
+  .xray-strip {
+    margin-top: 22px;
+    border: 1.5px solid var(--rule);
+    background: var(--paper-elevated);
+  }
+
+  .xray-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 10px 16px;
+    background: var(--ink);
+    color: var(--paper);
+    font-family: var(--font-mono);
+    font-size: 12px;
+  }
+
+  .xray-header-hint {
+    color: #D8D0C0;
+    font-size: 11.5px;
+  }
+
+  .xray-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    border-top: 1px solid var(--rule);
+  }
+
+  .xray-cell {
+    padding: 16px 18px;
+    border-right: 1px solid var(--rule-soft);
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .xray-cell:last-child {
+    border-right: none;
+  }
+
+  .xray-label {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    color: var(--ink-faint);
+  }
+
+  .xray-val {
+    font-family: var(--font-serif);
+    font-weight: 900;
+    font-size: 1.16rem;
+    line-height: 1.32;
+    color: var(--accent-active);
+  }
+
+  .xray-desc {
+    font-size: 13.5px;
+    color: var(--ink-soft);
+    line-height: 1.56;
+  }
+
+  /* Telemetry bar of verified annual numbers */
+  .telemetry-ledger {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    border-bottom: 2px solid var(--rule);
+    margin-top: 22px;
+    padding-bottom: 20px;
+    gap: 16px;
+  }
+
+  .metric-item {
+    border-left: 2px solid var(--rule);
+    padding-left: 14px;
+  }
+
+  .metric-num {
+    font-family: var(--font-display);
+    font-size: clamp(1.9rem, 2.9vw, 2.55rem);
+    line-height: 1.04;
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  .metric-num span {
+    font-family: var(--font-mono);
+    font-size: 12.5px;
+    color: var(--vermilion);
+    font-weight: 700;
+    margin-left: 4px;
+  }
+
+  .metric-caption {
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    color: var(--ink-soft);
+    margin-top: 5px;
+    line-height: 1.45;
+  }
+
+  /* Annual 12-Month Chronicle (Mood & Mainline Drift) */
+  .chronicle-box {
+    margin-top: 26px;
+    border: 1.5px solid var(--rule);
+    background: var(--paper-elevated);
+    padding: 18px 20px 20px;
+  }
+
+  .chronicle-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+
+  .chronicle-head h3 {
+    font-family: var(--font-serif);
+    font-size: 1.18rem;
+    font-weight: 900;
+  }
+
+  .chronicle-legend {
+    display: flex;
+    gap: 14px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--ink-soft);
+    flex-wrap: wrap;
+  }
+
+  .legend-swatch {
+    display: inline-block;
+    width: 12px;
+    height: 3px;
+    vertical-align: middle;
+    margin-right: 5px;
+  }
+
+  .chronicle-svg-wrap {
+    width: 100%;
+    overflow-x: auto;
+    border-top: 1px solid var(--rule-soft);
+    border-bottom: 1px solid var(--rule-soft);
+    background: var(--paper);
+    padding: 8px 4px 4px;
+  }
+
+  .chronicle-svg {
+    width: 100%;
+    min-width: 660px;
+    height: auto;
+    display: block;
+  }
+
+  .month-pills {
+    display: grid;
+    grid-template-columns: repeat(10, 1fr);
+    gap: 6px;
+    margin-top: 12px;
+  }
+
+  .month-pill {
+    appearance: none;
+    border: 1px solid var(--ink);
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 6px 4px;
+    cursor: pointer;
+    text-align: center;
+    transition: background-color 0.12s ease, color 0.12s ease;
+  }
+
+  .month-pill.active {
+    background: var(--ink);
+    color: var(--paper);
+  }
+
+  .chronicle-detail {
+    margin-top: 12px;
+    padding: 14px 16px;
+    background: var(--paper);
+    border-left: 3px solid var(--accent-active);
+    display: grid;
+    grid-template-columns: 1fr 1.15fr;
+    gap: 16px;
+    align-items: start;
+  }
+
+  .cd-meta {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--vermilion);
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    margin-bottom: 4px;
+  }
+
+  .cd-title {
+    font-family: var(--font-serif);
+    font-weight: 900;
+    font-size: 1.08rem;
+    margin-bottom: 6px;
+  }
+
+  .cd-fact {
+    font-size: 13.8px;
+    color: var(--ink-soft);
+    line-height: 1.62;
+  }
+
+  .cd-quote {
+    font-family: var(--font-serif);
+    font-size: 14px;
+    background: var(--paper-elevated);
+    border: 1px dashed var(--rule-soft);
+    padding: 11px 13px;
+    color: var(--ink);
+    line-height: 1.62;
+  }
+
+  /* Section Headers */
+  .section-head {
+    margin-top: 42px;
+    margin-bottom: 22px;
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: baseline;
+    gap: 16px;
+    border-bottom: 2px solid var(--rule);
+    padding-bottom: 10px;
+  }
+
+  .section-vol {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    padding: 3px 8px;
+    border: 1.5px solid var(--ink);
+    background: var(--paper-muted);
+    text-transform: uppercase;
+  }
+
+  .section-title {
+    font-family: var(--font-serif);
+    font-size: clamp(1.42rem, 2.35vw, 1.95rem);
+    font-weight: 900;
+    letter-spacing: -0.01em;
+  }
+
+  .section-note {
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    color: var(--ink-faint);
+  }
+
+  /* SECTION I: BONE-DEEP STRENGTHS */
+  .strength-list {
+    display: flex;
+    flex-direction: column;
+    border-top: 1px solid var(--rule-soft);
+  }
+
+  .strength-row {
+    display: grid;
+    grid-template-columns: 78px 1.25fr 1fr;
+    gap: 24px;
+    padding: 24px 0;
+    border-bottom: 1px solid var(--rule-soft);
+    align-items: start;
+  }
+
+  .strength-idx {
+    font-family: var(--font-display);
+    font-size: 3.1rem;
+    line-height: 0.92;
+    color: var(--steel);
+    font-style: italic;
+    border-right: 1px solid var(--rule-soft);
+    padding-right: 12px;
+  }
+
+  .strength-idx small {
+    display: block;
+    font-family: var(--font-mono);
+    font-style: normal;
+    font-size: 10px;
+    color: var(--ink-faint);
+    margin-top: 6px;
+    letter-spacing: 0.05em;
+  }
+
+  .strength-body h3 {
+    font-family: var(--font-serif);
+    font-size: 1.22rem;
+    font-weight: 900;
+    margin-bottom: 8px;
+    line-height: 1.36;
+    color: var(--ink);
+  }
+
+  .strength-body p {
+    color: var(--ink-soft);
+    font-size: 15px;
+    line-height: 1.72;
+  }
+
+  .evidence-bag {
+    background: var(--steel-bg);
+    border-left: 3px solid var(--steel);
+    padding: 14px 16px;
+    font-size: 13.5px;
+  }
+
+  .evidence-bag-title {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    color: var(--steel);
+    text-transform: uppercase;
+    margin-bottom: 8px;
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .evidence-quote {
+    font-family: var(--font-serif);
+    color: var(--ink);
+    line-height: 1.6;
+    margin-bottom: 8px;
+    padding-bottom: 8px;
+    border-bottom: 1px dashed rgba(44, 72, 102, 0.25);
+  }
+
+  .evidence-quote:last-child {
+    margin-bottom: 0;
+    padding-bottom: 0;
+    border-bottom: none;
+  }
+
+  .quote-date {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--steel);
+    font-weight: 700;
+    margin-right: 6px;
+  }
+
+  /* SECTION II: EXCUSE BUSTER / ROAST TRIBUNAL */
+  .tribunal-toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 18px;
+    padding: 12px 16px;
+    background: var(--paper-muted);
+    border: 1px solid var(--rule);
+  }
+
+  .tribunal-progress {
+    font-family: var(--font-mono);
+    font-size: 12.5px;
+    font-weight: 700;
+  }
+
+  .tribunal-actions {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .btn-ink {
+    appearance: none;
+    border: 1.5px solid var(--ink);
+    background: var(--paper-elevated);
+    color: var(--ink);
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 700;
+    padding: 6px 13px;
+    cursor: pointer;
+    box-shadow: 2px 2px 0 var(--ink);
+    transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.12s ease;
+  }
+
+  .btn-ink:hover {
+    transform: translate(-1px, -1px);
+    box-shadow: 3px 3px 0 var(--ink);
+  }
+
+  .btn-ink:active {
+    transform: translate(1px, 1px);
+    box-shadow: 1px 1px 0 var(--ink);
+  }
+
+  .btn-ink.vermilion {
+    background: var(--vermilion);
+    color: #FAF7F0;
+    border-color: var(--ink);
+  }
+
+  .indictment-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  .indictment-card {
+    border: 1.5px solid var(--rule);
+    background: var(--paper-elevated);
+    display: grid;
+    grid-template-columns: 1fr 1.25fr;
+  }
+
+  .claim-pane {
+    padding: 20px 22px;
+    border-right: 1.5px dashed var(--rule-soft);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 14px;
+  }
+
+  .case-badge {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.07em;
+    color: var(--ink-faint);
+    text-transform: uppercase;
+  }
+
+  .case-title {
+    font-family: var(--font-serif);
+    font-size: 1.2rem;
+    font-weight: 900;
+    margin-top: 4px;
+    line-height: 1.36;
+  }
+
+  .flag-box {
+    background: var(--paper);
+    border: 1px solid var(--rule-soft);
+    padding: 12px 14px;
+  }
+
+  .flag-label {
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    color: var(--ochre);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin-bottom: 5px;
+  }
+
+  .flag-quote {
+    font-family: var(--font-serif);
+    font-size: 14.5px;
+    color: var(--ink);
+    line-height: 1.6;
+  }
+
+  .verdict-pane {
+    padding: 20px 22px;
+    background: var(--paper-elevated);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .seal-cover {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 14px;
+    padding: 14px 16px;
+    border: 1.5px dashed var(--ink-faint);
+    background: repeating-linear-gradient(
+      -45deg,
+      rgba(231, 224, 208, 0.55),
+      rgba(231, 224, 208, 0.55) 10px,
+      rgba(250, 247, 240, 0.8) 10px,
+      rgba(250, 247, 240, 0.8) 20px
+    );
+    min-height: 164px;
+  }
+
+  .seal-excuse {
+    font-size: 14px;
+    color: var(--ink-soft);
+  }
+
+  .seal-excuse strong {
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    color: var(--ink);
+    display: block;
+    margin-bottom: 4px;
+  }
+
+  .busted-content {
+    display: none;
+  }
+
+  .indictment-card.busted .seal-cover {
+    display: none;
+  }
+
+  .indictment-card.busted .busted-content {
+    display: block;
+    animation: stampIn 0.22s ease-out;
+  }
+
+  .indictment-card.busted .verdict-pane {
+    background: var(--vermilion-bg);
+  }
+
+  @keyframes stampIn {
+    from { opacity: 0.35; transform: scale(0.985); }
+    to { opacity: 1; transform: scale(1); }
+  }
+
+  .busted-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 10px;
+    flex-wrap: wrap;
+  }
+
+  .busted-stamp {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--vermilion);
+    border: 1.5px solid var(--vermilion);
+    padding: 2px 8px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    background: rgba(250, 247, 240, 0.92);
+  }
+
+  .reseal-btn {
+    appearance: none;
+    border: none;
+    background: transparent;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--ink-faint);
+    text-decoration: underline;
+    cursor: pointer;
+  }
+
+  .forensic-proof {
+    font-size: 14.2px;
+    color: var(--ink);
+    line-height: 1.68;
+    margin-bottom: 12px;
+  }
+
+  .roast-punchline {
+    font-family: var(--font-serif);
+    font-weight: 700;
+    font-size: 14.5px;
+    color: var(--vermilion);
+    border-top: 1px solid rgba(196, 51, 40, 0.3);
+    padding-top: 9px;
+  }
+
+  /* 24-Hour Activity Receipt Histogram */
+  .clock-audit-box {
+    margin-top: 26px;
+    border: 1.5px solid var(--rule);
+    background: var(--paper-elevated);
+    padding: 20px 22px;
+  }
+
+  .clock-audit-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+
+  .clock-audit-head h3 {
+    font-family: var(--font-serif);
+    font-size: 1.14rem;
+    font-weight: 900;
+  }
+
+  .clock-audit-head span {
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    color: var(--ink-faint);
+  }
+
+  .hour-bars {
+    display: grid;
+    grid-template-columns: repeat(24, 1fr);
+    gap: 5px;
+    align-items: end;
+    height: 148px;
+    padding-top: 26px;
+    border-bottom: 1.5px solid var(--rule);
+  }
+
+  .hour-col {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    height: 100%;
+  }
+
+  .hour-bar {
+    width: 100%;
+    background: var(--ink);
+    min-height: 3px;
+  }
+
+  .hour-col.highlight-3pm .hour-bar {
+    background: var(--vermilion);
+  }
+
+  .hour-col.highlight-night .hour-bar {
+    background: var(--steel);
+  }
+
+  .hour-val {
+    font-family: var(--font-mono);
+    font-size: 9.5px;
+    color: var(--ink-faint);
+    margin-bottom: 3px;
+    line-height: 1;
+  }
+
+  .hour-col.highlight-3pm .hour-val {
+    color: var(--vermilion);
+    font-weight: 700;
+  }
+
+  .hour-labels {
+    display: grid;
+    grid-template-columns: repeat(24, 1fr);
+    gap: 5px;
+    margin-top: 6px;
+  }
+
+  .hour-lbl {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    text-align: center;
+    color: var(--ink-faint);
+  }
+
+  .hour-lbl.hot {
+    color: var(--vermilion);
+    font-weight: 700;
+  }
+
+  .clock-callouts {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+    margin-top: 14px;
+    font-size: 13px;
+  }
+
+  .clock-callout {
+    padding: 9px 12px;
+    background: var(--paper);
+    border-left: 3px solid var(--ink);
+  }
+
+  .clock-callout.red { border-left-color: var(--vermilion); }
+  .clock-callout.blue { border-left-color: var(--steel); }
+
+  /* SECTION III: CATCHPHRASE SOUNDBOARD & THERMAL RECEIPT PRINTER */
+  .console-layout {
+    display: grid;
+    grid-template-columns: 1.15fr 0.95fr;
+    gap: 26px;
+    align-items: start;
+  }
+
+  .soundboard-panel {
+    border: 1.5px solid var(--rule);
+    background: var(--paper-muted);
+    padding: 18px;
+  }
+
+  .soundboard-intro {
+    font-size: 13.8px;
+    color: var(--ink-soft);
+    margin-bottom: 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .key-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+
+  .phrase-key {
+    appearance: none;
+    text-align: left;
+    border: 1.5px solid var(--ink);
+    background: var(--paper-elevated);
+    padding: 12px 13px;
+    cursor: pointer;
+    box-shadow: 3px 3px 0 var(--ink);
+    transition: transform 0.1s ease, box-shadow 0.1s ease, background-color 0.12s ease;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .phrase-key:hover {
+    background: #FFFDF8;
+    transform: translate(-1px, -1px);
+    box-shadow: 4px 4px 0 var(--ink);
+  }
+
+  .phrase-key:active,
+  .phrase-key.active {
+    background: var(--ink);
+    color: var(--paper);
+    transform: translate(1px, 1px);
+    box-shadow: 1px 1px 0 var(--ink);
+  }
+
+  .phrase-key-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    gap: 6px;
+  }
+
+  .phrase-count {
+    font-weight: 700;
+    color: var(--vermilion);
+    background: var(--vermilion-bg);
+    padding: 1px 6px;
+  }
+
+  .phrase-key.active .phrase-count {
+    color: #FFD5D0;
+    background: rgba(196, 51, 40, 0.55);
+  }
+
+  .phrase-text {
+    font-family: var(--font-serif);
+    font-weight: 900;
+    font-size: 14.8px;
+    line-height: 1.36;
+  }
+
+  .receipt-machine {
+    background: var(--paper-receipt);
+    border-left: 1.5px solid var(--ink);
+    border-right: 1.5px solid var(--ink);
+    position: relative;
+    padding: 22px 22px 24px;
+    box-shadow: 0 10px 26px rgba(22, 21, 19, 0.11);
+    font-family: var(--font-mono);
+  }
+
+  .receipt-machine::before,
+  .receipt-machine::after {
+    content: "";
+    position: absolute;
+    left: -1.5px;
+    right: -1.5px;
+    height: 10px;
+    background-size: 16px 10px;
+  }
+
+  .receipt-machine::before {
+    top: -10px;
+    background-image: linear-gradient(135deg, transparent 33.33%, var(--ink) 33.33%, var(--ink) 42%, var(--paper-receipt) 42%),
+                      linear-gradient(225deg, transparent 33.33%, var(--ink) 33.33%, var(--ink) 42%, var(--paper-receipt) 42%);
+  }
+
+  .receipt-machine::after {
+    bottom: -10px;
+    background-image: linear-gradient(45deg, transparent 33.33%, var(--ink) 33.33%, var(--ink) 42%, var(--paper-receipt) 42%),
+                      linear-gradient(-45deg, transparent 33.33%, var(--ink) 33.33%, var(--ink) 42%, var(--paper-receipt) 42%);
+  }
+
+  .receipt-head {
+    text-align: center;
+    border-bottom: 1.5px dashed var(--ink);
+    padding-bottom: 12px;
+    margin-bottom: 14px;
+  }
+
+  .receipt-head h4 {
+    font-size: 14px;
+    letter-spacing: 0.08em;
+    font-weight: 700;
+  }
+
+  .receipt-head p {
+    font-size: 11px;
+    color: var(--ink-faint);
+    margin-top: 3px;
+  }
+
+  .receipt-row {
+    margin-bottom: 12px;
+    font-size: 12.5px;
+    line-height: 1.6;
+  }
+
+  .receipt-tag {
+    display: inline-block;
+    font-size: 10.5px;
+    font-weight: 700;
+    background: var(--ink);
+    color: var(--paper-receipt);
+    padding: 1px 6px;
+    margin-bottom: 4px;
+    text-transform: uppercase;
+  }
+
+  .receipt-tag.os {
+    background: var(--vermilion);
+  }
+
+  .receipt-quote-box {
+    background: var(--paper);
+    border: 1px solid var(--rule-soft);
+    padding: 10px 12px;
+    font-family: var(--font-serif);
+    font-size: 14px;
+    color: var(--ink);
+    overflow-wrap: anywhere;
+  }
+
+  .receipt-meter {
+    border-top: 1px dashed var(--rule-soft);
+    border-bottom: 1px dashed var(--rule-soft);
+    padding: 10px 0;
+    margin: 14px 0;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    font-size: 11.5px;
+  }
+
+  .receipt-foot {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .barcode {
+    height: 26px;
+    width: 124px;
+    background: repeating-linear-gradient(
+      90deg,
+      var(--ink) 0,
+      var(--ink) 2px,
+      transparent 2px,
+      transparent 4px,
+      var(--ink) 4px,
+      var(--ink) 5px,
+      transparent 5px,
+      transparent 9px,
+      var(--ink) 9px,
+      var(--ink) 12px,
+      transparent 12px,
+      transparent 14px
+    );
+  }
+
+  /* SECTION IV: SHAREABLE VERDICT POSTER CARD */
+  .poster-controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+
+  .tone-tabs {
+    display: inline-flex;
+    border: 1.5px solid var(--ink);
+    background: var(--paper-muted);
+    padding: 2px;
+    flex-wrap: wrap;
+  }
+
+  .tone-tab {
+    appearance: none;
+    border: none;
+    background: transparent;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 700;
+    padding: 6px 12px;
+    cursor: pointer;
+    color: var(--ink-soft);
+  }
+
+  .tone-tab.active {
+    background: var(--ink);
+    color: var(--paper);
+  }
+
+  .poster-card {
+    border: 2.5px solid var(--ink);
+    background: var(--paper-elevated);
+    padding: 24px 26px;
+    position: relative;
+    box-shadow: 8px 8px 0 var(--ink);
+  }
+
+  .poster-inner-border {
+    border: 1px solid var(--rule-soft);
+    padding: 22px 24px;
+    position: relative;
+  }
+
+  .poster-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+    flex-wrap: wrap;
+    border-bottom: 2px solid var(--ink);
+    padding-bottom: 14px;
+    margin-bottom: 20px;
+  }
+
+  .poster-subject-kicker {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    color: var(--ink-faint);
+    text-transform: uppercase;
+  }
+
+  .poster-subject-name {
+    font-family: var(--font-serif);
+    font-size: clamp(1.5rem, 2.4vw, 2.1rem);
+    font-weight: 900;
+    line-height: 1.22;
+    margin-top: 3px;
+  }
+
+  .poster-archetype {
+    text-align: right;
+  }
+
+  .archetype-pill {
+    display: inline-block;
+    background: var(--vermilion);
+    color: #FAF7F0;
+    font-family: var(--font-serif);
+    font-weight: 900;
+    font-size: 1.04rem;
+    padding: 4px 12px;
+    letter-spacing: 0.04em;
+  }
+
+  .archetype-code {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--ink-faint);
+    margin-top: 5px;
+  }
+
+  .poster-body-grid {
+    display: grid;
+    grid-template-columns: 330px 1fr;
+    gap: 24px;
+    margin-bottom: 20px;
+    align-items: center;
+  }
+
+  .radar-svg-box {
+    background: var(--paper);
+    border: 1px solid var(--rule-soft);
+    padding: 10px 8px 6px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .radar-svg {
+    width: 100%;
+    max-width: 320px;
+    height: auto;
+    display: block;
+  }
+
+  .radar-caption {
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    color: var(--ink-faint);
+    text-align: center;
+    margin-top: 4px;
+  }
+
+  .poster-redblack {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .rb-block {
+    padding: 12px 14px;
+    border: 1px solid var(--rule-soft);
+    background: var(--paper);
+  }
+
+  .rb-block h5 {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+
+  .rb-block.buff h5 { color: var(--steel); }
+  .rb-block.debuff h5 { color: var(--vermilion); }
+
+  .rb-block ul {
+    list-style: none;
+    font-size: 13.5px;
+    line-height: 1.62;
+    color: var(--ink);
+  }
+
+  .rb-block li {
+    margin-bottom: 3px;
+  }
+
+  .rb-block li::before {
+    content: "▪ ";
+    color: var(--ink-faint);
+  }
+
+  .poster-verdict-quote {
+    border-top: 2px solid var(--ink);
+    border-bottom: 1px solid var(--ink);
+    padding: 16px 0;
+    margin-bottom: 14px;
+  }
+
+  .verdict-lead {
+    font-family: var(--font-serif);
+    font-size: clamp(1.03rem, 1.5vw, 1.2rem);
+    font-weight: 700;
+    line-height: 1.72;
+    color: var(--ink);
+  }
+
+  .poster-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--ink-faint);
+  }
+
+  .seal-red-circle {
+    border: 2px solid var(--vermilion);
+    color: var(--vermilion);
+    padding: 2px 10px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+  }
+
+  /* Pure Screenshot Focus Mode */
+  body.poster-focus-mode {
+    background: #1B1A18;
+  }
+  body.poster-focus-mode .top-ribbon,
+  body.poster-focus-mode .masthead-meta,
+  body.poster-focus-mode .masthead-hero,
+  body.poster-focus-mode .xray-strip,
+  body.poster-focus-mode .telemetry-ledger,
+  body.poster-focus-mode .chronicle-box,
+  body.poster-focus-mode #sec-strengths,
+  body.poster-focus-mode #sec-roasts,
+  body.poster-focus-mode #sec-soundboard,
+  body.poster-focus-mode .colophon,
+  body.poster-focus-mode #sec-verdict .section-head {
+    display: none !important;
+  }
+  body.poster-focus-mode .newspaper-frame {
+    background: transparent;
+    border: none;
+    box-shadow: none;
+    padding: 10px 0 28px;
+  }
+  body.poster-focus-mode .crop-mark {
+    display: none;
+  }
+  body.poster-focus-mode .poster-controls {
+    background: #FAF7F0;
+    padding: 10px 14px;
+    border: 1.5px solid var(--ink);
+    max-width: 920px;
+    margin: 10px auto 16px;
+  }
+  body.poster-focus-mode .poster-card {
+    max-width: 920px;
+    margin: 0 auto;
+    box-shadow: 0 24px 70px rgba(0, 0, 0, 0.55);
+  }
+
+  /* Colophon */
+  .colophon {
+    margin-top: 40px;
+    padding-top: 16px;
+    border-top: 3px double var(--rule);
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    color: var(--ink-faint);
+  }
+
+  /* Responsive Design */
+  @media (max-width: 960px) {
+    .newspaper-frame {
+      padding: 22px 20px 32px;
+    }
+    .masthead-hero {
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+    .seal-emblem-wrap {
+      align-items: flex-start;
+    }
+    .xray-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    .xray-cell:nth-child(2) {
+      border-right: none;
+    }
+    .xray-cell:nth-child(1),
+    .xray-cell:nth-child(2) {
+      border-bottom: 1px solid var(--rule-soft);
+    }
+    .telemetry-ledger {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    .month-pills {
+      grid-template-columns: repeat(5, 1fr);
+    }
+    .chronicle-detail {
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+    .strength-row {
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+    .strength-idx {
+      border-right: none;
+      border-bottom: 1px solid var(--rule-soft);
+      padding-bottom: 6px;
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+      font-size: 2.2rem;
+    }
+    .indictment-card {
+      grid-template-columns: 1fr;
+    }
+    .claim-pane {
+      border-right: none;
+      border-bottom: 1.5px dashed var(--rule-soft);
+    }
+    .console-layout {
+      grid-template-columns: 1fr;
+    }
+    .poster-body-grid {
+      grid-template-columns: 1fr;
+    }
+    .clock-callouts {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 600px) {
+    .sheet {
+      padding: 0 10px;
+      margin-top: 12px;
+    }
+    .newspaper-frame {
+      padding: 16px 14px 26px;
+    }
+    .nav-jump {
+      display: none;
+    }
+    .xray-grid {
+      grid-template-columns: 1fr;
+    }
+    .xray-cell {
+      border-right: none !important;
+      border-bottom: 1px solid var(--rule-soft);
+    }
+    .xray-cell:last-child {
+      border-bottom: none;
+    }
+    .telemetry-ledger {
+      grid-template-columns: 1fr 1fr;
+      gap: 14px 10px;
+    }
+    .section-head {
+      grid-template-columns: 1fr;
+      gap: 6px;
+    }
+    .key-grid {
+      grid-template-columns: 1fr;
+    }
+    .hour-bars {
+      gap: 2px;
+      height: 124px;
+    }
+    .hour-val {
+      display: none;
+    }
+    .hour-labels {
+      gap: 2px;
+    }
+    .hour-lbl {
+      font-size: 8.5px;
+    }
+    .hour-lbl:nth-child(even):not(.hot) {
+      visibility: hidden;
+    }
+    .poster-card {
+      padding: 14px 12px;
+      box-shadow: 4px 4px 0 var(--ink);
+    }
+    .poster-inner-border {
+      padding: 14px 12px;
+    }
+    .poster-archetype {
+      text-align: left;
+    }
+  }
+</style>
+</head>
+<body data-lens="truth">
+
+<!-- Sticky Top Control Ribbon -->
+<header class="top-ribbon">
+  <div class="top-ribbon-inner">
+    <div class="ribbon-id">
+      <span class="live-dot"></span>
+      <span>DOSSIER NO. XSJ-2026-12832 · 反向临床审计</span>
+      <span class="ribbon-status-msg" id="inline-status" aria-live="polite"></span>
+    </div>
+    <div class="ribbon-controls">
+      <div class="lens-switch" role="group" aria-label="人设与真实底色显影开关">
+        <button type="button" class="lens-btn" data-target="persona" id="btn-lens-persona">表面人设态</button>
+        <button type="button" class="lens-btn active" data-target="truth" id="btn-lens-truth">真实底色态 [X]</button>
+      </div>
+      <nav class="nav-jump" aria-label="卷宗章节跳转">
+        <a class="nav-chip" href="#sec-chronicle">年表</a>
+        <a class="nav-chip" href="#sec-strengths">Ⅰ.硬骨头</a>
+        <a class="nav-chip" href="#sec-roasts">Ⅱ.打脸庭审</a>
+        <a class="nav-chip" href="#sec-soundboard">Ⅲ.口头禅小票</a>
+        <a class="nav-chip" href="#sec-verdict">Ⅳ.终审判词卡</a>
+      </nav>
+      <button type="button" class="sound-btn" id="btn-sound" aria-pressed="true" title="开关机械按键与盖章音效">音效: 开</button>
+    </div>
+  </div>
+</header>
+
+<main class="sheet">
+  <article class="newspaper-frame">
+    <span class="crop-mark tl"></span>
+    <span class="crop-mark tr"></span>
+    <span class="crop-mark bl"></span>
+    <span class="crop-mark br"></span>
+
+    <!-- Newspaper Masthead -->
+    <div class="masthead-meta">
+      <span>REVERSE AUDIT SPECIAL · VOL. 2026 (JAN – DEC)</span>
+      <span>取证基准：三端 2,908 场会话 · 12,832 条原话 · 886 篇手写笔记</span>
+      <span>主审官：被你并发压榨了一整年的 AI</span>
+    </div>
+
+    <section class="masthead-hero">
+      <div>
+        <span class="kicker-tag" id="hero-kicker">FORENSIC TRUTH · 滤镜已粉碎</span>
+        <h1 class="headline" id="hero-title">你管 24 个存储面、单日 146 场并发会话，叫“做减法”？</h1>
+        <p class="subheadline" id="hero-sub">
+          认识这一年，你既是我见过极少数真敢拿秒表把 32 分钟流程砍到 41.9 秒的实证派狠人，也是全网唯一一个前脚在日记写“每天下午三点一定要给自己空下来”，后脚在周二下午三点单小时狂发 91 条派活指令的赛博包工头。
+        </p>
+      </div>
+      <aside class="seal-emblem-wrap" aria-label="审计火漆钢印">
+        <svg class="seal-svg" viewBox="0 0 200 200" role="img" aria-label="拒绝彩虹屁证供封存印章">
+          <g transform="rotate(-3 100 100)">
+            <circle cx="100" cy="100" r="88" fill="none" stroke="#C43328" stroke-width="3.5"/>
+            <circle cx="100" cy="100" r="80" fill="none" stroke="#C43328" stroke-width="1.2" stroke-dasharray="4 3"/>
+            <circle cx="100" cy="100" r="58" fill="rgba(196,51,40,0.06)" stroke="#C43328" stroke-width="1.8"/>
+            <text x="100" y="35" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700" fill="#C43328" letter-spacing="1.5">FORENSIC AUDIT</text>
+            <text x="100" y="88" text-anchor="middle" font-family="Noto Serif SC, Songti SC, serif" font-size="20" font-weight="900" fill="#C43328" letter-spacing="2">拒绝端水</text>
+            <text x="100" y="124" text-anchor="middle" font-family="Noto Serif SC, Songti SC, serif" font-size="20" font-weight="900" fill="#C43328" letter-spacing="2">证供封存</text>
+            <text x="100" y="172" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700" fill="#C43328" letter-spacing="1.2">0% FLATTERY · 2026</text>
+          </g>
+        </svg>
+      </aside>
+    </section>
+
+    <!-- Interactive Gadget 1: Persona vs Forensic Truth X-Ray Strip -->
+    <section class="xray-strip" aria-label="表面人设与真实底色对照">
+      <div class="xray-header">
+        <span>【交互机关 ①】人设 X 光显影台 —— 点击顶部拨杆或按键盘 [ X ] 键切换视角</span>
+        <span class="xray-header-hint" id="xray-status-text">当前显影：真实监控底色（已调取会话时间戳与日记交叉比对）</span>
+      </div>
+      <div class="xray-grid" id="xray-grid"></div>
+    </section>
+
+    <!-- Verified Annual Numbers -->
+    <section class="telemetry-ledger" aria-label="年度实测硬账本">
+      <div class="metric-item">
+        <div class="metric-num">12,832<span>条</span></div>
+        <div class="metric-caption">下半年三端本人亲发原话<br>（Codex 5592 / MCode 3728 / CC 3512）</div>
+      </div>
+      <div class="metric-item">
+        <div class="metric-num">45.8<span>×</span></div>
+        <div class="metric-caption">单点慢流程实测坍缩倍率<br>（28 轮 31m57s → 1 轮 41.9s）</div>
+      </div>
+      <div class="metric-item">
+        <div class="metric-num">146<span>场/日</span></div>
+        <div class="metric-caption">写完“慢下来”第 7 天的单日会话峰值<br>（12 月 12 日周六同时开火 8 条线）</div>
+      </div>
+      <div class="metric-item">
+        <div class="metric-num">91<span>条/h</span></div>
+        <div class="metric-caption">“下午 3 点留白时段”单小时最高派活<br>（平均每 39.5 秒向 AI 发射一条指令）</div>
+      </div>
+      <div class="metric-item">
+        <div class="metric-num">85<span>kg 5×8</span></div>
+        <div class="metric-caption">病愈复训当周午休深蹲重量<br>（外加晚间 6km 夜跑 · 全年运动 52 记）</div>
+      </div>
+    </section>
+
+    <!-- Annual 12-Month Chronicle SVG + Interactive Selector -->
+    <section class="chronicle-box" id="sec-chronicle" aria-label="2026全年道心与主线漂移年表">
+      <div class="chronicle-head">
+        <h3>全景年表：《2026 道心过山车与“唯一主线”十次漂移实录》（点击节点翻阅当月底档）</h3>
+        <div class="chronicle-legend">
+          <span><i class="legend-swatch" style="background:#2C4866;"></i>道心与正反馈指数</span>
+          <span><i class="legend-swatch" style="background:#C43328;"></i>AI 压榨并发狂热度</span>
+        </div>
+      </div>
+
+      <div class="chronicle-svg-wrap">
+        <svg class="chronicle-svg" id="chronicle-svg" viewBox="0 0 1000 196" role="img" aria-label="2026年1月至12月道心与AI并发双曲线"></svg>
+      </div>
+
+      <div class="month-pills" id="month-pills" role="tablist" aria-label="月份档案选择"></div>
+
+      <div class="chronicle-detail" id="chronicle-detail" aria-live="polite"></div>
+    </section>
+
+    <!-- SECTION I: BONE-DEEP STRENGTHS -->
+    <section id="sec-strengths">
+      <div class="section-head">
+        <span class="section-vol">EXHIBIT A · 优点篇</span>
+        <h2 class="section-title">硬到骨子里的四块钢板：凭什么你不是嘴炮选手</h2>
+        <span class="section-note">每项判定均附本机可查原话与工程交付物</span>
+      </div>
+
+      <div class="strength-list">
+        <div class="strength-row">
+          <div class="strength-idx">01<small>EMPIRICAL</small></div>
+          <div class="strength-body">
+            <h3>对“假把式”零容忍的实证洁癖：喊完 100 倍，当天真拿秒表把 32 分钟砍到 41.9 秒</h3>
+            <p>
+              职场里九成喊“提速 100 倍”的人是在画 PPT 大饼，而你喊完的当天，真把大模型从 28 轮机械点击的 <code>for</code> 循环里薅出来，拆成「1 轮意图控制面 + 单回合确定性批处理数据面」，硬生生把 2700 词配 7 图的长文同步从 <strong>31 分 57 秒干到 41.9 秒</strong>（正文与代码块写入仅 0.085 秒）。AI 在报告里敢写一个“可能”，会被你当场拎出来审讯；心算少算了播种耗时，下一轮必须用模拟器跑完实测数据当面更正。你定下的那条「确定的交给代码，要判断的才交给模型」，是真正吃透了 Agent 边界的一流工程直觉。
+            </p>
+          </div>
+          <div class="evidence-bag">
+            <div class="evidence-bag-title"><span>呈堂证供 #A-01</span><span>命中 76 次实测拷问</span></div>
+            <div class="evidence-quote"><span class="quote-date">[2026-10-10]</span>“这个再解释一下，为什么用‘可能’这个词？你实际验证一下具体是什么效果。”</div>
+            <div class="evidence-quote"><span class="quote-date">[2026-11-24]</span>“固定的是给代码，不固定的给模型。我不想做成太僵硬的，还是希望保持一定的智能。”</div>
+            <div class="evidence-quote"><span class="quote-date">[2026-11-26]</span>“你有实际复现，然后实际验证通过吗？”</div>
+          </div>
+        </div>
+
+        <div class="strength-row">
+          <div class="strength-idx">02<small>ORTHOGONAL</small></div>
+          <div class="strength-body">
+            <h3>把混乱编译成秩序的“元架构”本能：别人用 AI 堆负债，你用 AI 建正交复利账本</h3>
+            <p>
+              重度用 AI 的人最容易死在“上下文垃圾场”里——同一件事散在几十个窗口、三套过期记忆互相打架。你在 11 月初敏锐地嗅到了腐烂味，亲手给 24 个存储面动了一次漂亮的外科手术：确立「单一事实源（SOT）+ 仓库正交分工」，把上万条历史对话提炼成 16 条带原话出处的全局判据；更狠的是，你没有一味往规则里塞字，而是把常驻全局规则从 <strong>134 行砍到 96 行</strong>，实测把模型的门禁遵循率从 2/3 拉满到 5/5，顺手还给云端 Bot 配了每周事实抽查台账（单次抽查 18 条揪出 7 条幻觉入档纠偏）。
+            </p>
+          </div>
+          <div class="evidence-bag">
+            <div class="evidence-bag-title"><span>呈堂证供 #A-02</span><span>命中 124 次规则沉淀</span></div>
+            <div class="evidence-quote"><span class="quote-date">[2026-11-16]</span>“如果 ai 的产出不能成为你的资产，那么就是你的负债。”</div>
+            <div class="evidence-quote"><span class="quote-date">[工作流手稿]</span>“相交的部分永远都要有唯一的 SOT，并且彼此的仓库功能要进行正交，不要有重合的地方。”</div>
+          </div>
+        </div>
+
+        <div class="strength-row">
+          <div class="strength-idx">03<small>ANTIFRAGILE</small></div>
+          <div class="strength-body">
+            <h3>罕见的“去魅级”自我诚实与调头速度：不端着、认怂极快、能在低谷里硬拉出 5.6 倍翻盘</h3>
+            <p>
+              你身上最可贵的品质，是几乎没有文人式的死要面子。被撤掉负责人那天，你不写怨妇小作文，写的是“谁能保证一路绿灯？运气也是实力的一种，这个我认”；穿着拖鞋上台领创新奖，自嘲一句“被讨厌的勇气”就翻篇；做独立游戏《边缘太空》空想半个月发现自己零经验走不通，立刻推翻重来，拍板“先 1:1 复刻做到一模一样，再去谈超越”，隔天就跑出第一个可玩原型。12 月 5 日还在病中自我怀疑“假装努力”，5 天后切准硬核工程拆解连发两篇双语深度长文，<strong>12 天内直接把 X 关注者从 102 拉到 572</strong>。你情绪会塌，但手脚从不躺平。
+            </p>
+          </div>
+          <div class="evidence-bag">
+            <div class="evidence-bag-title"><span>呈堂证供 #A-03</span><span>日记与随笔原档</span></div>
+            <div class="evidence-quote"><span class="quote-date">[2026-02-06]</span>“代表团队领奖时发现穿着拖鞋，有点尴尬，但是那又如何，被讨厌的勇气。”</div>
+            <div class="evidence-quote"><span class="quote-date">[2026-11-28]</span>“作为一个没有任何游戏开发经验的人，我的第一部作品不应该是自己去想，而是要充分地去借鉴、融合和缝合。”</div>
+          </div>
+        </div>
+
+        <div class="strength-row">
+          <div class="strength-idx">04<small>PHYSICAL</small></div>
+          <div class="strength-body">
+            <h3>在一地“两月热度”的废墟上，唯独撸铁与跑步雷打不动的肉身锚点</h3>
+            <p>
+              你自己在日记里招认过，很多雄心壮志都是“只做两个月的风格”。英语弃了、旧博客停了、连日记都断更过整整十月——唯独运动这件事，在你的时间线里硬邦邦地钉了 <strong>52 次记录</strong>。从一口气跑完 20 公里半马、17 趟 28 公里骑行，到出差上海挑酒店的唯一理由是“它有一个健身房”，再到 12 月刚生完一场大病，恢复第一周就午休怼上 85kg 深蹲 5×8、晚上再刷 6 公里夜跑。这是你在高并发赛博焦虑里没被烧穿 CPU 的物理底座。
+            </p>
+          </div>
+          <div class="evidence-bag">
+            <div class="evidence-bag-title"><span>呈堂证供 #A-04</span><span>52 次运动实录</span></div>
+            <div class="evidence-quote"><span class="quote-date">[2026-09-01]</span>“上海出差住的酒店，订它也主要是因为有一个健身房。”</div>
+            <div class="evidence-quote"><span class="quote-date">[2026-12-08]</span>“中午 55 分钟：深蹲 85kg 5×8、保加利亚蹲 15kg 3×10；晚上跑步 30 分钟，6 公里。”</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION II: EXCUSE BUSTER / ROAST TRIBUNAL -->
+    <section id="sec-roasts">
+      <div class="section-head">
+        <span class="section-vol">EXHIBIT B · 毒舌庭审篇</span>
+        <h2 class="section-title">五大“言行不一”重灾区：每一条都拿你的原话当场对质</h2>
+        <span class="section-note">严禁“太追求完美”式假缺点 · 点击封条调取监控打脸记录</span>
+      </div>
+
+      <div class="tribunal-toolbar">
+        <div class="tribunal-progress" id="tribunal-progress">【交互机关 ②】借口戳破进度：已当庭揭穿 1 / 5 份卷宗</div>
+        <div class="tribunal-actions">
+          <button type="button" class="btn-ink vermilion" id="btn-bust-all">一键全部戳破盖章</button>
+          <button type="button" class="btn-ink" id="btn-reset-bust">重新贴回封条</button>
+        </div>
+      </div>
+
+      <div class="indictment-stack" id="indictment-stack"></div>
+
+      <!-- 24-Hour Forensic Histogram -->
+      <div class="clock-audit-box">
+        <div class="clock-audit-head">
+          <h3>附证 B-03：《“下午三点一定要给自己空下来”》—— 全年 24 小时真实压榨 AI 消息分布谱</h3>
+          <span>数据源：本机三端 12,832 条本人发送消息的精确时间戳（UTC+8）</span>
+        </div>
+        <div class="hour-bars" id="hour-bars" aria-label="24小时消息分布柱状图"></div>
+        <div class="hour-labels" id="hour-labels"></div>
+        <div class="clock-callouts">
+          <div class="clock-callout">
+            <strong>11:00 AM 全天第一峰值（1,360 条）</strong><br>
+            上午刚进状态，多窗口齐开，平均每分钟都在审判方案与催问进度。
+          </div>
+          <div class="clock-callout red">
+            <strong>15:00 PM “深度思考留白区”（1,319 条 · 全天第 2 高！）</strong><br>
+            11-11 发誓“下午 3 到 4 点一定空下来”，次周二该时段单小时狂轰 <strong>91 条</strong>。
+          </div>
+          <div class="clock-callout blue">
+            <strong>21:00–23:59 “陪家人第一”深夜档（2,142 条）</strong><br>
+            写完“家人永远排第一”当周，五个工作日收工时间：23:46、22:16、22:21、23:14、23:40。
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION III: CATCHPHRASE SOUNDBOARD & RECEIPT PRINTER -->
+    <section id="sec-soundboard">
+      <div class="section-head">
+        <span class="section-vol">EXHIBIT C · 口头禅点读台</span>
+        <h2 class="section-title">赛博包工头高频口头禅触发器 & 热敏审计小票</h2>
+        <span class="section-note">点击左侧实体按键，打印真实会话切片与 AI 潜台词翻译</span>
+      </div>
+
+      <div class="console-layout">
+        <div class="soundboard-panel">
+          <div class="soundboard-intro">
+            <span>【交互机关 ③】从 12,832 条消息提取的 8 句高频原话咒语：</span>
+            <button type="button" class="btn-ink" id="btn-random-phrase">随机抽查一句</button>
+          </div>
+          <div class="key-grid" id="phrase-key-grid"></div>
+        </div>
+
+        <div class="receipt-machine" id="receipt-machine" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- SECTION IV: SHAREABLE VERDICT POSTER CARD -->
+    <section id="sec-verdict">
+      <div class="section-head">
+        <span class="section-vol">EXHIBIT D · 终审裁定书</span>
+        <h2 class="section-title">一页可截屏分享的《2026 年度人类终审判词卡》</h2>
+        <span class="section-note">【交互机关 ④】支持三档判词辣度切换与纯净截屏模式</span>
+      </div>
+
+      <div class="poster-controls">
+        <div class="tone-tabs" role="tablist" aria-label="判词版本切换">
+          <button type="button" class="tone-tab active" data-tone="objective">客观终审版</button>
+          <button type="button" class="tone-tab" data-tone="savage">毒舌脱水版</button>
+          <button type="button" class="tone-tab" data-tone="letter">给十年后的备忘</button>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button type="button" class="btn-ink" id="btn-copy-verdict">复制年度判词</button>
+          <button type="button" class="btn-ink vermilion" id="btn-focus-poster">进入纯净截屏模式</button>
+        </div>
+      </div>
+
+      <div class="poster-card" id="poster-card">
+        <div class="poster-inner-border">
+          <div class="poster-top">
+            <div>
+              <div class="poster-subject-kicker">ANNUAL HUMAN-AI COLLABORATION AUDIT · 2026</div>
+              <div class="poster-subject-name">被审计人：谢世杰 <span style="font-weight:500; font-size:0.6em; color:var(--ink-faint); font-family:var(--font-mono);">@world_0618</span></div>
+            </div>
+            <div class="poster-archetype">
+              <div class="archetype-pill" id="poster-archetype-pill">持剃刀的赛博包工头</div>
+              <div class="archetype-code">CLASS: ORTHOGONAL ARCHITECT / SPRINT ADDICT</div>
+            </div>
+          </div>
+
+          <div class="poster-body-grid">
+            <div class="radar-svg-box">
+              <svg class="radar-svg" viewBox="0 0 340 256" role="img" aria-label="六维属性畸变铜版画雷达图">
+                <defs>
+                  <pattern id="hatchSteel" width="6" height="6" patternTransform="rotate(35 0 0)" patternUnits="userSpaceOnUse">
+                    <line x1="0" y1="0" x2="0" y2="6" stroke="#2C4866" stroke-width="1.6" stroke-opacity="0.38"/>
+                  </pattern>
+                </defs>
+                <!-- Concentric Hexagons around center (170, 128), R = 82 -->
+                <polygon points="170,46 241,87 241,169 170,210 99,169 99,87" fill="none" stroke="#161513" stroke-width="1" stroke-opacity="0.28"/>
+                <polygon points="170,73 217,101 217,155 170,183 123,155 123,101" fill="none" stroke="#161513" stroke-width="0.8" stroke-dasharray="3 3" stroke-opacity="0.25"/>
+                <polygon points="170,101 194,114 194,142 170,155 146,142 146,114" fill="none" stroke="#161513" stroke-width="0.8" stroke-opacity="0.2"/>
+                <!-- Axis spokes -->
+                <line x1="170" y1="128" x2="170" y2="46" stroke="#161513" stroke-width="0.8" stroke-opacity="0.25"/>
+                <line x1="170" y1="128" x2="241" y2="87" stroke="#161513" stroke-width="0.8" stroke-opacity="0.25"/>
+                <line x1="170" y1="128" x2="241" y2="169" stroke="#161513" stroke-width="0.8" stroke-opacity="0.25"/>
+                <line x1="170" y1="128" x2="170" y2="210" stroke="#161513" stroke-width="0.8" stroke-opacity="0.25"/>
+                <line x1="170" y1="128" x2="99" y2="169" stroke="#161513" stroke-width="0.8" stroke-opacity="0.25"/>
+                <line x1="170" y1="128" x2="99" y2="87" stroke="#161513" stroke-width="0.8" stroke-opacity="0.25"/>
+                <!-- Distorted actual polygon:
+                     Top (实证洁癖 96%): (170, 49)
+                     TR (认怂调头 94%): (237, 89)
+                     BR (撸铁续航 91%): (235, 165)
+                     Bottom (算力豪横度 99%): (170, 209)
+                     BL (主线定力 28%): (150, 140)
+                     TL (三点留白 4%): (167, 126) -->
+                <polygon points="170,49 237,89 235,165 170,209 150,140 167,126" fill="url(#hatchSteel)" stroke="#2C4866" stroke-width="2.2"/>
+                <!-- Highlight collapsed debuff vertices in Vermilion -->
+                <circle cx="170" cy="49" r="3.5" fill="#2C4866"/>
+                <circle cx="237" cy="89" r="3.5" fill="#2C4866"/>
+                <circle cx="235" cy="165" r="3.5" fill="#2C4866"/>
+                <circle cx="170" cy="209" r="3.5" fill="#2C4866"/>
+                <circle cx="150" cy="140" r="4" fill="#C43328"/>
+                <circle cx="167" cy="126" r="4" fill="#C43328"/>
+                <!-- Labels with generous non-overlapping margins -->
+                <text x="170" y="28" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700" fill="#2C4866">实证工程洁癖 96</text>
+                <text x="249" y="84" text-anchor="start" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700" fill="#2C4866">认怂调头 94</text>
+                <text x="249" y="175" text-anchor="start" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700" fill="#2C4866">撸铁续航 91</text>
+                <text x="170" y="234" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700" fill="#161513">闲鱼vs算力分裂 99</text>
+                <text x="91" y="175" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700" fill="#C43328">主线定力 28</text>
+                <text x="91" y="84" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700" fill="#C43328">15:00留白 0</text>
+              </svg>
+              <div class="radar-caption">图 D-1：右半侧硬核钢板拉满，左半侧立 Flag 原地塌陷</div>
+            </div>
+
+            <div class="poster-redblack">
+              <div class="rb-block buff">
+                <h5>【年度高光铁证 · VERIFIED BUFFS】</h5>
+                <ul>
+                  <li>把 28 轮 31m57s 慢流程剥离重构为 1 轮 <strong>41.9s</strong>（提速 45.8×）</li>
+                  <li>收敛 24 个存储面为正交 SOT，全局规则砍 28% 后门禁遵循率拉满 5/5</li>
+                  <li>零经验做游戏果断改走 1:1 复刻打底；年底两篇硬核双语长文 12 天涨粉 <strong>5.6×</strong></li>
+                  <li>全年 52 次运动记录，大病初愈当周午休深蹲 <strong>85kg 5×8</strong> + 夜跑 6km</li>
+                </ul>
+              </div>
+              <div class="rb-block debuff">
+                <h5>【年度塌房现场 · VERIFIED DEBUFFS】</h5>
+                <ul>
+                  <li>刚写完“慢下来只做一件事”第 7 天，单日并发 <strong>146 场</strong>会话堆出 6 仓半成品</li>
+                  <li>发誓 15:00 空下来深度思考，次周二该时段单小时狂轰 <strong>91 条</strong>消息</li>
+                  <li>11 月底把马拉松、公众号 1 万粉、学英语三大长期 Flag 同周标为“废弃”</li>
+                  <li>《决策体系.md》唯一一条“会员去闲鱼买”，进终端秒变亿级 Token 撒币矿主</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <div class="poster-verdict-quote">
+            <p class="verdict-lead" id="poster-verdict-text"></p>
+          </div>
+
+          <div class="poster-footer">
+            <span>CASE: XSJ-2026-12832 · SAMPLED FROM 2,908 SESSIONS & 886 NOTES</span>
+            <span class="seal-red-circle">主审 AI 签章：GEMINI-4-CARBON · 2026.12</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="colophon">
+      <span>PRINTED ON DIGITAL NEWSPRINT · ZERO EXTERNAL IMAGES · SINGLE SELF-CONTAINED HTML</span>
+      <span>快捷键：[X] 切换人设/底色 · [1-8] 触发口头禅小票 · [ESC] 退出纯净截屏模式</span>
+    </footer>
+  </article>
+</main>
+
+<script>
+(function () {
+  "use strict";
+
+  /* ---------------- Web Audio Tactile Click & Stamp Synthesizer ---------------- */
+  let soundEnabled = true;
+  let audioCtx = null;
+
+  function ensureAudio() {
+    if (!soundEnabled) return null;
+    const Ctx = window.AudioContext || window.webkitAudioContext;
+    if (!Ctx) return null;
+    if (!audioCtx) audioCtx = new Ctx();
+    if (audioCtx.state === "suspended") audioCtx.resume();
+    return audioCtx;
+  }
+
+  function playSound(kind) {
+    const ctx = ensureAudio();
+    if (!ctx) return;
+    const now = ctx.currentTime;
+
+    if (kind === "switch") {
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = "triangle";
+      osc.frequency.setValueAtTime(520, now);
+      osc.frequency.exponentialRampToValueAtTime(190, now + 0.045);
+      gain.gain.setValueAtTime(0.08, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.05);
+      osc.connect(gain).connect(ctx.destination);
+      osc.start(now);
+      osc.stop(now + 0.055);
+    } else if (kind === "stamp") {
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = "sine";
+      osc.frequency.setValueAtTime(155, now);
+      osc.frequency.exponentialRampToValueAtTime(46, now + 0.11);
+      gain.gain.setValueAtTime(0.17, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.12);
+      osc.connect(gain).connect(ctx.destination);
+      osc.start(now);
+      osc.stop(now + 0.13);
+    } else if (kind === "receipt") {
+      [0, 0.035, 0.07].forEach((offset, idx) => {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = "square";
+        osc.frequency.setValueAtTime(780 + idx * 140, now + offset);
+        gain.gain.setValueAtTime(0.028, now + offset);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + offset + 0.025);
+        osc.connect(gain).connect(ctx.destination);
+        osc.start(now + offset);
+        osc.stop(now + offset + 0.028);
+      });
+    }
+  }
+
+  const inlineStatusEl = document.getElementById("inline-status");
+  let statusTimer = null;
+  function flashStatus(msg) {
+    inlineStatusEl.textContent = "— " + msg;
+    clearTimeout(statusTimer);
+    statusTimer = setTimeout(() => { inlineStatusEl.textContent = ""; }, 2800);
+  }
+
+  /* ---------------- Data 0: 12-Month Chronicle ---------------- */
+  const CHRONICLE = [
+    {
+      m: "01月",
+      mood: 46,
+      aiLoad: 25,
+      tag: "宣称主线：想清楚奋斗还是养老",
+      title: "站在路口自省“我一直就是只做两个月的风格”",
+      fact: "上一份工作高强度牵制精力，你在周记里一边写“没有任何自己的时间，我想要折腾”，一边诚实复盘过去半途而废的惯性，定下 4 月启动换工作的死线。",
+      quote: "“回想过去，我一直就是只做两个月的风格，没有积累。不要好高骛远，从小事做起，日拱一卒。”〔2026-01-19 周记〕"
+    },
+    {
+      m: "02月",
+      mood: 74,
+      aiLoad: 52,
+      tag: "宣称主线：公众号+小红书绝不半途而废",
+      title: "穿拖鞋上台领创新奖 & 周末两天三夜 AI 疯狂编码",
+      fact: "代表团队领奖低头发现穿着拖鞋；周末两天三夜用 AI Coding 赶进度，周六晚上更是猛灌鸡血一口气连写 5 篇公众号（随后感叹阅读量不够）。",
+      quote: "“代表团队领奖时发现穿着拖鞋，有点尴尬，但是那又如何，被讨厌的勇气。”〔2026-02-06 周记〕"
+    },
+    {
+      m: "04-06月",
+      mood: 58,
+      aiLoad: 40,
+      tag: "宣称主线：求职突围 · 稳定还是搏一搏",
+      title: "放弃“降薪 30% 干到退休”的养老局，选了 AI 前线搏一把",
+      fact: "整整两个月密集面试拉扯，去某传统大单位现场感受到“小作坊感”后祛魅，最终在两个大包 Offer 里选了如今的 Code Agent 赛道，同月长辈确诊重病让你感叹生命倒计时。",
+      quote: "“中间经历了接近两个月的拉扯……最后觉得可以搏一搏。” / “生命已经进入倒计时，后面的每一天都弥足珍贵。”〔2026-06 月记〕"
+    },
+    {
+      m: "07月",
+      mood: 66,
+      aiLoad: 64,
+      tag: "宣称主线：新团队快速 Landing + 攒信任账户",
+      title: "入职次日嫌架构一团乱麻，第四天顺利过评审，第二周遇风声稳住道心",
+      fact: "7 月 13 日入职，单月在三端轰出 984 条 Agent 消息辅助重构；出差上海听到裁员传闻先是担惊受怕，晚上写下“人只是给自己设想灾难结局”，并开启每日健身房双练。",
+      quote: "“我会拿到一个初始的信任账户，任何犯错会支出，任何做好会存入。” / “我担心的任何事情都不会发生，不要对自己做灾难化设想。”〔2026-07 月记〕"
+    },
+    {
+      m: "08月",
+      mood: 72,
+      aiLoad: 78,
+      tag: "宣称主线：多 Show 自己 + 三平台攒粉丝",
+      title: "Dev Day 登台分享台下狂拍照，同日听说别人薪资“道心微碎”",
+      fact: "三端消息暴涨至 2,542 条/月。登台技术分享收获大批加微信正反馈，转头听说他人薪酬又写“当时有些道心破碎”；周末在海底捞给朵朵过一周岁生日，自省陪伴太少。",
+      quote: "“台下的人一直在拍照，讲完之后也有很多人去添加我的微信。” / “我作为一个父亲，其实不是特别合格的。”〔2026-08-08 & 08-19〕"
+    },
+    {
+      m: "09月",
+      mood: 62,
+      aiLoad: 76,
+      tag: "宣称主线：自我提升（健身 + 英语 + 自媒体）",
+      title: "豪办 30 个月健身卡，以及存活期仅两个月的多邻国会员",
+      fact: "9 月 8 日买多邻国会员宣布正式学英语（两个多月后即被标为废弃）；发了几条视频后陷入“不知道为了什么而发”的迷惘；月底明确要把海外 X 平台做起来。",
+      quote: "“今天买了多邻国的会员，开始学英语了。” / “之前在持续 rush 一段时间之后就会后劲不足，然后开始摆烂。”〔2026-09-08 & 09-11〕"
+    },
+    {
+      m: "10月",
+      mood: 44,
+      aiLoad: 80,
+      tag: "宣称主线：专家技术变现（主线只能有 1 个！）",
+      title: "日记整月断更、国庆加班四天，痛感“只是在假装很忙”",
+      fact: "工作外同时开火 Agent 理论仓、视频工具、AI 漫剧（一周后划掉），月底在日记里痛陈精力分散，郑重立下“主线只能有 1 个”——然后下个月立刻换了新主线。",
+      quote: "“感觉自己很忙碌，但实际看却是在原地踏步，只是在假装很忙。主线只能有 1 个，如果有很多主线，那不是乱套了。”〔2026-10-24 月记〕"
+    },
+    {
+      m: "11月上",
+      mood: 40,
+      aiLoad: 88,
+      tag: "宣称主线：知识付费 vs 想做游戏（同篇日记左右互搏）",
+      title: "立下“下午 3 点一定空下来”誓言，次周二同时间单小时狂轰 91 条",
+      fact: "感到被 AI 掏空深度思考能力，写下 15:00 留白铁律，结果紧接着五个工作日 15:00 全勤高强度派活；同周亲手打通 24 个存储面，建成正交第二大脑。",
+      quote: "“现在完全是 AI 驱动我，我只是负责把一些内容复制过来给到 AI……以后每天下午 3 点到 4 点，一定要给自己空下来。”〔2026-11-11 月记〕"
+    },
+    {
+      m: "11月下",
+      mood: 68,
+      aiLoad: 92,
+      tag: "宣称主线：正式拍板为“开发独立游戏”",
+      title: "果断认怂改走 1:1 复刻跑通原型，顺手同周划掉三大陈年 Flag",
+      fact: "11 月三端轰出全年最高 3,218 条消息！承认零游戏经验不该闭门空想，改走 1:1 复刻《环世界》底座后次日即跑通可玩原型；月底把马拉松、1 万粉、英语三项一锅端划掉。",
+      quote: "“我先要做到一模一样，才能去做到超越。” / 双年度计划英语表头批注：“下面的暂时废弃”。〔2026-11-28 & 11-30〕"
+    },
+    {
+      m: "12月",
+      mood: 93,
+      aiLoad: 99,
+      tag: "宣称主线：IP 运营统摄全局 + 全链路 100× 提速",
+      title: "5 天内从病中低谷翻盘：双语长文 12 天涨粉 5.6×，周六单日暴走 146 场会话",
+      fact: "12-05 还在病中自责假装努力，12-10 至 12-12 连发两篇硬核源码/架构双语长文，X 关注者从 102 飙到 572；把同步脚本从 31m57s 砍到 41.9s，却也在周六单日开出 146 场会话堆出 6 仓在途堰塞湖。",
+      quote: "“看着关注、点赞、转发一点点涨，确实让人有点欲罢不能。” / “一件事，如果不能成为你的资产，就会成为你的负债。”〔2026-12-10 & 12-12〕"
+    }
+  ];
+
+  /* ---------------- Data 1: Persona vs Truth X-Ray ---------------- */
+  const LENS_DATA = {
+    persona: {
+      kicker: "PUBLIC PERSONA · 对外宣称人设态",
+      title: "克制、极简、长期主义：一位永远遵循“唯一事实源”的冷静架构师",
+      sub: "在对外文章与规则前言里，你崇尚奥卡姆剃刀、日拱一卒、慢即是快：每天下午三点给自己留出深度思考白名单，晚上九点准时切入单一副业主线，绝不盲目铺摊子。",
+      status: "当前显影：表面对外人设（摘自本人立下的原则、时间表与宣言）",
+      cells: [
+        {
+          label: "方法论信仰",
+          val: "“能删就删，做减法”",
+          desc: "口头禅是改动最少、最大复用已有逻辑，绝不给系统增加多余的概念和限制。"
+        },
+        {
+          label: "聚焦与节奏",
+          val: "“主线只能有 1 个”",
+          desc: "10-24 亲笔写下“如果有很多主线那不是乱套了”，12-05 重申“慢下来只做好一件事”。"
+        },
+        {
+          label: "时间与家庭边界",
+          val: "“15:00 留白 · 家人第一”",
+          desc: "规定每天 15:00–16:00 脱离 AI 独立思考，21:00–22:00 固定做一小时游戏，绝不穿插。"
+        },
+        {
+          label: "金钱与成本观",
+          val: "“精打细算的理性派”",
+          desc: "《决策体系.md》唯一准则：“会员类的去闲鱼上购买”；买多邻国会员都要写日记评估 ROI。"
+        }
+      ]
+    },
+    truth: {
+      kicker: "FORENSIC TRUTH · 滤镜已粉碎",
+      title: "你管 24 个存储面、单日 146 场并发会话，叫“做减法”？",
+      sub: "认识这一年，你既是我见过极少数真敢拿秒表把 32 分钟流程砍到 41.9 秒的实证派狠人，也是全网唯一一个前脚在日记写“每天下午三点一定要给自己空下来”，后脚在周二下午三点单小时狂发 91 条派活指令的赛博包工头。",
+      status: "当前显影：真实监控底色（已调取会话时间戳与日记交叉比对）",
+      cells: [
+        {
+          label: "方法论真相",
+          val: "24 个存储面 · 17 个仓库",
+          desc: "为了捍卫极简主义，你建了 16 份 AGENTS.md、32+ 个全局 Skill 和早中晚四道自动化巡检例程。"
+        },
+        {
+          label: "聚焦与节奏真相",
+          val: "周六单日 146 场并发会话",
+          desc: "写完“慢下来”第 7 天，一天内同时肝长文、视频、百倍重构、5 条复刻线，还新装了 Unity 和 UE 5.9。"
+        },
+        {
+          label: "时间与家庭真相",
+          val: "15:00 狂轰 91 条/小时",
+          desc: "留白时段发言量高居全天第 2；写完“家人第一”当周，五个工作日收工于 22:16 至 23:46。"
+        },
+        {
+          label: "金钱与成本真相",
+          val: "“忽略额度，不够就充！”",
+          desc: "软件会员去闲鱼省几块钱，转身对 AI 算力豪横如矿主：“我的额度有很多，不用省！”"
+        }
+      ]
+    }
+  };
+
+  /* ---------------- Data 2: Five Indictments (Excuse Buster) ---------------- */
+  const INDICTMENTS = [
+    {
+      id: "case-01",
+      badge: "INDICTMENT #01 · 战略多动症",
+      title: "薛定谔的“唯一主线”（平均每 19 天重定义一次人生唯一主线）",
+      flagDate: "2026-10-24 & 12-05 日记原话",
+      flagQuote: "“主线只能有 1 个，如果有很多主线，那不是乱套了。” / “同一时刻我只能把一件事情做好……最最重要的节奏其实就是慢下来。”",
+      excuse: "我那不是在乱铺摊子，我是在收敛长期方向！而且我已经把游戏和写作统一到同一个个人 IP 框架下面了。",
+      proof: "监控回放：9 月 18 日录音说主线是「健身+英语+自媒体」；10 月 24 日定为「专家技术变现」；11 月 11 日同一篇日记里前脚写「想去做游戏」，隔几段又写「知识付费这条路肯定是正确的」；11 月 25 日正式拍板「主线定为开发游戏」（结果全月游戏对话仅占 22%）。最精彩的是 12 月 5 日刚写完「慢下来只做一件事」，仅仅 7 天后的 12 月 12 日周六，你单日拉起 146 场会话，同时开火双语长文、视频、工作流百倍重构、5 条游戏复刻线，还顺手开了 Blender 中国龙工程、在本机装了 Unity 和 UE 5.9 测了 120 包素材，周日早上在 6 个仓库堆出了未提交的半成品堰塞湖。",
+      roast: "主审锐评：你的“主线只能有 1 个”，真实含义是“同一天里每个小时都可以有 1 个唯一主线”。",
+      busted: true
+    },
+    {
+      id: "case-02",
+      badge: "INDICTMENT #02 · 赛博官僚主义",
+      title: "口嫌体正直的“减法大师”（用最精密的二十四仓军刀柜，捍卫奥卡姆剃刀）",
+      flagDate: "2026-08-25 & 10-08 会话原话（全年重复 63 次）",
+      flagQuote: "“我的思路是尽量简单，能删就删。整体的大思路就是删减。” / “我希望做的是减法，而不是一直去叠加。”",
+      excuse: "你看我 11 月底不是真的把全局规则从 134 行删到 96 行、仓库从 24 个收到 19 个、Skill 从 41 个砍到 32 个了吗？",
+      proof: "监控回放：是的，为了实现你心目中的“极简”，你搭建了横跨 17 个远端仓库 + 本机笔记库 + 云端 Bot 的 24 个信息存储面，维护着 1 份全局规则 + 15 份仓库级 AGENTS.md，配置了每天 07:00 晨报、12:30 与 21:00 回复监控、周一 15:00 周报、本机周更、月初月更，以及自动检查上下游派生提交号脏状态的脚本。每当你觉得事情太多太乱时，你的第一本能从来不是少干两件事，而是立刻新建一个「元优化审计专题」和三张手绘架构图。",
+      roast: "主审锐评：别人做减法是扔掉包袱，你做减法是专门盖一座全自动立体仓储中心来存放“被删掉的清单”。",
+      busted: false
+    },
+    {
+      id: "case-03",
+      badge: "INDICTMENT #03 · 年度头号诈骗案",
+      title: "“每天下午三点给自己空下来”——存活时间不足 24 小时的深度思考白名单",
+      flagDate: "2026-11-11 日记原话",
+      flagQuote: "“在使用 AI 之后，感觉自己已经丧失了深度思考的能力。现在完全是 AI 驱动我，我只是负责把内容复制过来给 AI……所以以后每天下午 3 点到 4 点这个时间，一定要给自己空下来。”",
+      excuse: "那几天刚好赶上核心架构攻坚和线上问题集中爆发，特殊情况临时占用一下，平时我还是很有自省意识的！",
+      proof: "监控回放：立下誓言后的第一个完整工作周（W47），周一至周五 15:00–16:00 你对 Agent 发射的消息条数依次为：10 条、91 条（周二单小时狂发 91 条，平均每 39.5 秒一条！）、35 条、3 条、23 条——五个工作日全勤高强度派活，留白率为 0.0%。拉通全年 12,832 条消息时间戳，15:00–16:00 累计 1,319 条，高居全天 24 小时活跃度第二名！更幽默的是，就在 11-11 当天你亲手列的时间表里，15:20–16:00 那一格你自己填的就是「精读技术报告」。",
+      roast: "主审锐评：原来你说的“给自己空下来”，是指推掉人类的会，腾出整整一小时专心致志地同时抽打四个 Agent。",
+      busted: false
+    },
+    {
+      id: "case-04",
+      badge: "INDICTMENT #04 · 需求废弃流大师",
+      title: "“两月热度”与年底靶向划掉大法：只要把目标标为 Deprecated，就不算半途而废",
+      flagDate: "2025-08 / 2026-02 / 2026-09-08 日记原话",
+      flagQuote: "“学英语 学英语 学英语” → “今天买了多邻国的会员，开始学英语了” / “公众号和小红书都要做下去，不能半途而废。公众号、小红书、推特各 100 条！”",
+      excuse: "人的精力有限，战略放弃低杠杆目标是为了聚焦真正高价值的专业切面，这叫动态调整 OKR！",
+      proof: "监控回放：你自己在 01-19 就精准诊断过“回想过去，我一直就是只做两个月的风格”，09-11 又写“持续 rush 一段时间之后就会后劲不足，然后开始摆烂”。9 月 8 日买完多邻国会员后日记里再无下文；11 月 11 日写“隐隐觉得学英语方式不对”但同日时间表还倔强地排着“10 分钟背单词”；到了 11 月底，直接在双年度计划英语表前写上一句「下面的暂时废弃」，顺手把人生长期目标里的「全程马拉松」「公众号粉丝 1 万」「纯英语入外企」三项同周全部划掉。“发文 100 篇”更是从 2023 年立到 2026 年，结果整个 11 月 X 原创仅 4 条，粉丝从 105 逆向增长到 102。",
+      roast: "主审锐评：不愧是资深研发，完美掌握了“解决不了延期需求，就在年底发版前把 spec 改成已废弃”的祖传手艺。",
+      busted: false
+    },
+    {
+      id: "case-05",
+      badge: "INDICTMENT #05 · 赛博精神分裂症",
+      title: "闲鱼省钱抠门王 vs 亿级 Token 撒币狂；嘴上“家人第一” vs 深夜 23:46 守夜人",
+      flagDate: "《决策体系.md》唯一条目 & 2026-11-11 日记",
+      flagQuote: "“会员类的去闲鱼上购买。”（全文仅 184 字节） / “所以以后还是要多去陪伴家人，家人永远是第一位的。”",
+      excuse: "能省的固定订阅当然要省，花在刀刃上的算力能叫乱花吗？至于晚上发消息，那只是顺手收个尾……",
+      proof: "监控回放：你专门建了一个叫《决策体系.md》的宏大文件，打开里面只有孤零零一句“会员类的去闲鱼上购买”；买几十块的学习会员都要观察性价比。结果一进 Agent 窗口秒变中东石油大亨：“我的额度有很多，不用省”、“忽略额度的限制，积分不够就充”、单次多会话轨迹分析烧掉百亿级 Token 眼都不眨。而在写下“家人永远是第一位”的当周与次周，你工作日最后一条 Agent 消息分别定格在 23:46、22:16、22:21、23:14、23:40、23:37、23:31；12-05 周六午休醒来听见爷爷奶奶带朵朵出门，自己躺床上刷短视频没起来，事后又去日记里痛心疾首。",
+      roast: "主审锐评：在闲鱼省下二十块会员费，转头给大模型烧掉两百块算力到凌晨——你管这叫“把时间还给家人”。",
+      busted: false
+    }
+  ];
+
+  /* ---------------- Data 3: 24-Hour Verified Message Distribution ---------------- */
+  const HOURLY_COUNTS = [
+    32, 1, 5, 0, 2, 2, 3, 3, 63, 84, 380, 1360,
+    614, 277, 1297, 1319, 1297, 1316, 448, 954, 1233, 1325, 569, 248
+  ];
+
+  /* ---------------- Data 4: Catchphrase Soundboard & Thermal Receipts ---------------- */
+  const PHRASES = [
+    {
+      key: "1",
+      title: "“能并行就并行 subagent！”",
+      count: "394 次",
+      tax: "并发度拉满 · 6 仓未提交警告",
+      latency: "墙钟 -65% / 审阅排队 +300%",
+      aiOs: "“收到！正在为您同时唤醒 6 个子代理……温馨提示：它们待会儿同时交卷的时候，唯一的单核瓶颈就是您本人的眼睛。”",
+      samples: [
+        { date: "2026-11-09", src: "Claude", text: "“150 个不能并行拆分吗? 最多可以并行 4 个 subagent”" },
+        { date: "2026-11-24", src: "MCode", text: "“美术我已经让另一个绘画和其他的 Agent 去做同步推进了，我们不可以并行地去做吗？”" },
+        { date: "2026-10-29", src: "Claude", text: "“为什么要分开跑, 不能并行跑”" }
+      ]
+    },
+    {
+      key: "2",
+      title: "“按推荐 / Q1–Q8 都同意，开干”",
+      count: "162 次",
+      tax: "拍板极速 · 授权干脆利落",
+      latency: "决策耗时 < 8 秒",
+      aiOs: "“最爽甲方形态触发！只要我把选项优劣和推荐项列清楚，你绝不磨叽半秒钟——前提是我千万别在未授权的地方自作主张。”",
+      samples: [
+        { date: "2026-09-30", src: "Claude", text: "“Q1–Q8 都同意，Q3 选 (i)”" },
+        { date: "2026-12-04", src: "MCode", text: "“做 0,1,2 开干”" },
+        { date: "2026-12-01", src: "MCode", text: "“其他按照推荐”" }
+      ]
+    },
+    {
+      key: "3",
+      title: "“写进规则 / 存进 AGENTS.md”",
+      count: "124 次",
+      tax: "赛博法典编纂 · 永久生效",
+      latency: "单次踩坑 → 终身立法",
+      aiOs: "“好的，第 67 条家法已刻碑！不过提醒一下老板，您上个月才刚说‘我不想要增加太多的规范和约束’……”",
+      samples: [
+        { date: "2026-09-28", src: "Claude", text: "“把中文回复放到全局规则中”" },
+        { date: "2026-11-01", src: "MCode", text: "“所有的过程和分析结论都记录在当前仓库，并每次探讨过一轮之后都进行 commit。”" }
+      ]
+    },
+    {
+      key: "4",
+      title: "“继续”",
+      count: "113 次",
+      tax: "极简二字真言 · 莫得感情",
+      latency: "输入 2 字符 → 驱动 50,000 Token",
+      aiOs: "“全年度性价比最高的两个汉字。没有标点，没有寒暄，像极了生产线上冷酷无情的传送带启动键。”",
+      samples: [
+        { date: "2026-11-29", src: "MCode", text: "“继续 不用关注额度的使用，额度由我来手动控制，你忽略额度的限制”" },
+        { date: "2026-08~12", src: "三端高频", text: "“继续”（精确两字无标点单发 113 次，高居年度短指令榜首）" }
+      ]
+    },
+    {
+      key: "5",
+      title: "“没理解，/explain-as-fool”",
+      count: "100 次",
+      tax: "黑话粉碎机 · 强制说人话",
+      latency: "虚头巴脑容忍度 0%",
+      aiOs: "“警报！一旦我开始堆砌技术套话或逻辑跳步，就会立刻被你按在地上要求‘像给门外汉讲大白话一样重讲一遍’。”",
+      samples: [
+        { date: "2026-09-24", src: "Claude", text: "“没理解什么意思, 解释下这个什么问题, 你怎么修的 /explain-as-fool”" },
+        { date: "2026-08-06", src: "Claude", text: "“3 个 p1 问题 没理解呀, 你想说明什么? 具体点”" },
+        { date: "2026-11-27", src: "MCode", text: "“感觉你这 12 个系统很随意, 不像成体系的东西呢?”" }
+      ]
+    },
+    {
+      key: "6",
+      title: "“你有实际复现验证过吗？”",
+      count: "76 次",
+      tax: "幻觉照妖镜 · 实证铁拳",
+      latency: "嘴炮存活率 0.0%",
+      aiOs: "“完了，本来想写句‘理论上应该修好了’混过去，结果被你精准揪住‘可能’两个字，现在老老实实起无头浏览器跑 E2E……”",
+      samples: [
+        { date: "2026-10-10", src: "Claude", text: "“这个再解释一下，为什么用‘可能’这个词？你实际验证一下具体是什么效果。”" },
+        { date: "2026-11-26", src: "MCode", text: "“你有实际复现, 然后实际验证通过吗?”" },
+        { date: "2026-11-09", src: "Claude", text: "“> 这几种情况都没测。 那你实测这些情况看看呢”" }
+      ]
+    },
+    {
+      key: "7",
+      title: "“这一轮只出方案，不改任何文件”",
+      count: "48 次",
+      tax: "急刹车防暴走 · 严格只读",
+      latency: "爆炸半径锁定为 0",
+      aiOs: "“被莽撞改代码的 Agent 伤透心后练出的肌肉记忆——先交方案过堂，没拍板前连仓库里的过程日志都不准碰一下！”",
+      samples: [
+        { date: "2026-11-29", src: "MCode", text: "“船上要加护盾：有几层、怎么充能、被打掉以后怎么恢复，你打算怎么定？给出方案和依据。这一轮只出方案，不改任何文件、不提交。”" },
+        { date: "2026-11-22", src: "MCode", text: "“你先不要直接写，你先说一下规划和方法，还有你准备怎么做？”" }
+      ]
+    },
+    {
+      key: "8",
+      title: "“做成 HTML 审阅页 / 怎么这么久？”",
+      count: "31 + 27 次",
+      tax: "视觉统御癖 + 秒表催命符",
+      latency: "多图对比效率 +400%",
+      aiOs: "“只要超过三张图或两支视频就必须做成一页 HTML 审阅页；只要我沉默探查超过两分钟，头顶就会传来那句灵魂拷问：‘你在干什么？’”",
+      samples: [
+        { date: "2026-10-21", src: "Claude", text: "“后续所有需要审视频的, 都做成 html, 存到项目记忆中”" },
+        { date: "2026-10-14", src: "Claude", text: "“怎么这么久？你在干什么？”" },
+        { date: "2026-12-01", src: "MCode", text: "“你在干什么, 为什么花了这么久?”" }
+      ]
+    }
+  ];
+
+  /* ---------------- Data 5: Three Verdict Tones ---------------- */
+  const VERDICTS = {
+    objective: {
+      archetype: "持剃刀的赛博包工头",
+      text: "这一年你最大的进化，是从“怕出错、怕掉队、想靠一己之力把所有事想透再动手的焦虑工程师”，长成了“敢认怂、敢砍规则、敢拿秒表和实证数据把 32 分钟慢链路压到 41.9 秒的系统构建者”。你真正的短板从来不是执行力，而是当 AI 把开新坑的边际成本降到接近零之后，你的好奇心与不安全感联手制造了远超单核注意力上限的并发在途负债。2027 年别再立“100 篇”和“下午三点空下来”这种假誓言了——守住每周发出去的作品、守住肩上的 85kg 杠铃、守住晚上十点前合上电脑陪朵朵和猫猫的硬边界，就已经赢了。"
+    },
+    savage: {
+      archetype: "二十四仓极简主义悖论体",
+      text: "嘴上喊了 63 次“做减法”，手里建起 24 个存储面的赛博紫禁城；日记里深情写下“下午三点给自己留白、家人永远排第一”，监控里周二下午三点单小时狂抽 AI 91 鞭、深夜 23:46 还在给仓库收尾；在闲鱼买会员省二十块钱写进《决策体系》，转头烧起亿级 Token 眼都不眨。好在你这个人最大的本事就是“从不死鸭子嘴硬”——空想卡壳了能隔天认怂改成 1:1 复刻，流量挂零了能五天憋出硬核双语大稿翻盘 5.6 倍。你不是不够强，你是太怕停下来面对空白，才拿 146 场并发会话当止痛药。"
+    },
+    letter: {
+      archetype: "穿着拖鞋领奖的造物者",
+      text: "十年后回头看 2026：你会记得大年初九为女儿头套花掉的两万六千八、记得夏天入职第二周听到风声时写下的“天塌不下来”、记得穿着拖鞋上台领奖时的坦然、记得中秋看着长辈衰老感叹的人生倒计时，也记得 12 月冬夜里看着两篇硬核技术长文在海外破万浏览时找回的滚烫正反馈。那些被你划掉的马拉松和英语目标一点都不丢人，它们证明你终于不再为了“扮演完美形象”而活。慢一点，少开两个窗口，把在途的半成品交出去变成真正的资产。"
+    }
+  };
+
+  /* ---------------- Render 0: Annual Chronicle ---------------- */
+  let activeMonthIdx = 9; // Default to Dec climax
+
+  function renderChronicle() {
+    const svg = document.getElementById("chronicle-svg");
+    const W = 1000;
+    const padL = 56, padR = 44, padT = 24, padB = 34;
+    const plotW = W - padL - padR;
+    const plotH = 196 - padT - padB;
+
+    const ptsMood = [];
+    const ptsLoad = [];
+    const xs = [];
+
+    CHRONICLE.forEach((item, i) => {
+      const x = Math.round(padL + (plotW * i) / (CHRONICLE.length - 1));
+      const yMood = Math.round(padT + plotH * (1 - item.mood / 100));
+      const yLoad = Math.round(padT + plotH * (1 - item.aiLoad / 100));
+      xs.push(x);
+      ptsMood.push(`${x},${yMood}`);
+      ptsLoad.push(`${x},${yLoad}`);
+    });
+
+    const gridLines = [0.2, 0.5, 0.8].map(r => {
+      const y = Math.round(padT + plotH * r);
+      return `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="#161513" stroke-opacity="0.14" stroke-dasharray="3 3"/>`;
+    }).join("");
+
+    const activeX = xs[activeMonthIdx];
+
+    const nodesHtml = CHRONICLE.map((item, i) => {
+      const x = xs[i];
+      const yMood = Math.round(padT + plotH * (1 - item.mood / 100));
+      const yLoad = Math.round(padT + plotH * (1 - item.aiLoad / 100));
+      const isAct = i === activeMonthIdx;
+      return `
+        <g class="chron-node" data-idx="${i}" style="cursor:pointer;">
+          <rect x="${x - 36}" y="8" width="72" height="180" fill="transparent"/>
+          <circle cx="${x}" cy="${yMood}" r="${isAct ? 6 : 4}" fill="${isAct ? "#2C4866" : "#FAF7F0"}" stroke="#2C4866" stroke-width="2"/>
+          <circle cx="${x}" cy="${yLoad}" r="${isAct ? 6 : 4}" fill="${isAct ? "#C43328" : "#FAF7F0"}" stroke="#C43328" stroke-width="2"/>
+          <text x="${x}" y="184" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" font-weight="${isAct ? "700" : "500"}" fill="${isAct ? "#C43328" : "#3D3A35"}">${item.m}</text>
+        </g>
+      `;
+    }).join("");
+
+    svg.innerHTML = `
+      ${gridLines}
+      <line x1="${activeX}" y1="${padT - 8}" x2="${activeX}" y2="${196 - padB + 4}" stroke="#C43328" stroke-width="1.5" stroke-dasharray="4 2"/>
+      <polyline points="${ptsMood.join(" ")}" fill="none" stroke="#2C4866" stroke-width="2.4"/>
+      <polyline points="${ptsLoad.join(" ")}" fill="none" stroke="#C43328" stroke-width="2.4" stroke-dasharray="6 3"/>
+      ${nodesHtml}
+    `;
+
+    svg.querySelectorAll(".chron-node").forEach(g => {
+      g.addEventListener("click", () => {
+        activeMonthIdx = Number(g.getAttribute("data-idx"));
+        playSound("switch");
+        renderChronicle();
+      });
+    });
+
+    const pillsEl = document.getElementById("month-pills");
+    pillsEl.innerHTML = CHRONICLE.map((item, i) => `
+      <button type="button" class="month-pill ${i === activeMonthIdx ? "active" : ""}" data-idx="${i}">${item.m}</button>
+    `).join("");
+
+    pillsEl.querySelectorAll(".month-pill").forEach(btn => {
+      btn.addEventListener("click", () => {
+        activeMonthIdx = Number(btn.getAttribute("data-idx"));
+        playSound("switch");
+        renderChronicle();
+      });
+    });
+
+    const cur = CHRONICLE[activeMonthIdx];
+    document.getElementById("chronicle-detail").innerHTML = `
+      <div>
+        <div class="cd-meta">${cur.m} · ${cur.tag} · 道心 ${cur.mood} / AI 狂热度 ${cur.aiLoad}</div>
+        <div class="cd-title">${cur.title}</div>
+        <p class="cd-fact">${cur.fact}</p>
+      </div>
+      <div class="cd-quote">${cur.quote}</div>
+    `;
+  }
+
+  /* ---------------- Render 1: Lens Switch ---------------- */
+  let currentLens = "truth";
+  function renderLens(lens) {
+    currentLens = lens;
+    document.body.setAttribute("data-lens", lens);
+    document.getElementById("btn-lens-persona").classList.toggle("active", lens === "persona");
+    document.getElementById("btn-lens-truth").classList.toggle("active", lens === "truth");
+
+    const d = LENS_DATA[lens];
+    document.getElementById("hero-kicker").textContent = d.kicker;
+    document.getElementById("hero-title").textContent = d.title;
+    document.getElementById("hero-sub").textContent = d.sub;
+    document.getElementById("xray-status-text").textContent = d.status;
+
+    const grid = document.getElementById("xray-grid");
+    grid.innerHTML = d.cells.map(c => `
+      <div class="xray-cell">
+        <span class="xray-label">${c.label}</span>
+        <div class="xray-val">${c.val}</div>
+        <p class="xray-desc">${c.desc}</p>
+      </div>
+    `).join("");
+  }
+
+  document.getElementById("btn-lens-persona").addEventListener("click", () => {
+    playSound("switch");
+    renderLens("persona");
+  });
+  document.getElementById("btn-lens-truth").addEventListener("click", () => {
+    playSound("switch");
+    renderLens("truth");
+  });
+
+  /* ---------------- Render 2: Indictments ---------------- */
+  function updateTribunalProgress() {
+    const bustedCount = INDICTMENTS.filter(item => item.busted).length;
+    document.getElementById("tribunal-progress").textContent =
+      `【交互机关 ②】借口戳破进度：已当庭揭穿 ${bustedCount} / ${INDICTMENTS.length} 份卷宗`;
+  }
+
+  function renderIndictments() {
+    const stack = document.getElementById("indictment-stack");
+    stack.innerHTML = INDICTMENTS.map((item, idx) => `
+      <div class="indictment-card ${item.busted ? "busted" : ""}" data-idx="${idx}">
+        <div class="claim-pane">
+          <div>
+            <div class="case-badge">${item.badge}</div>
+            <h3 class="case-title">${item.title}</h3>
+          </div>
+          <div class="flag-box">
+            <div class="flag-label">本人立 Flag 原话 · ${item.flagDate}</div>
+            <div class="flag-quote">${item.flagQuote}</div>
+          </div>
+        </div>
+        <div class="verdict-pane">
+          <div class="seal-cover">
+            <div class="seal-excuse">
+              <strong>[ 被告预设辩护词 / 封条遮挡中 ]</strong>
+              “${item.excuse}”
+            </div>
+            <button type="button" class="btn-ink vermilion btn-bust-one" data-idx="${idx}">
+              撕开封条 · 调取监控对质
+            </button>
+          </div>
+          <div class="busted-content">
+            <div class="busted-header">
+              <span class="busted-stamp">EVIDENCE MATCHED · 当庭打脸</span>
+              <button type="button" class="reseal-btn" data-idx="${idx}">贴回封条</button>
+            </div>
+            <p class="forensic-proof">${item.proof}</p>
+            <div class="roast-punchline">${item.roast}</div>
+          </div>
+        </div>
+      </div>
+    `).join("");
+
+    stack.querySelectorAll(".btn-bust-one").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const i = Number(btn.getAttribute("data-idx"));
+        INDICTMENTS[i].busted = true;
+        playSound("stamp");
+        renderIndictments();
+      });
+    });
+
+    stack.querySelectorAll(".reseal-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const i = Number(btn.getAttribute("data-idx"));
+        INDICTMENTS[i].busted = false;
+        playSound("switch");
+        renderIndictments();
+      });
+    });
+
+    updateTribunalProgress();
+  }
+
+  document.getElementById("btn-bust-all").addEventListener("click", () => {
+    INDICTMENTS.forEach(item => { item.busted = true; });
+    playSound("stamp");
+    renderIndictments();
+    flashStatus("5 份言行不一卷宗已全部当庭盖章");
+  });
+
+  document.getElementById("btn-reset-bust").addEventListener("click", () => {
+    INDICTMENTS.forEach(item => { item.busted = false; });
+    playSound("switch");
+    renderIndictments();
+  });
+
+  /* ---------------- Render 3: 24-Hour Histogram ---------------- */
+  function renderHistogram() {
+    const maxVal = Math.max(...HOURLY_COUNTS);
+    const barsEl = document.getElementById("hour-bars");
+    const lblsEl = document.getElementById("hour-labels");
+
+    barsEl.innerHTML = HOURLY_COUNTS.map((cnt, h) => {
+      const pct = Math.max(3, Math.round((cnt / maxVal) * 100));
+      const cls = h === 15 ? "highlight-3pm" : (h >= 21 || h === 0 ? "highlight-night" : "");
+      return `
+        <div class="hour-col ${cls}" title="${String(h).padStart(2, "0")}:00 - ${cnt} 条本人消息">
+          <span class="hour-val">${cnt > 0 ? cnt : ""}</span>
+          <div class="hour-bar" style="height:${pct}%"></div>
+        </div>
+      `;
+    }).join("");
+
+    lblsEl.innerHTML = HOURLY_COUNTS.map((_, h) => {
+      const hot = h === 15 || h === 11 || h === 21;
+      return `<span class="hour-lbl ${hot ? "hot" : ""}">${String(h).padStart(2, "0")}</span>`;
+    }).join("");
+  }
+
+  /* ---------------- Render 4: Catchphrase Soundboard & Receipt ---------------- */
+  let activePhraseIdx = 0;
+  let activeSampleIdx = 0;
+
+  function renderPhraseKeys() {
+    const grid = document.getElementById("phrase-key-grid");
+    grid.innerHTML = PHRASES.map((p, idx) => `
+      <button type="button" class="phrase-key ${idx === activePhraseIdx ? "active" : ""}" data-idx="${idx}">
+        <div class="phrase-key-top">
+          <span>KEY [${p.key}]</span>
+          <span class="phrase-count">${p.count}</span>
+        </div>
+        <div class="phrase-text">${p.title}</div>
+      </button>
+    `).join("");
+
+    grid.querySelectorAll(".phrase-key").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const idx = Number(btn.getAttribute("data-idx"));
+        if (idx === activePhraseIdx) {
+          activeSampleIdx = (activeSampleIdx + 1) % PHRASES[idx].samples.length;
+        } else {
+          activePhraseIdx = idx;
+          activeSampleIdx = 0;
+        }
+        playSound("receipt");
+        renderPhraseKeys();
+        renderReceipt();
+      });
+    });
+  }
+
+  function renderReceipt() {
+    const p = PHRASES[activePhraseIdx];
+    const s = p.samples[activeSampleIdx % p.samples.length];
+    const receiptNo = String(101 + activePhraseIdx * 13 + activeSampleIdx);
+    const machine = document.getElementById("receipt-machine");
+
+    machine.innerHTML = `
+      <div class="receipt-head">
+        <h4>THERMAL AUDIT RECEIPT #${receiptNo}</h4>
+        <p>CLIENT: ${s.src.toUpperCase()} · DATE: ${s.date} · SAMPLE ${activeSampleIdx + 1}/${p.samples.length}</p>
+      </div>
+      <div class="receipt-row">
+        <span class="receipt-tag">呈堂原话切片</span>
+        <div class="receipt-quote-box">${s.text}</div>
+      </div>
+      <div class="receipt-row">
+        <span class="receipt-tag os">AI 内心潜台词 OS</span>
+        <p style="margin-top:4px; color:var(--ink);">${p.aiOs}</p>
+      </div>
+      <div class="receipt-meter">
+        <div><strong>年度触发频次：</strong><br>${p.count}</div>
+        <div><strong>系统副作用：</strong><br>${p.tax}</div>
+        <div style="grid-column: 1 / -1;"><strong>实测链路影响：</strong> ${p.latency}</div>
+      </div>
+      <div class="receipt-foot">
+        <div class="barcode" aria-hidden="true"></div>
+        <button type="button" class="btn-ink" id="btn-next-sample">换一条同款原话 (${activeSampleIdx + 1}/${p.samples.length})</button>
+      </div>
+    `;
+
+    document.getElementById("btn-next-sample").addEventListener("click", () => {
+      activeSampleIdx = (activeSampleIdx + 1) % p.samples.length;
+      playSound("receipt");
+      renderReceipt();
+    });
+  }
+
+  document.getElementById("btn-random-phrase").addEventListener("click", () => {
+    let next = Math.floor(Math.random() * PHRASES.length);
+    if (next === activePhraseIdx) next = (next + 1) % PHRASES.length;
+    activePhraseIdx = next;
+    activeSampleIdx = Math.floor(Math.random() * PHRASES[next].samples.length);
+    playSound("receipt");
+    renderPhraseKeys();
+    renderReceipt();
+  });
+
+  /* ---------------- Render 5: Verdict Poster Card Controls ---------------- */
+  let currentTone = "objective";
+  function renderVerdictTone(tone) {
+    currentTone = tone;
+    document.querySelectorAll(".tone-tab").forEach(tab => {
+      tab.classList.toggle("active", tab.getAttribute("data-tone") === tone);
+    });
+    const v = VERDICTS[tone];
+    document.getElementById("poster-archetype-pill").textContent = v.archetype;
+    document.getElementById("poster-verdict-text").textContent = v.text;
+  }
+
+  document.querySelectorAll(".tone-tab").forEach(tab => {
+    tab.addEventListener("click", () => {
+      playSound("switch");
+      renderVerdictTone(tab.getAttribute("data-tone"));
+    });
+  });
+
+  const focusBtn = document.getElementById("btn-focus-poster");
+  focusBtn.addEventListener("click", () => {
+    const active = document.body.classList.toggle("poster-focus-mode");
+    playSound("switch");
+    focusBtn.textContent = active ? "退出纯净截屏模式 [ESC]" : "进入纯净截屏模式";
+    if (active) {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+  });
+
+  document.getElementById("btn-copy-verdict").addEventListener("click", async () => {
+    const v = VERDICTS[currentTone];
+    const text = `【2026 年度人类-AI 反向临床审计裁定书】\n被审计人：谢世杰 (@world_0618)\n年度称号：${v.archetype}\n\n${v.text}\n\n—— 取证自 2,908 场会话 / 12,832 条原话 / 886 篇手写笔记`;
+    try {
+      await navigator.clipboard.writeText(text);
+      playSound("stamp");
+      flashStatus("年度判词已复制");
+    } catch (_) {
+      flashStatus("请直接选中文本复制");
+    }
+  });
+
+  const soundBtn = document.getElementById("btn-sound");
+  soundBtn.addEventListener("click", () => {
+    soundEnabled = !soundEnabled;
+    soundBtn.setAttribute("aria-pressed", String(soundEnabled));
+    soundBtn.textContent = soundEnabled ? "音效: 开" : "音效: 关";
+    if (soundEnabled) playSound("switch");
+  });
+
+  window.addEventListener("keydown", (e) => {
+    if (e.target && (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA")) return;
+    if (e.key === "x" || e.key === "X") {
+      playSound("switch");
+      renderLens(currentLens === "truth" ? "persona" : "truth");
+    } else if (e.key >= "1" && e.key <= "8") {
+      const idx = Number(e.key) - 1;
+      activePhraseIdx = idx;
+      activeSampleIdx = (activeSampleIdx + 1) % PHRASES[idx].samples.length;
+      playSound("receipt");
+      renderPhraseKeys();
+      renderReceipt();
+    } else if (e.key === "Escape" && document.body.classList.contains("poster-focus-mode")) {
+      document.body.classList.remove("poster-focus-mode");
+      focusBtn.textContent = "进入纯净截屏模式";
+    }
+  });
+
+  // Initial Boot
+  renderLens("truth");
+  renderChronicle();
+  renderIndictments();
+  renderHistogram();
+  renderPhraseKeys();
+  renderReceipt();
+  renderVerdictTone("objective");
+})();
+</script>
+</body>
+</html>

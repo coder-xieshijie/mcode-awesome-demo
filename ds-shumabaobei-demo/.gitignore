@@ -1,6 +1,0 @@
-out/
-tools/node_modules/
-tools/.npm-cache/
-assets/audio/final-mix.wav
-*.log
-.DS_Store

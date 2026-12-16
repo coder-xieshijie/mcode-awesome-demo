@@ -1,0 +1,948 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>谢世杰 · 2026 年度体检报告</title>
+<meta name="description" content="155 天，11,517 条消息，31 万字。优点七项、缺点七项，每条附原话和数字。">
+<meta property="og:title" content="谢世杰 · 2026 年度体检报告">
+<meta property="og:description" content="你的标准很清楚，你的句号很少。">
+<meta name="theme-color" content="#14120f">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@500;700;900&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;900&display=swap" rel="stylesheet">
+<style>
+/* ===== 年度体检报告 · 样式 ===== */
+:root{
+  --desk:#14120f; --paper:#f1ece1; --paper-2:#e8e1d2; --paper-3:#dcd4c2;
+  --ink:#17130f; --ink-2:#574f47; --ink-3:#8b8275;
+  --rule:rgba(23,19,15,.2);
+  --red:#cf2e24; --red-2:#e8432f; --teal:#1c6a59; --hl:#ffe14d;
+  --serif:"Noto Serif SC","Songti SC","STSong","SimSun",serif;
+  --sans:"Noto Sans SC","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  --mono:"IBM Plex Mono","SF Mono",Menlo,Consolas,monospace;
+  --display:"Big Shoulders Display","Noto Sans SC","PingFang SC",sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{background:var(--desk);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.7;
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;line-break:strict}
+q{quotes:"\201C" "\201D" "\2018" "\2019"}
+mark{background:linear-gradient(transparent 36%,var(--hl) 36%,var(--hl) 94%,transparent 94%);color:inherit;padding:0 .08em}
+button{font-family:inherit}
+:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+
+.desk{min-height:100vh;padding:30px 18px 64px;overflow-x:clip;
+  background:radial-gradient(1100px 560px at 50% 0%,rgba(255,244,220,.07),transparent 70%),var(--desk)}
+.sheet{position:relative;max-width:1120px;margin:0 auto;background:var(--paper);
+  padding:46px 60px 56px;box-shadow:0 1px 0 rgba(255,255,255,.07),0 34px 90px rgba(0,0,0,.6),0 2px 6px rgba(0,0,0,.45)}
+.sheet::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.4;mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.2  0 0 0 0 0.16  0 0 0 0 0.1  0 0 0 .42 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+.sheet>*{position:relative}
+.crop{position:absolute;width:18px;height:18px;pointer-events:none;opacity:.55}
+.crop i{position:absolute;background:var(--paper)}
+.crop i:first-child{left:0;right:0;top:8px;height:1px}
+.crop i:last-child{top:0;bottom:0;left:8px;width:1px}
+.crop.tl{left:-30px;top:-30px}.crop.tr{right:-30px;top:-30px}
+.crop.bl{left:-30px;bottom:-30px}.crop.br{right:-30px;bottom:-30px}
+
+/* —— 抬头 —— */
+.meta{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;
+  font-family:var(--mono);font-size:11.5px;letter-spacing:.16em;color:var(--ink-2)}
+.meta .bc{display:flex;flex-direction:column;align-items:flex-end;gap:4px}
+.meta .bc svg{display:block;height:30px;width:auto}
+.meta .bc i{font-style:normal;letter-spacing:.1em}
+.title{display:flex;align-items:flex-end;justify-content:space-between;gap:28px;margin:28px 0 16px}
+.title h1{font-family:var(--serif);font-weight:900;font-size:clamp(50px,9.4vw,116px);line-height:.98;letter-spacing:-.015em}
+.title .en{font-family:var(--display);font-weight:900;font-size:clamp(20px,2.4vw,30px);line-height:1.02;
+  letter-spacing:.06em;text-align:right;color:var(--ink-2);padding-bottom:.3em;border-left:5px solid var(--red);padding-left:14px}
+.rule-double{border-top:5px solid var(--ink);border-bottom:1px solid var(--ink);height:9px}
+.fields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 30px;margin-top:18px;font-size:14px}
+.field{display:flex;gap:10px;align-items:baseline;border-bottom:1px dotted var(--rule);padding-bottom:6px;min-width:0}
+.field b{font-family:var(--mono);font-weight:500;font-size:11.5px;color:var(--ink-3);letter-spacing:.1em;white-space:nowrap}
+.field span{min-width:0}
+.lead{margin-top:26px;font-family:var(--serif);font-weight:500;font-size:clamp(18px,2.1vw,23px);line-height:1.7;max-width:36em}
+.lead small{display:block;margin-top:8px;font-family:var(--mono);font-size:12px;color:var(--ink-2);letter-spacing:.02em}
+
+/* —— 口径开关 —— */
+.modebar{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:14px;flex-wrap:wrap;
+  margin:28px -60px 0;padding:10px 60px;background:var(--paper);
+  border-top:1px solid var(--ink);border-bottom:1px solid var(--rule);box-shadow:0 6px 14px -10px rgba(23,19,15,.5)}
+.modebar .mlabel{font-family:var(--mono);font-size:11.5px;letter-spacing:.16em;color:var(--ink-2)}
+.seg{display:inline-flex;border:1.5px solid var(--ink)}
+.seg button{appearance:none;-webkit-appearance:none;border:0;background:transparent;color:var(--ink);cursor:pointer;
+  font:500 13px/1 var(--sans);padding:9px 15px 8px;letter-spacing:.06em}
+.seg button+button{border-left:1.5px solid var(--ink)}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.modebar .hint{font-family:var(--mono);font-size:12px;color:var(--ink-2)}
+.mode-self .hint.m-self,.mode-self .m-self{display:inline}
+.mode-self .hint.m-measured,.mode-self .m-measured{display:none}
+.m-self{display:none}
+
+/* —— 章节骨架 —— */
+.sec{display:grid;grid-template-columns:180px minmax(0,1fr);column-gap:36px;padding:40px 0 4px;margin-top:40px;border-top:1px solid var(--ink)}
+.sec:first-of-type{margin-top:0}
+.sec-head{position:sticky;top:70px;align-self:start}
+.sec-no{font-family:var(--display);font-weight:900;font-size:68px;line-height:.82;letter-spacing:-.01em}
+.sec-ok .sec-no{color:var(--teal)}.sec-bad .sec-no{color:var(--red)}
+.sec-dept{font-family:var(--mono);font-size:11.5px;letter-spacing:.16em;color:var(--ink-2);margin-top:12px}
+.sec-title{font-family:var(--serif);font-weight:900;font-size:27px;line-height:1.25;margin-top:6px}
+.sec-sub{font-size:13px;color:var(--ink-2);margin-top:10px;line-height:1.65}
+.sec-body{min-width:0}
+
+/* —— 01 一般检查 —— */
+.bignums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--ink);border-bottom:1px solid var(--ink)}
+.bn{padding:18px 14px 16px;border-left:1px solid var(--rule);min-width:0}
+.bn:first-child{border-left:0;padding-left:0}
+.bn .n{font-family:var(--display);font-weight:900;font-size:clamp(36px,4.8vw,68px);line-height:.9;white-space:nowrap;letter-spacing:-.005em}
+.bn .n small{font-family:var(--sans);font-size:.27em;font-weight:700;margin-left:.5em;letter-spacing:0}
+.bn .l{font-size:12.5px;color:var(--ink-2);margin-top:14px;line-height:1.55}
+.tbl{margin-top:26px}
+table{width:100%;border-collapse:collapse;font-size:14.5px}
+th{font-family:var(--mono);font-weight:500;font-size:11.5px;letter-spacing:.14em;color:var(--ink-2);text-align:left;
+  padding:8px 10px 8px 0;border-bottom:1.5px solid var(--ink);white-space:nowrap}
+td{padding:9px 10px 9px 0;border-bottom:1px solid var(--rule);vertical-align:top}
+td.num{font-family:var(--mono);font-weight:500}
+td.num .sub{display:block;font-family:var(--sans);font-size:12px;font-weight:400;color:var(--ink-2);margin-top:1px;white-space:nowrap}
+td.rng{font-family:var(--mono);font-size:13px;color:var(--ink-2);white-space:nowrap}
+td.sig{font-family:var(--mono);font-weight:600;white-space:nowrap;width:56px}
+.up,.down{color:var(--red)}.norm{color:var(--teal)}
+.note{font-size:12.5px;color:var(--ink-2);margin-top:10px;line-height:1.7}
+.hist{display:flex;align-items:flex-end;gap:3px;height:128px;margin-top:30px;padding-top:8px;border-bottom:1.5px solid var(--ink)}
+.hist i{flex:1 1 0;min-width:0;background:var(--ink);min-height:2px}
+.hist i.late{background:var(--red)}
+.hist-x{display:flex;justify-content:space-between;font-family:var(--mono);font-size:11px;color:var(--ink-2);margin-top:6px}
+.hist-cap{font-size:13px;color:var(--ink-2);margin-top:10px}
+.hist-cap b{color:var(--red);font-weight:700}
+
+/* —— 02 / 03 检验项目 —— */
+.item{padding:26px 0 28px;border-top:1px solid var(--rule)}
+.item:first-child{border-top:0;padding-top:4px}
+.item-h{display:grid;grid-template-columns:auto minmax(0,1fr) auto;column-gap:14px;align-items:baseline}
+.flags{display:flex;gap:10px;align-items:center;justify-content:flex-end;flex-wrap:wrap}
+.code{font-family:var(--mono);font-size:13px;font-weight:600;color:var(--ink-2);letter-spacing:.04em;white-space:nowrap}
+.item h3{font-family:var(--serif);font-weight:900;font-size:clamp(21px,2.3vw,27px);line-height:1.3;min-width:0}
+.flag{font-family:var(--mono);font-size:12px;font-weight:600;letter-spacing:.1em;padding:3px 9px 2px;
+  border:1.5px solid currentColor;border-radius:3px;transform:rotate(-2deg);white-space:nowrap}
+.flag.ok{color:var(--teal)}.flag.bad{color:var(--red)}
+.urg{font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.1em;color:var(--paper);background:var(--red);padding:3px 7px 2px;white-space:nowrap}
+.f-self,.t-s{display:none}
+.mode-self .bad .t-m{display:none}
+.mode-self .bad .t-s{display:inline}
+.item-b{display:grid;grid-template-columns:minmax(0,.78fr) minmax(0,1.22fr);gap:6px 38px;margin-top:14px}
+.verdict{font-size:16.5px;font-weight:500;line-height:1.8}
+.verdict b{display:block;font-family:var(--mono);font-size:11px;font-weight:500;letter-spacing:.18em;color:var(--ink-3);margin-bottom:4px}
+.proof{list-style:none;font-size:14.5px;line-height:1.8}
+.proof li{position:relative;padding-left:18px;margin-bottom:8px}
+.proof li::before{content:"";position:absolute;left:0;top:.74em;width:7px;height:7px;background:var(--ink)}
+.bad .proof li::before{background:var(--red)}
+.proof q{font-family:var(--serif);font-weight:500}
+.src{display:inline-block;font-family:var(--mono);font-size:11.5px;color:var(--ink-3);margin-left:6px;letter-spacing:.02em;white-space:nowrap}
+.bone{margin-top:14px;padding-left:16px;border-left:4px solid var(--ink);font-family:var(--serif);font-weight:700;
+  font-size:clamp(17px,1.8vw,20px);line-height:1.65}
+.bad .bone{border-left-color:var(--red)}
+.pr{display:none;font-size:16px;color:var(--ink-2);margin-top:12px;padding-left:16px;border-left:4px solid var(--teal)}
+.mode-self .bad .item-b,.mode-self .bad .bone,.mode-self .bad .f-measured,.mode-self .bad .urg{display:none}
+.mode-self .bad .pr{display:block}
+.mode-self .bad .f-self{display:inline}
+.mode-self .bad .flag{color:var(--teal)}
+.mode-self .bad{border-top-color:var(--rule)}
+
+/* —— 04 自述与实测 —— */
+.cmp{margin-top:6px}
+.cmp th:nth-child(1){width:40px}
+.cmp th:nth-child(2){width:42%}
+.cmp td.n{font-family:var(--mono);font-size:12.5px;color:var(--ink-3);padding-top:13px}
+.cmp td.self{font-family:var(--serif);font-weight:500;font-size:16px;line-height:1.75;padding-right:22px}
+.cmp td.meas{font-size:14.5px;line-height:1.75;border-left:3px solid var(--red);padding-left:16px}
+.mode-self .cmp td.meas{position:relative;border-left-color:var(--rule);background:repeating-linear-gradient(-45deg,var(--paper-2) 0 7px,var(--paper-3) 7px 14px)}
+.mode-self .cmp td.meas>*{visibility:hidden}
+.mode-self .cmp td.meas::after{content:"自述模式下不显示实测值";position:absolute;inset:4px 0;display:flex;align-items:center;justify-content:center;
+  font-family:var(--mono);font-size:11.5px;letter-spacing:.12em;color:var(--ink-2);background:var(--paper-2);border:1px dashed var(--ink-3)}
+.legend{display:flex;gap:18px;flex-wrap:wrap;font-family:var(--mono);font-size:11.5px;color:var(--ink-2);letter-spacing:.06em;margin-bottom:6px}
+.legend i{display:inline-block;width:10px;height:10px;margin-right:6px;vertical-align:-1px}
+.legend .ls{background:var(--ink-3)}.legend .lm{background:var(--red)}
+
+/* —— 05 口头禅采样器 —— */
+.sampler{border:1.5px solid var(--ink);background:var(--paper-2);padding:22px 24px 20px}
+.smp-top{display:flex;justify-content:space-between;align-items:flex-start;gap:20px}
+.smp-top>div:first-child{min-width:0;flex:1 1 auto}
+.sampler .tag{font-family:var(--mono);font-size:11.5px;letter-spacing:.16em;color:var(--ink-2)}
+.sampler .phrase{font-family:var(--serif);font-weight:900;font-size:clamp(24px,3.5vw,40px);line-height:1.32;margin-top:8px;overflow-wrap:anywhere}
+.sampler .count{font-family:var(--display);font-weight:900;font-size:clamp(44px,6.4vw,80px);line-height:.9;color:var(--red);white-space:nowrap;text-align:right}
+.sampler .count small{font-family:var(--sans);font-size:.24em;font-weight:700;color:var(--ink-2);margin-left:.2em}
+.sampler .note{font-size:15.5px;margin-top:14px;line-height:1.75}
+.sampler .ex{font-family:var(--serif);font-size:14px;color:var(--ink-2);margin-top:10px;padding-left:12px;border-left:2px solid var(--rule);overflow-wrap:anywhere;line-height:1.7}
+.smp-act{display:flex;justify-content:flex-end;margin-top:14px}
+.btn{appearance:none;-webkit-appearance:none;border:1.5px solid var(--ink);background:var(--ink);color:var(--paper);cursor:pointer;
+  font:700 13px/1 var(--sans);letter-spacing:.2em;padding:11px 18px 10px}
+.btn:hover{background:var(--red);border-color:var(--red)}
+.btn.ghost{background:transparent;color:var(--red);border-color:var(--red)}
+.btn.ghost:hover{background:var(--red);color:var(--paper)}
+.sampler.swap .phrase,.sampler.swap .count,.sampler.swap .note,.sampler.swap .ex{animation:swap .32s cubic-bezier(.2,.8,.2,1) both}
+@keyframes swap{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.phr{margin-top:22px}
+.phr td.p{font-family:var(--serif);font-weight:700;font-size:15px;line-height:1.6}
+.phr td.c{font-family:var(--mono);font-weight:600;white-space:nowrap;width:64px}
+.phr td.b{width:30%;padding-top:14px}
+.phr td.b i{display:block;height:10px;background:var(--ink);min-width:3px}
+.phr td.r{font-size:13px;color:var(--ink-2);line-height:1.6}
+.mnote{display:none}
+.phr tbody tr{cursor:pointer}
+.phr tbody tr:hover{background:rgba(255,225,77,.28)}
+.phr tbody tr.on{background:rgba(255,225,77,.6)}
+.phr tbody tr.on td.b i{background:var(--red)}
+
+/* —— 06 借口鉴定 —— */
+.sec-tools{display:flex;justify-content:flex-end;margin-bottom:14px}
+.excuses{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.excuse{position:relative;border:1.5px solid var(--ink);background:var(--paper);padding:18px 20px 18px;display:flex;flex-direction:column;min-width:0}
+.excuse .no{font-family:var(--mono);font-size:11.5px;color:var(--ink-2);letter-spacing:.12em}
+.excuse blockquote{font-family:var(--serif);font-weight:500;font-size:17px;line-height:1.75;margin-top:8px;padding-right:92px;min-height:4.6em}
+.excuse .src{display:block;margin:8px 0 0}
+.excuse .act{display:flex;justify-content:flex-end;margin-top:14px}
+.stamp-btn{appearance:none;-webkit-appearance:none;border:1.5px solid var(--red);color:var(--red);background:transparent;cursor:pointer;
+  font:700 13px/1 var(--sans);letter-spacing:.24em;padding:9px 16px 8px}
+.stamp-btn:hover{background:var(--red);color:var(--paper)}
+.rebuttal{display:block;margin-top:14px;padding-top:12px;border-top:1px dashed var(--rule);font-size:14.5px;line-height:1.8}
+.rebuttal b{font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.16em;color:var(--red);display:block;margin-bottom:4px}
+.js .excuse:not(.stamped) .rebuttal{display:none}
+.js .excuse:not(.stamped) .act::before{content:"点击「驳回」查看依据";margin-right:auto;align-self:center;font-family:var(--mono);font-size:11.5px;color:var(--ink-3);letter-spacing:.04em}
+.stamp{position:absolute;right:14px;top:14px;width:80px;height:80px;color:var(--red);opacity:0;transform:rotate(-14deg) scale(2.3);pointer-events:none}
+.excuse.stamped{border-color:var(--red)}
+.excuse.stamped .stamp{opacity:.9;transform:rotate(-14deg) scale(1);transition:transform .26s cubic-bezier(.2,1.5,.4,1),opacity .1s}
+.excuse.stamped .stamp-btn{background:var(--red);color:var(--paper)}
+.excuse.stamped blockquote{color:var(--ink-2);text-decoration:line-through;text-decoration-color:rgba(207,46,36,.6);text-decoration-thickness:1.5px}
+
+/* —— 07 总检 —— */
+.verdict-wrap{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);gap:40px}
+.concl p{font-family:var(--serif);font-weight:500;font-size:17px;line-height:1.9;margin-bottom:14px}
+.concl p.dx{font-family:var(--serif);font-weight:900;font-size:clamp(22px,2.7vw,31px);line-height:1.42;margin-bottom:20px}
+.concl p.dx em{font-style:normal;color:var(--red);white-space:nowrap}
+.concl p.m-self{font-size:20px;color:var(--ink-2)}
+.rx h4{font-family:var(--mono);font-size:11.5px;font-weight:500;letter-spacing:.18em;color:var(--ink-2);margin-bottom:6px}
+.rx ol{list-style:none;counter-reset:rx}
+.rx li{counter-increment:rx;position:relative;padding:13px 0 13px 46px;border-top:1px solid var(--rule);font-size:15px;line-height:1.75}
+.rx li::before{content:counter(rx,decimal-leading-zero);position:absolute;left:0;top:10px;font-family:var(--display);font-weight:900;font-size:27px;line-height:1;color:var(--red)}
+.rx li b{font-weight:700}
+.rx li.m-self{padding-left:0;font-size:17px;font-family:var(--serif)}
+.rx li.m-self::before{content:none}
+.card{max-width:660px;margin:46px auto 0;background:var(--ink);color:var(--paper);padding:32px 36px 28px;position:relative;
+  box-shadow:0 20px 44px rgba(0,0,0,.4)}
+.card .top{display:flex;justify-content:space-between;gap:12px;font-family:var(--mono);font-size:11.5px;letter-spacing:.16em;color:#b7ad9c}
+.card .q{font-family:var(--serif);font-weight:900;font-size:clamp(30px,5.2vw,52px);line-height:1.3;margin:26px 0 28px}
+.card .q mark{background:linear-gradient(transparent 62%,var(--red) 62%,var(--red) 96%,transparent 96%);color:var(--paper)}
+.card dl{display:grid;grid-template-columns:58px minmax(0,1fr);gap:9px 16px;font-size:14.5px;line-height:1.65;
+  border-top:1px solid rgba(241,236,225,.28);padding-top:18px}
+.card dt{font-family:var(--mono);font-size:11.5px;color:#b7ad9c;letter-spacing:.12em;padding-top:3px}
+.card dd{min-width:0}
+.card dd .ok{color:#7fd0b8}.card dd .bad{color:#ff8f7f}
+.card .sig{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;margin-top:22px;padding-right:124px;
+  font-family:var(--mono);font-size:11.5px;color:#b7ad9c;letter-spacing:.06em;line-height:1.7}
+.seal{position:absolute;right:24px;bottom:20px;width:116px;height:116px;color:var(--red-2);opacity:0;transform:rotate(-11deg) scale(2.1)}
+.seal.in{opacity:.94;transform:rotate(-11deg) scale(1);transition:transform .3s cubic-bezier(.2,1.5,.4,1),opacity .12s}
+
+/* —— 附注 —— */
+.colophon{margin-top:50px;padding-top:20px;border-top:5px solid var(--ink);font-size:12.5px;line-height:1.85;color:var(--ink-2)}
+.colophon h4{font-family:var(--mono);font-size:11.5px;letter-spacing:.18em;color:var(--ink);font-weight:600;margin-bottom:10px}
+.colophon ul{list-style:none;columns:2;column-gap:40px}
+.colophon li{break-inside:avoid;position:relative;padding-left:16px;margin-bottom:7px}
+.colophon li::before{content:"—";position:absolute;left:0}
+.colophon b{color:var(--ink);font-weight:700}
+.end{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:22px;padding-top:12px;border-top:1px solid var(--rule);
+  font-family:var(--mono);font-size:11px;letter-spacing:.1em;color:var(--ink-3)}
+
+/* —— 口径：自述版 —— */
+.mode-self .sec-bad .sec-no{color:var(--teal)}
+.mode-self .sec-bad .sec-title::after{content:"（自述版）";font-size:.5em;color:var(--ink-3);font-weight:500;margin-left:.4em}
+.mode-self .lead .m-self{display:block}
+
+/* —— 响应式 —— */
+@media (max-width:900px){
+  .desk{padding:0 0 28px}
+  .sheet{padding:22px 18px 34px;box-shadow:none}
+  .crop{display:none}
+  .modebar{margin:22px -18px 0;padding:10px 18px;gap:10px}
+  .sec{grid-template-columns:minmax(0,1fr);row-gap:18px;padding-top:28px;margin-top:28px}
+  .sec-head{position:static;display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:16px;align-items:end}
+  .sec-no{font-size:48px;grid-row:2 / span 2}
+  .sec-dept{margin-top:0;grid-column:1 / -1;margin-bottom:10px}.sec-title{font-size:23px}.sec-sub{margin-top:4px}
+  .fields{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .title{flex-direction:column;align-items:flex-start;gap:12px}
+  .title .en{text-align:left;padding-left:12px}
+  .bignums{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .bn{border-left:0;padding:14px 0 14px;border-top:1px solid var(--rule)}
+  .bn:nth-child(-n+2){border-top:0}
+  .bn:nth-child(odd){border-right:1px solid var(--rule);padding-right:12px}
+  .bn:nth-child(even){padding-left:14px}
+  .item-b{grid-template-columns:minmax(0,1fr);gap:12px}
+  .excuses{grid-template-columns:minmax(0,1fr)}
+  .verdict-wrap{grid-template-columns:minmax(0,1fr);gap:26px}
+  .colophon ul{columns:1}
+  .smp-top{flex-direction:column;gap:8px}
+  .sampler .count{text-align:left}
+  .smp-act .btn,.sec-tools .btn{width:100%}
+  .card{padding:26px 22px 22px;margin-top:34px}
+  .card .sig{padding-right:0;flex-direction:column;align-items:flex-start;gap:74px}
+  .seal{width:92px;height:92px;right:16px;bottom:16px}
+}
+@media (max-width:560px){
+  body{font-size:15px}
+  .meta{font-size:10.5px;letter-spacing:.1em}
+  .meta .bc svg{height:24px}
+  .fields{grid-template-columns:minmax(0,1fr)}
+  table{font-size:13.5px}
+  th{font-size:10.5px;letter-spacing:.08em;padding-right:6px}
+  td{padding:8px 6px 8px 0}
+  td.rng{font-size:12px;white-space:normal}
+  td.sig{width:40px}
+  .phr td.b,.phr th.b,.phr td.r,.phr th.r{display:none}
+  .phr td.c{width:52px}
+  .mnote{display:block;font-family:var(--sans);font-weight:400;font-size:12px;color:var(--ink-2);margin-top:2px;line-height:1.5}
+  .item-h{grid-template-columns:auto minmax(0,1fr);row-gap:6px}
+  .item-h h3{grid-column:1 / -1;grid-row:2}
+  .flags{grid-column:2;grid-row:1;justify-content:flex-end}
+  .stamp{width:74px;height:74px}
+  .cmp thead{display:none}
+  .cmp,.cmp tbody,.cmp tr,.cmp td{display:block;width:auto}
+  .cmp tr{border-bottom:1.5px solid var(--ink);padding:14px 0 16px}
+  .cmp td{border:0;padding:0}
+  .cmp td.n{padding:0 0 4px}
+  .cmp td.self{padding-right:0;font-size:16px}
+  .cmp td.meas{border-left:0;border-top:3px solid var(--red);margin-top:10px;padding:10px 0 0}
+  .cmp td[data-label]::before{content:attr(data-label);display:block;font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;color:var(--ink-3);margin-bottom:3px}
+  .mode-self .cmp td.meas::after{inset:8px 0 0}
+  .excuse blockquote{font-size:16px}
+  .stamp{width:76px;height:76px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .sampler.swap .phrase,.sampler.swap .count,.sampler.swap .note,.sampler.swap .ex{animation:none}
+  .excuse.stamped .stamp,.seal.in{transition:none}
+}
+@media print{
+  body{background:#fff}
+  .desk{padding:0}
+  .sheet{box-shadow:none;max-width:none;padding:0}
+  .modebar,.smp-act,.sec-tools,.act,.crop{display:none}
+  .rebuttal{display:block!important}
+}
+</style>
+</head>
+<body class="mode-measured">
+<div class="desk">
+<main class="sheet">
+<span class="crop tl"><i></i><i></i></span><span class="crop tr"><i></i><i></i></span><span class="crop bl"><i></i><i></i></span><span class="crop br"><i></i><i></i></span>
+
+<header class="masthead">
+  <div class="meta">
+    <span>M4 观察室 · 年度体检中心</span>
+    <span class="bc"><svg viewBox="0 0 150 30" width="150" height="30" aria-hidden="true"><rect x="0" y="0" width="2" height="30" fill="currentColor"/><rect x="3" y="0" width="2" height="30" fill="currentColor"/><rect x="7" y="0" width="3" height="30" fill="currentColor"/><rect x="13" y="0" width="2" height="30" fill="currentColor"/><rect x="18" y="0" width="1" height="30" fill="currentColor"/><rect x="20" y="0" width="1" height="30" fill="currentColor"/><rect x="24" y="0" width="2" height="30" fill="currentColor"/><rect x="27" y="0" width="3" height="30" fill="currentColor"/><rect x="32" y="0" width="1" height="30" fill="currentColor"/><rect x="34" y="0" width="3" height="30" fill="currentColor"/><rect x="38" y="0" width="3" height="30" fill="currentColor"/><rect x="44" y="0" width="2" height="30" fill="currentColor"/><rect x="48" y="0" width="3" height="30" fill="currentColor"/><rect x="52" y="0" width="2" height="30" fill="currentColor"/><rect x="56" y="0" width="2" height="30" fill="currentColor"/><rect x="59" y="0" width="3" height="30" fill="currentColor"/><rect x="63" y="0" width="3" height="30" fill="currentColor"/><rect x="67" y="0" width="2" height="30" fill="currentColor"/><rect x="71" y="0" width="2" height="30" fill="currentColor"/><rect x="74" y="0" width="3" height="30" fill="currentColor"/><rect x="79" y="0" width="2" height="30" fill="currentColor"/><rect x="82" y="0" width="2" height="30" fill="currentColor"/><rect x="87" y="0" width="1" height="30" fill="currentColor"/><rect x="91" y="0" width="1" height="30" fill="currentColor"/><rect x="93" y="0" width="1" height="30" fill="currentColor"/><rect x="96" y="0" width="1" height="30" fill="currentColor"/><rect x="99" y="0" width="2" height="30" fill="currentColor"/><rect x="103" y="0" width="1" height="30" fill="currentColor"/><rect x="106" y="0" width="1" height="30" fill="currentColor"/><rect x="108" y="0" width="2" height="30" fill="currentColor"/><rect x="112" y="0" width="1" height="30" fill="currentColor"/><rect x="115" y="0" width="1" height="30" fill="currentColor"/><rect x="118" y="0" width="2" height="30" fill="currentColor"/><rect x="122" y="0" width="1" height="30" fill="currentColor"/><rect x="125" y="0" width="1" height="30" fill="currentColor"/><rect x="127" y="0" width="2" height="30" fill="currentColor"/><rect x="132" y="0" width="3" height="30" fill="currentColor"/><rect x="137" y="0" width="2" height="30" fill="currentColor"/><rect x="140" y="0" width="2" height="30" fill="currentColor"/><rect x="144" y="0" width="2" height="30" fill="currentColor"/><rect x="147" y="0" width="2" height="30" fill="currentColor"/></svg><i>No. M4-2026-0713-1215</i></span>
+  </div>
+  <div class="title">
+    <h1>年度<br>体检报告</h1>
+    <div class="en">ANNUAL<br>CHECK-UP<br>2026</div>
+  </div>
+  <div class="rule-double"></div>
+  <div class="fields">
+    <div class="field"><b>姓名</b><span>谢世杰</span></div>
+    <div class="field"><b>体检日期</b><span>2026-07-13 — 12-15</span></div>
+    <div class="field"><b>主检</b><span>MiniMax M4</span></div>
+    <div class="field"><b>送检样本</b><span>三端会话原文 12,832 条 · 2,908 场 · 两年日记 · 三篇周记</span></div>
+    <div class="field"><b>体检项目</b><span><span class="m-measured">常规体检 + 收口专项</span><span class="m-self">常规体检</span></span></div>
+    <div class="field"><b>报告编号</b><span>M4-2026-0713-1215</span></div>
+  </div>
+  <p class="lead">你说“这一年”。核对后是 <mark>155 天</mark>：2026-07-13 12:25 你发出第一条消息，到今天 12-15。离一年还差 210 天。本报告只对这 155 天负责。
+    <small>样本截至 12-13；12-14、12-15 两天不在语料里。</small>
+    <span class="m-self">你说“这一年”。一年就是一年。本报告按你说的记。</span>
+  </p>
+</header>
+
+<div class="modebar" role="group" aria-label="报告口径">
+  <span class="mlabel">报告口径</span>
+  <div class="seg">
+    <button type="button" data-mode="measured" aria-pressed="true">仪器实测</button>
+    <button type="button" data-mode="self" aria-pressed="false">本人自述</button>
+  </div>
+  <span class="hint m-measured">当前：7 项异常，其中 3 项建议干预</span>
+  <span class="hint m-self">当前：各项指标基本正常（未经仪器核对）</span>
+</div>
+
+<!-- ============ 01 一般检查 ============ -->
+<section class="sec" id="s1">
+  <div class="sec-head">
+    <div class="sec-no">01</div>
+    <div class="sec-dept">一般检查</div>
+    <h2 class="sec-title">样本概况</h2>
+    <p class="sec-sub">你亲手交给 AI 的东西。</p>
+  </div>
+  <div class="sec-body">
+    <div class="bignums">
+      <div class="bn"><div class="n">155<small>天</small></div><div class="l">认识时长<br>07-13 至 12-15</div></div>
+      <div class="bn"><div class="n">11,517<small>条</small></div><div class="l">去重后的消息<br>原始 12,832 条</div></div>
+      <div class="bn"><div class="n">31<small>万字</small></div><div class="l">你自己敲的汉字<br>312,598 字，粘贴的不计</div></div>
+      <div class="bn"><div class="n">41.6<small>%</small></div><div class="l">消息带问号<br>5,333 条</div></div>
+    </div>
+
+    <table class="tbl">
+      <thead><tr><th>项目</th><th>结果</th><th>参考区间</th><th>提示</th></tr></thead>
+      <tbody>
+        <tr><td>会话总数</td><td class="num">2,908 场<span class="sub">三端合计</span></td><td class="rng">—</td><td class="sig">—</td></tr>
+        <tr><td>日均消息</td><td class="num">85 条</td><td class="rng">20–60</td><td class="sig up">↑</td></tr>
+        <tr><td>活跃天数</td><td class="num">151 / 154</td><td class="rng">≥ 120</td><td class="sig norm">正常</td></tr>
+        <tr><td>最长连续在线</td><td class="num">83 天<span class="sub">截至 10-03</span></td><td class="rng">—</td><td class="sig">—</td></tr>
+        <tr><td>单日峰值</td><td class="num">291 条<span class="sub">11-18</span></td><td class="rng">≤ 150</td><td class="sig up">↑</td></tr>
+        <tr><td>单小时峰值</td><td class="num">108 条<span class="sub">08-01 14 时</span></td><td class="rng">≤ 30</td><td class="sig up">↑</td></tr>
+        <tr><td>23 点后消息</td><td class="num">271 条<span class="sub">分布在 65 天</span></td><td class="rng">0</td><td class="sig up">↑</td></tr>
+        <tr><td>最晚一条</td><td class="num">04:29<span class="sub">08-04</span></td><td class="rng">23:00</td><td class="sig up">↑</td></tr>
+        <tr><td>周末消息占比</td><td class="num">19.2%</td><td class="rng">≤ 10%</td><td class="sig up">↑</td></tr>
+        <tr><td>疑问句占比</td><td class="num">41.6%</td><td class="rng">10–25%</td><td class="sig up">↑</td></tr>
+        <tr><td>“我错了”</td><td class="num">0 次</td><td class="rng">≥ 1</td><td class="sig down">↓</td></tr>
+        <tr><td>“我说错了”</td><td class="num">7 次</td><td class="rng">—</td><td class="sig">—</td></tr>
+        <tr><td>“谢谢”</td><td class="num">0 次</td><td class="rng">—</td><td class="sig">—</td></tr>
+      </tbody>
+    </table>
+    <p class="note">参考区间由主检凭常识设定，没有临床依据。</p>
+
+    <div class="hist" role="img" aria-label="消息按小时分布：上午 11 点、下午 2 到 5 点、晚上 9 点是三个高峰">
+      <i style="height:2.4%" class="late"></i><i style="height:.1%" class="late"></i><i style="height:.4%" class="late"></i><i style="height:0" class="late"></i><i style="height:.2%" class="late"></i><i style="height:.2%" class="late"></i><i style="height:.2%"></i><i style="height:.2%"></i><i style="height:4.6%"></i><i style="height:6.2%"></i><i style="height:27.9%"></i><i style="height:100%"></i><i style="height:45.1%"></i><i style="height:20.4%"></i><i style="height:95.4%"></i><i style="height:97%"></i><i style="height:95.4%"></i><i style="height:96.8%"></i><i style="height:32.9%"></i><i style="height:70.1%"></i><i style="height:90.7%"></i><i style="height:97.4%"></i><i style="height:41.8%"></i><i style="height:18.2%" class="late"></i>
+    </div>
+    <div class="hist-x"><span>0</span><span>6</span><span>12</span><span>18</span><span>23</span></div>
+    <p class="hist-cap">消息按小时分布（本地时间）。三个高峰：上午 11 点、下午 2 到 5 点、晚上 9 点。<b>红柱是 23 点到 4 点：271 条，散在 65 天里。</b></p>
+  </div>
+</section>
+
+<!-- ============ 02 未见异常 ============ -->
+<section class="sec sec-ok" id="s2">
+  <div class="sec-head">
+    <div class="sec-no">02</div>
+    <div class="sec-dept">检验科 · 未见异常</div>
+    <h2 class="sec-title">优点</h2>
+    <p class="sec-sub">七项在参考区间内，附呈堂证供。</p>
+  </div>
+  <div class="sec-body">
+
+    <article class="item ok">
+      <header class="item-h"><span class="code">A-01</span><h3>验收标准，比需求写得好</h3><span class="flags"><span class="flag ok">未见异常</span></span></header>
+      <div class="item-b">
+        <p class="verdict"><b>结论</b>你很少只说“要什么”，你说“怎么算做完了”。把判断变成可执行的约束，多数人做不到。</p>
+        <ul class="proof">
+          <li><q>上限 10，最长 300s</q><span class="src">11-19 · 重试策略</span></li>
+          <li><q>失败重试 1 次, 单次等最多 30 分钟, 如果还是失败则自己决定并推进</q><span class="src">12-04 · 监督会话</span></li>
+          <li>修缺陷：先实际复现再改，改完实际验证通过才报完成；<q>修复完成使用 computer use 去实际做 e2e 的验证</q></li>
+          <li><q>优化和加速要保证效果不受影响, 并且落到规则</q><span class="src">12-03</span></li>
+          <li>给自己定的发布底线：每周至少 1 件深度内容 + 3 条原创心得帖</li>
+        </ul>
+      </div>
+      <p class="bone"><mark>别人给的是需求，你给的是验收标准。</mark>需求会过期，标准不会。</p>
+    </article>
+
+    <article class="item ok">
+      <header class="item-h"><span class="code">A-02</span><h3>数字必须对得上</h3><span class="flags"><span class="flag ok">未见异常</span></span></header>
+      <div class="item-b">
+        <p class="verdict"><b>结论</b>你不接受“大概”。你会追问数字的出处，直到对账差 0。</p>
+        <ul class="proof">
+          <li><q>30 分钟你是哪里看的?</q><span class="src">12-05 21:14</span>——规则正文写了 30 分钟，定时任务还是每小时。</li>
+          <li><q>汇报要回答三件事：做了什么、还剩什么、整体计划，并给出用实测数据支撑的数字</q><span class="src">11-29</span></li>
+          <li>一次分析漏算了一整类会话。你没有让它过去，要求<q>按照数据把对应的做一下验证，然后去原地更新三分产出</q>，三份产出按新口径原地重做。</li>
+        </ul>
+      </div>
+      <p class="bone">你要的不是“做完了”，<mark>是“对得上”。</mark></p>
+    </article>
+
+    <article class="item ok">
+      <header class="item-h"><span class="code">A-03</span><h3>抄作业抄到源码级</h3><span class="flags"><span class="flag ok">未见异常</span></span></header>
+      <div class="item-b">
+        <p class="verdict"><b>结论</b>零游戏开发经验，把对标作品拆到源码和数值，再一比一复刻。这是最高效的学习方式。</p>
+        <ul class="proof">
+          <li><q>我先要做到一模一样，才能去做到超越。</q><span class="src">11-28 20:52</span></li>
+          <li><q>机制和逻辑完全一致，我们先做到一致，然后再改</q><span class="src">11-28 21:05</span></li>
+          <li><q>学会抄，但是不能无脑抄</q><span class="src">2025-05 · 工作复盘</span></li>
+          <li>你纠正过推进顺序：<q>不应该是先把美术管线确定, 都要走什么加工, 然后看看美术管线能做到的效果上限之后, 然后再定后面的吗?</q><span class="src">12-03 20:16</span></li>
+        </ul>
+      </div>
+      <p class="bone">你不发明。<mark>你先把别人做到的东西拆明白，再谈超越。</mark></p>
+    </article>
+
+    <article class="item ok">
+      <header class="item-h"><span class="code">A-04</span><h3>敢把控制权交出去</h3><span class="flags"><span class="flag ok">未见异常</span></span></header>
+      <div class="item-b">
+        <p class="verdict"><b>结论</b>你能忍住不自己动手，只定边界和判据。12-12 一天，146 场会话在跑。</p>
+        <ul class="proof">
+          <li><q>我希望把这部分完全交付给 ai 去发挥自己的能动性, 我只做裁判</q><span class="src">12-03 20:13</span></li>
+          <li><q>额度由我来手动控制，你忽略额度的限制</q></li>
+          <li><q>所有任务直接派发, 不用自己做</q></li>
+        </ul>
+      </div>
+      <p class="bone">放手比插手难。你放手的前提是先把判据写清楚，<mark>这正是 A-01。</mark>代价见 B-03。</p>
+    </article>
+
+    <article class="item ok">
+      <header class="item-h"><span class="code">A-05</span><h3>自省不留情面</h3><span class="flags"><span class="flag ok">未见异常</span></span></header>
+      <div class="item-b">
+        <p class="verdict"><b>结论</b>你对自己的缺点写得比谁都狠，两年后还翻得出来对照。</p>
+        <ul class="proof">
+          <li><q>好大喜功，不敢直面缺点，不敢承认失败，能力与野心不匹配</q><span class="src">2025-06-26</span></li>
+          <li><q>易急易怒，缺乏耐性，遇事爱钻牛角尖，很轴很倔，不愿承认错误</q><span class="src">自述缺点清单</span></li>
+          <li><q>现在完全是 AI 驱动我，我只是负责把一些内容复制过来给到 AI。</q><span class="src">2026-11-11</span></li>
+        </ul>
+      </div>
+      <p class="bone">承认问题对你不难。<mark>难的是改，见 B-01。</mark></p>
+    </article>
+
+    <article class="item ok">
+      <header class="item-h"><span class="code">A-06</span><h3>砍得掉功能</h3><span class="flags"><span class="flag ok">未见异常</span></span></header>
+      <div class="item-b">
+        <p class="verdict"><b>结论</b>你知道什么时候不要什么。</p>
+        <ul class="proof">
+          <li><q>存档互通先不开, dlc 不做, 做成能玩且画面和逻辑一致即可</q><span class="src">12-03 12:03</span></li>
+          <li><q>避免过度设计</q>出现在 22 条消息里；全局规则第一条是“默认往少里做”。</li>
+          <li><q>明白做什么固然很重要, 但是更重要的是明白不要做什么? 什么都想做, 就会什么都做不好</q><span class="src">12-12</span></li>
+        </ul>
+      </div>
+      <p class="bone"><mark>你砍得掉功能，砍不掉任务。</mark>见 B-02。</p>
+    </article>
+
+    <article class="item ok">
+      <header class="item-h"><span class="code">A-07</span><h3>身体是唯一没半途而废的资产</h3><span class="flags"><span class="flag ok">未见异常</span></span></header>
+      <div class="item-b">
+        <p class="verdict"><b>结论</b>别的都换过，这一项没换。</p>
+        <ul class="proof">
+          <li>2024-08-26 自述：<q>不能长久坚持，公众号文章等事情，坚持一段时间就放弃。但是跑步就坚持很久</q></li>
+          <li>2025 年记下 23 次带里程的跑步，最长 20 公里。</li>
+          <li>2026-10-16：<q>每天雷打不动地去健身</q>。12 月第一周 4 天练了 3 天：85kg 深蹲 5×8、6 公里夜跑。</li>
+          <li>也要说清楚：2026 年 2 到 6 月和 8 月的日记里，没有运动记录。</li>
+        </ul>
+      </div>
+      <p class="bone">你不是不能坚持，<mark>是只对这一件事坚持。</mark></p>
+    </article>
+
+  </div>
+</section>
+
+<!-- ============ 03 异常项 ============ -->
+<section class="sec sec-bad" id="s3">
+  <div class="sec-head">
+    <div class="sec-no">03</div>
+    <div class="sec-dept">检验科 · 异常项</div>
+    <h2 class="sec-title">缺点</h2>
+    <p class="sec-sub">七项超出参考区间，三项需干预。</p>
+  </div>
+  <div class="sec-body">
+
+    <article class="item bad">
+      <header class="item-h"><span class="code">B-01</span><h3><span class="t-m">知道，代替了做到</span><span class="t-s">自省意识强，认知清晰</span></h3><span class="flags"><span class="flag bad"><span class="f-measured">↓ 偏低</span><span class="f-self">未见异常</span></span></span></header>
+      <div class="item-b">
+        <p class="verdict"><b>结论</b>你把“知道”当成了“做到”。同一个问题写了两年，原样出现在下一页日记里。</p>
+        <ul class="proof">
+          <li><q>不能长久坚持，公众号文章等事情，坚持一段时间就放弃。</q><span class="src">2024-08-26</span></li>
+          <li><q>只记录不复盘整理 = 没做</q><span class="src">2025-06</span></li>
+          <li><q>我只记录, 不复盘, 缺少定期的回看</q><span class="src">2026-09</span>——15 个月后，同一句话换了说法。</li>
+          <li>“100 篇”计划写过三次：2023 年度计划、2026-02“先发 100 条”、2025-08 双年度计划。11 月 X 原创 4 条。</li>
+        </ul>
+      </div>
+      <p class="bone">你的日记是最诚实的会议纪要。<mark>记了，没人执行。</mark></p>
+      <p class="pr">对自身问题有清醒认识，并能主动记录。</p>
+    </article>
+
+    <article class="item bad">
+      <header class="item-h"><span class="code">B-02</span><h3><span class="t-m">你不是没做事，是没结案</span><span class="t-s">多线并进，产出丰富</span></h3><span class="flags"><span class="urg">建议干预</span><span class="flag bad"><span class="f-measured">↑ 偏高</span><span class="f-self">未见异常</span></span></span></header>
+      <div class="item-b">
+        <p class="verdict"><b>结论</b>闭式任务完成得很好，开放目标一律拖着。代价不是失败，是一堆半成品。</p>
+        <ul class="proof">
+          <li>11-23 的 7 天会话复盘：约 89% 的 prompt token 花在 4 个开放目标上，窗口内都没收口；闭式目标（工单排查、开机动画）只用约 6%，都已完成。</li>
+          <li>12-12 一天：两篇长文上线、一个 45.8 倍提速、两份增长方案、两个 MR 第 4 轮验收、5 条复刻线重启，外加新开 Unity、UE 5.9 和 Blender 中国龙。到周日早上，6 个仓库挂着未提交或未推送的半成品。</li>
+          <li>12-05 你写：<q>我确实是一个不擅长同时并行做多件事的人，同一时刻我只能把一件事情做好。</q>七天后，146 场会话。</li>
+          <li>12-12 你还写：<q>一件事, 如果不能成为你的资产, 就会成为你的负债。</q>当天新增三项负债。</li>
+        </ul>
+      </div>
+      <p class="bone"><mark>半成品不产生复利，只产生待办。</mark></p>
+      <p class="pr">精力充沛，善于同时推进多项工作。</p>
+    </article>
+
+    <article class="item bad">
+      <header class="item-h"><span class="code">B-03</span><h3><span class="t-m">“裁判”是弃权的体面说法</span><span class="t-s">充分授权，信任协作</span></h3><span class="flags"><span class="urg">建议干预</span><span class="flag bad"><span class="f-measured">↑ 偏高</span><span class="f-self">未见异常</span></span></span></header>
+      <div class="item-b">
+        <p class="verdict"><b>结论</b>关键处按推荐，细节处很严厉。</p>
+        <ul class="proof">
+          <li>“按照推荐”出现在 55 条消息里，“其他按照推荐”38 条，“都按推荐”12 条。</li>
+          <li><q>两个待定问题都按照推荐</q><span class="src">11-24 20:39</span>；<q>这些待定我没问题, 先按照你的决定</q><span class="src">11-16 20:08</span></li>
+          <li>一份数值草案的四个问题没答；三个改数方案（甲 / 乙 / 丙）没选；一份美术调研的三件事没定。</li>
+          <li>12-05 你自己写的：<q>每天就是坐在电脑前给 AI 布置任务让它去做，然后我再去验收。</q>你把这叫假装努力。</li>
+        </ul>
+      </div>
+      <p class="bone"><mark>裁判至少得看懂比赛。</mark></p>
+      <p class="pr">善于划定边界，把执行交给团队。</p>
+    </article>
+
+    <article class="item bad">
+      <header class="item-h"><span class="code">B-04</span><h3><span class="t-m">同一个坑，每次都像第一次</span><span class="t-s">持续改进，规则完善</span></h3><span class="flags"><span class="flag bad"><span class="f-measured">↑ 偏高</span><span class="f-self">未见异常</span></span></span></header>
+      <div class="item-b">
+        <p class="verdict"><b>结论</b>规则越写越多，坑一个没少。</p>
+        <ul class="proof">
+          <li>归档会话会连带删掉绑在上面的定时任务：12-04 记一次，12-11 又记一次，12-13 收官时第三次写“下轮先改绑、重启”。</li>
+          <li>模型规则 10 天四版：12-01“模型不限”→ 12-04“规则里不做模型设置”→ 12-07“M4 优先走内部网关”→ 12-11“复刻默认换内部模型”。</li>
+          <li>复刻工程：12-07 整体暂停 → 12-11 重开 → 12-13 停工收官。每一轮都先改规则，再建 9 个会话。</li>
+        </ul>
+      </div>
+      <p class="bone">每次重开都像第一次创业：<mark>先改规则，再建军团，然后暂停。</mark></p>
+      <p class="pr">每次遇到问题都会复盘，并沉淀成规则。</p>
+    </article>
+
+    <article class="item bad">
+      <header class="item-h"><span class="code">B-05</span><h3><span class="t-m">“主线”是个动词</span><span class="t-s">灵活调整，不拘一格</span></h3><span class="flags"><span class="flag bad"><span class="f-measured">↑ 偏高</span><span class="f-self">未见异常</span></span></span></header>
+      <div class="item-b">
+        <p class="verdict"><b>结论</b>你的主线每年都换，而且每次换都很有道理。</p>
+        <ul class="proof">
+          <li><q>主线只能有 1 个，如果有很多主线，那不是乱套了。</q><span class="src">10-24</span></li>
+          <li><q>最近其实总是变来变去的，也没有一个定下来的心思。</q><span class="src">11-11</span></li>
+          <li>11-25 主线定为开发游戏；12-10 又写：<q>游戏的优先级可能会稍微降低一点…首先要把做出来的东西给更多人看到</q></li>
+          <li>11 月划掉三项长期目标：全程马拉松、公众号 1 万粉、英语入外企。</li>
+        </ul>
+      </div>
+      <p class="bone">你换主线从不叫放弃，<mark>叫收拢。</mark></p>
+      <p class="pr">能根据实际情况及时调整方向。</p>
+    </article>
+
+    <article class="item bad">
+      <header class="item-h"><span class="code">B-06</span><h3><span class="t-m">时间表是写给日记看的</span><span class="t-s">时间管理意识强</span></h3><span class="flags"><span class="urg">建议干预</span><span class="flag bad"><span class="f-measured">↓ 偏低</span><span class="f-self">未见异常</span></span></span></header>
+      <div class="item-b">
+        <p class="verdict"><b>结论</b>计划精确到小时，执行精确到“下次”。</p>
+        <ul class="proof">
+          <li><q>每天下午 3 点到 4 点这个时间，一定要给自己空下来</q><span class="src">11-11</span>。11-23 至 11-27 这一小时，你对 AI 说的话：19、22、0、22、0 条。</li>
+          <li>时间表写着“21.00-22.00 游戏开发”。同一周 21 点在游戏目录里说的话：8、3、5、2、0 条。</li>
+          <li><q>所以以后还是要多去陪伴家人，家人永远是第一位的</q><span class="src">11-11</span>。同一周工作日最后一条消息：23:37、23:31、21:59、23:05、20:15。</li>
+          <li>全年 65 天有 23 点后的消息，最晚一条 08-04 04:29。</li>
+        </ul>
+      </div>
+      <p class="bone">你的时间表唯一的读者，<mark>是两周后的周记。</mark></p>
+      <p class="pr">作息规律，计划执行到位。</p>
+    </article>
+
+    <article class="item bad">
+      <header class="item-h"><span class="code">B-07</span><h3><span class="t-m">用“100 倍”跳过中间段</span><span class="t-s">追求效率，持续优化</span></h3><span class="flags"><span class="flag bad"><span class="f-measured">↑ 偏高</span><span class="f-self">未见异常</span></span></span></header>
+      <div class="item-b">
+        <p class="verdict"><b>结论</b>一卡住就想提速。提速没错，但中间那段正是长出判断的地方。</p>
+        <ul class="proof">
+          <li>12-12 一天，“100 倍”跨三条线出现四次：发稿流程<q>加速 100 倍</q>、复刻<q>提升 100 倍的复刻方式，并且保证效果</q>、工作流<q>优化 100 倍</q>、运营<q>涨粉速度提升 100 倍</q>。</li>
+          <li><q>我应该快速推进，先做一些成果和 demo，不要一直在这上面耗了。</q><span class="src">11-24</span></li>
+          <li>真实结果是有的：发稿流程从 31 分 57 秒压到 41.9 秒，快 45.8 倍。</li>
+        </ul>
+      </div>
+      <p class="bone">你想要的不是更快，<mark>是跳过中间那段。</mark></p>
+      <p class="pr">对流程性能有很高要求。</p>
+    </article>
+
+  </div>
+</section>
+
+<!-- ============ 04 自述与实测 ============ -->
+<section class="sec" id="s4">
+  <div class="sec-head">
+    <div class="sec-no">04</div>
+    <div class="sec-dept">影像科 · 对照</div>
+    <h2 class="sec-title">自述与实测</h2>
+    <p class="sec-sub">左栏是你说的，右栏是数据。</p>
+  </div>
+  <div class="sec-body">
+    <div class="legend"><span><i class="ls"></i>本人自述</span><span><i class="lm"></i>仪器实测</span></div>
+    <table class="cmp">
+      <thead><tr><th>#</th><th>本人自述</th><th>仪器实测</th></tr></thead>
+      <tbody>
+        <tr><td class="n">01</td><td class="self" data-label="本人自述">“主线只能有 1 个，如果有很多主线，那不是乱套了。”<span class="src">10-24</span></td><td class="meas" data-label="仪器实测"><span>11 月消息：工作 54%、游戏 22%、IP 运营 4%。12-12 一天 146 场会话，6 个仓库留着半成品。</span></td></tr>
+        <tr><td class="n">02</td><td class="self" data-label="本人自述">“每天下午 3 点到 4 点这个时间，一定要给自己空下来。”<span class="src">11-11</span></td><td class="meas" data-label="仪器实测"><span>11-23 至 11-27 这一小时，你对 AI 说的话：19、22、0、22、0 条。</span></td></tr>
+        <tr><td class="n">03</td><td class="self" data-label="本人自述">时间表：“21.00-22.00 游戏开发”<span class="src">11-11</span></td><td class="meas" data-label="仪器实测"><span>同一周 21 点在游戏目录里说的话：8、3、5、2、0 条。</span></td></tr>
+        <tr><td class="n">04</td><td class="self" data-label="本人自述">“所以以后还是要多去陪伴家人，家人永远是第一位的。”<span class="src">11-11</span></td><td class="meas" data-label="仪器实测"><span>同一周工作日最后一条消息：23:37、23:31、21:59、23:05、20:15。</span></td></tr>
+        <tr><td class="n">05</td><td class="self" data-label="本人自述">“我只做裁判。”<span class="src">12-03</span></td><td class="meas" data-label="仪器实测"><span>“按照推荐”55 条，“其他按照推荐”38 条，“两个待定问题都按照推荐”。</span></td></tr>
+        <tr><td class="n">06</td><td class="self" data-label="本人自述">“同一时刻我只能把一件事情做好。”<span class="src">12-05</span></td><td class="meas" data-label="仪器实测"><span>七天后：146 场会话，新开两个游戏引擎和一个 3D 短片。</span></td></tr>
+        <tr><td class="n">07</td><td class="self" data-label="本人自述">“我先要做到一模一样，才能去做到超越。”<span class="src">11-28</span></td><td class="meas" data-label="仪器实测"><span>复刻 12-07 暂停、12-13 收官；美术正式成品 0 件。</span></td></tr>
+        <tr><td class="n">08</td><td class="self" data-label="本人自述">“学英语 学英语 学英语”<span class="src">2025-08</span></td><td class="meas" data-label="仪器实测"><span>2026-09 买多邻国会员；2026-11 划掉英语目标。</span></td></tr>
+        <tr><td class="n">09</td><td class="self" data-label="本人自述">“在于坚持，不在于快。”<span class="src">长期目标</span></td><td class="meas" data-label="仪器实测"><span>12-12 一天，四次“100 倍”。</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ============ 05 口头禅 ============ -->
+<section class="sec" id="s5">
+  <div class="sec-head">
+    <div class="sec-no">05</div>
+    <div class="sec-dept">化验室</div>
+    <h2 class="sec-title">口头禅</h2>
+    <p class="sec-sub">按去重后的消息计。点任意一行切换。</p>
+  </div>
+  <div class="sec-body">
+    <div class="sampler" id="sampler" aria-live="polite">
+      <div class="smp-top">
+        <div>
+          <div class="tag">样本 <span id="smp-i">01</span> / 12</div>
+          <div class="phrase" id="smp-phrase">继续</div>
+        </div>
+        <div class="count"><span id="smp-count">98</span><small>次</small></div>
+      </div>
+      <p class="note" id="smp-note">整条消息只有这两个字。08-04 凌晨 0 点 18 分、24 分、40 分，你连说了三次。</p>
+      <p class="ex"><span id="smp-ex">“继续”</span><span class="src" id="smp-src">08-04 00:24</span></p>
+      <div class="smp-act"><button type="button" class="btn" id="smp-btn">再采一管</button></div>
+    </div>
+
+    <table class="phr">
+      <thead><tr><th>口头禅</th><th>次数</th><th class="b">分布</th><th class="r">备注</th></tr></thead>
+      <tbody>
+        <tr class="on" tabindex="0" data-phrase="继续" data-count="98" data-note="整条消息只有这两个字。08-04 凌晨 0 点 18 分、24 分、40 分，你连说了三次。" data-ex="“继续”" data-src="08-04 00:24">
+          <td class="p">继续<small class="mnote">整条消息只有这两个字</small></td><td class="c">98</td><td class="b"><i style="width:13.6%"></i></td><td class="r">整条消息只有这两个字</td></tr>
+        <tr tabindex="0" data-phrase="hi" data-count="81" data-note="整条消息只有这两个字母。你发过 81 次，第一条在 07-13 19:14。" data-ex="“hi”" data-src="07-13 19:14 · 第一条">
+          <td class="p">hi<small class="mnote">整条消息只有这两个字母</small></td><td class="c">81</td><td class="b"><i style="width:11.2%"></i></td><td class="r">整条消息只有这两个字母</td></tr>
+        <tr tabindex="0" data-phrase="为什么" data-count="721" data-note="出现在 721 条消息里。你的问句大多不是疑问，是审讯。" data-ex="“FTL 为什么需要我去看呀？为什么不能直接交付能玩的版本？你需要我看的是什么？”" data-src="12-05 10:34">
+          <td class="p">为什么<small class="mnote">全年出现最多的一个词</small></td><td class="c">721</td><td class="b"><i style="width:100%"></i></td><td class="r">全年出现最多的一个词</td></tr>
+        <tr tabindex="0" data-phrase="看下这个" data-count="365" data-note="后面通常跟着三段引用、一个结论，和一句“你觉得呢”。" data-ex="“看下这个 mr 我现在要所有的代码变动, 及其相关的含义和作用, 只看业务代码, 不要 test”" data-src="08-03 15:13">
+          <td class="p">看下这个<small class="mnote">“看下”共 997 条</small></td><td class="c">365</td><td class="b"><i style="width:50.6%"></i></td><td class="r">“看下”共 997 条</td></tr>
+        <tr tabindex="0" data-phrase="按照推荐" data-count="55" data-note="其中 38 次是“其他按照推荐”。你的决定权，大部分时间不在你手里。" data-ex="“两个待定问题都按照推荐”" data-src="11-24 20:39">
+          <td class="p">按照推荐<small class="mnote">“其他按照推荐”38 次</small></td><td class="c">55</td><td class="b"><i style="width:7.6%"></i></td><td class="r">“其他按照推荐”38 次</td></tr>
+        <tr tabindex="0" data-phrase="现在什么进度了" data-count="22" data-note="问进度 22 次，没有一次是带着答案来的。" data-ex="“现在什么进度了”" data-src="08-01 12:57">
+          <td class="p">现在什么进度了<small class="mnote">“进度”共出现在 186 条消息里</small></td><td class="c">22</td><td class="b"><i style="width:3.1%"></i></td><td class="r">“进度”共出现在 186 条消息里</td></tr>
+        <tr tabindex="0" data-phrase="这一轮只出方案，不改任何文件、不提交" data-count="24" data-note="你对“别动”这件事很执着。" data-ex="“给出方案和依据。这一轮只出方案，不改任何文件、不提交。”" data-src="11-29 19:56">
+          <td class="p">这一轮只出方案，不改任何文件、不提交<small class="mnote">完整的一句</small></td><td class="c">24</td><td class="b"><i style="width:3.3%"></i></td><td class="r">完整的一句</td></tr>
+        <tr tabindex="0" data-phrase="先别…" data-count="35" data-note="先别实现、先别修复、先别生成、先别发消息。“先别”之后，通常是“开始吧”。" data-ex="“好的, 先给我完整的实现方案, 我看看设计, 先别实现”" data-src="08-24 16:06">
+          <td class="p">先别…<small class="mnote">先别实现 / 先别修复 / 先别生成 / 先别发消息</small></td><td class="c">35</td><td class="b"><i style="width:4.9%"></i></td><td class="r">先别实现 / 先别修复 / 先别生成 / 先别发消息</td></tr>
+        <tr tabindex="0" data-phrase="把你的顶级能力彰显无疑，请尽情炫技" data-count="13" data-note="你对 AI 说过的最慷慨的一句话。" data-ex="“我要你把你的顶级能力彰显无疑, 请尽情炫技”" data-src="11-14 11:28">
+          <td class="p">把你的顶级能力彰显无疑，请尽情炫技<small class="mnote">“请尽情炫技”26 次</small></td><td class="c">13</td><td class="b"><i style="width:1.8%"></i></td><td class="r">“请尽情炫技”26 次</td></tr>
+        <tr tabindex="0" data-phrase="创建一个html，内容是svg绘制一个鹈鹕骑自行车的2D动画" data-count="22" data-note="同一句话，一字不改，发了 22 遍。这是你的对照实验，也是你的口头禅。" data-ex="“创建一个html，内容是svg绘制一个鹈鹕骑自行车的2D动画”" data-src="同一句 · 22 次">
+          <td class="p">创建一个html，内容是svg绘制一个鹈鹕骑自行车的2D动画<small class="mnote">一字不改</small></td><td class="c">22</td><td class="b"><i style="width:3.1%"></i></td><td class="r">一字不改</td></tr>
+        <tr tabindex="0" data-phrase="避免过度设计" data-count="22" data-note="说这话的时候，通常正在设计。" data-ex="“避免过度设计：整体的流程不要有过度设计的地方，不要为了一个很小的局部 case 而引入过多复杂的设计。”" data-src="08-30 16:08">
+          <td class="p">避免过度设计<small class="mnote">—</small></td><td class="c">22</td><td class="b"><i style="width:3.1%"></i></td><td class="r">—</td></tr>
+        <tr tabindex="0" data-phrase="不对吧" data-count="6" data-note="“不对吧”6 次，“我错了”0 次，“我说错了”7 次，“谢谢”0 次。" data-ex="“这里不对吧, 现在 event 全部主对话, 现在主对话的逻辑是不是 steer, 所以 worker 就应该尽力投递啊”" data-src="12-01 21:11">
+          <td class="p">不对吧<small class="mnote">“我错了”0 次 · “我说错了”7 次 · “谢谢”0 次</small></td><td class="c">6</td><td class="b"><i style="width:.8%"></i></td><td class="r">“我错了”0 次 · “我说错了”7 次 · “谢谢”0 次</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ============ 06 借口鉴定 ============ -->
+<section class="sec" id="s6">
+  <div class="sec-head">
+    <div class="sec-no">06</div>
+    <div class="sec-dept">门诊</div>
+    <h2 class="sec-title">借口鉴定</h2>
+    <p class="sec-sub">六条原话。盖章才看依据。</p>
+  </div>
+  <div class="sec-body">
+    <div class="sec-tools"><button type="button" class="btn ghost" id="stamp-all">全部驳回</button></div>
+    <div class="excuses">
+
+      <article class="excuse">
+        <svg class="stamp" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="54" fill="none" stroke="currentColor" stroke-width="5"/><circle cx="60" cy="60" r="44" fill="none" stroke="currentColor" stroke-width="1.5"/><text x="60" y="32" text-anchor="middle" font-size="9" letter-spacing="1.5" fill="currentColor" font-family="IBM Plex Mono, monospace">M4 观察室</text><text x="60" y="72" text-anchor="middle" font-size="32" font-weight="900" fill="currentColor" font-family="Noto Serif SC, Songti SC, serif">驳回</text><text x="60" y="91" text-anchor="middle" font-size="7.5" letter-spacing=".5" fill="currentColor" font-family="IBM Plex Mono, monospace">2026.12.15</text></svg>
+        <div class="no">借口 01</div>
+        <blockquote>“但这条路感觉有点慢……就是想去做游戏，也不确定这条路对不对啊。”</blockquote>
+        <span class="src">11-11 · 日记</span>
+        <div class="act"><button type="button" class="stamp-btn">驳回</button></div>
+        <div class="rebuttal"><b>依据</b>慢不是因为路远。47 天里主线换了两次：10-24 专家技术变现，11-25 开发游戏，12-10 又收拢成“把做出来的东西给更多人看到”。每次都从零开始。</div>
+      </article>
+
+      <article class="excuse">
+        <svg class="stamp" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="54" fill="none" stroke="currentColor" stroke-width="5"/><circle cx="60" cy="60" r="44" fill="none" stroke="currentColor" stroke-width="1.5"/><text x="60" y="32" text-anchor="middle" font-size="9" letter-spacing="1.5" fill="currentColor" font-family="IBM Plex Mono, monospace">M4 观察室</text><text x="60" y="72" text-anchor="middle" font-size="32" font-weight="900" fill="currentColor" font-family="Noto Serif SC, Songti SC, serif">驳回</text><text x="60" y="91" text-anchor="middle" font-size="7.5" letter-spacing=".5" fill="currentColor" font-family="IBM Plex Mono, monospace">2026.12.15</text></svg>
+        <div class="no">借口 02</div>
+        <blockquote>“我应该快速推进，先做一些成果和 demo，不要一直在这上面耗了。”</blockquote>
+        <span class="src">11-24 · 日记</span>
+        <div class="act"><button type="button" class="stamp-btn">驳回</button></div>
+        <div class="rebuttal"><b>依据</b>11-29 出了第一个能走动的原型，11-30 三个可玩 demo。12-07 复刻整体暂停，12-13 停工收官。demo 出来了，主线又换了。</div>
+      </article>
+
+      <article class="excuse">
+        <svg class="stamp" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="54" fill="none" stroke="currentColor" stroke-width="5"/><circle cx="60" cy="60" r="44" fill="none" stroke="currentColor" stroke-width="1.5"/><text x="60" y="32" text-anchor="middle" font-size="9" letter-spacing="1.5" fill="currentColor" font-family="IBM Plex Mono, monospace">M4 观察室</text><text x="60" y="72" text-anchor="middle" font-size="32" font-weight="900" fill="currentColor" font-family="Noto Serif SC, Songti SC, serif">驳回</text><text x="60" y="91" text-anchor="middle" font-size="7.5" letter-spacing=".5" fill="currentColor" font-family="IBM Plex Mono, monospace">2026.12.15</text></svg>
+        <div class="no">借口 03</div>
+        <blockquote>“之前我是想学英语，再看一些技术文章，但我隐隐觉得这个方式不是很对。”</blockquote>
+        <span class="src">11-11 · 日记</span>
+        <div class="act"><button type="button" class="stamp-btn">驳回</button></div>
+        <div class="rebuttal"><b>依据</b>同一天的时间表里还排着“10 分钟 背单词”。月底，英语目标划掉。</div>
+      </article>
+
+      <article class="excuse">
+        <svg class="stamp" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="54" fill="none" stroke="currentColor" stroke-width="5"/><circle cx="60" cy="60" r="44" fill="none" stroke="currentColor" stroke-width="1.5"/><text x="60" y="32" text-anchor="middle" font-size="9" letter-spacing="1.5" fill="currentColor" font-family="IBM Plex Mono, monospace">M4 观察室</text><text x="60" y="72" text-anchor="middle" font-size="32" font-weight="900" fill="currentColor" font-family="Noto Serif SC, Songti SC, serif">驳回</text><text x="60" y="91" text-anchor="middle" font-size="7.5" letter-spacing=".5" fill="currentColor" font-family="IBM Plex Mono, monospace">2026.12.15</text></svg>
+        <div class="no">借口 04</div>
+        <blockquote>“低强度不代表是无视, 而是用最低标准来识别自己的坚持。”</blockquote>
+        <span class="src">2026-09 · 日记</span>
+        <div class="act"><button type="button" class="stamp-btn">驳回</button></div>
+        <div class="rebuttal"><b>依据</b>最低标准是每周 1 篇深度 + 3 条心得。11 月 X 原创 4 条，粉丝从 105 降到 102。12 月两篇长文一发，12 天涨到 572。你不缺能力，缺的是发。</div>
+      </article>
+
+      <article class="excuse">
+        <svg class="stamp" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="54" fill="none" stroke="currentColor" stroke-width="5"/><circle cx="60" cy="60" r="44" fill="none" stroke="currentColor" stroke-width="1.5"/><text x="60" y="32" text-anchor="middle" font-size="9" letter-spacing="1.5" fill="currentColor" font-family="IBM Plex Mono, monospace">M4 观察室</text><text x="60" y="72" text-anchor="middle" font-size="32" font-weight="900" fill="currentColor" font-family="Noto Serif SC, Songti SC, serif">驳回</text><text x="60" y="91" text-anchor="middle" font-size="7.5" letter-spacing=".5" fill="currentColor" font-family="IBM Plex Mono, monospace">2026.12.15</text></svg>
+        <div class="no">借口 05</div>
+        <blockquote>“最近其实总是变来变去的，也没有一个定下来的心思。”</blockquote>
+        <span class="src">11-11 · 日记</span>
+        <div class="act"><button type="button" class="stamp-btn">驳回</button></div>
+        <div class="rebuttal"><b>依据</b>这不是原因，这是结果。14 天后主线才定下来，15 天后又调了一次。</div>
+      </article>
+
+      <article class="excuse">
+        <svg class="stamp" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="54" fill="none" stroke="currentColor" stroke-width="5"/><circle cx="60" cy="60" r="44" fill="none" stroke="currentColor" stroke-width="1.5"/><text x="60" y="32" text-anchor="middle" font-size="9" letter-spacing="1.5" fill="currentColor" font-family="IBM Plex Mono, monospace">M4 观察室</text><text x="60" y="72" text-anchor="middle" font-size="32" font-weight="900" fill="currentColor" font-family="Noto Serif SC, Songti SC, serif">驳回</text><text x="60" y="91" text-anchor="middle" font-size="7.5" letter-spacing=".5" fill="currentColor" font-family="IBM Plex Mono, monospace">2026.12.15</text></svg>
+        <div class="no">借口 06</div>
+        <blockquote>“我确实是一个不擅长同时并行做多件事的人，同一时刻我只能把一件事情做好。”</blockquote>
+        <span class="src">12-05 · 日记</span>
+        <div class="act"><button type="button" class="stamp-btn">驳回</button></div>
+        <div class="rebuttal"><b>依据</b>七天后的 12-12，你跑了 146 场会话，新开 Unity、UE 5.9 和一个 3D 短片。到周日早上，6 个仓库留着半成品。</div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============ 07 总检 ============ -->
+<section class="sec" id="s7">
+  <div class="sec-head">
+    <div class="sec-no">07</div>
+    <div class="sec-dept">总检</div>
+    <h2 class="sec-title">结论与医嘱</h2>
+    <p class="sec-sub">判词卡在最后，可单独截屏。</p>
+  </div>
+  <div class="sec-body">
+    <div class="verdict-wrap">
+      <div class="concl">
+        <p class="dx m-measured">未见器质性问题。有明确的<em>收口障碍</em>，病程 155 天，慢性。</p>
+        <p class="dx m-self">未见明显异常。精力充沛，多线并进，学习能力强。建议保持现状。</p>
+        <p class="m-measured">155 天，11,517 条消息，31 万字。这批样本证明了三件事：你能把模糊的判断变成可验收的标准；你能把别人的源码拆到一比一；你能把控制权交出去。</p>
+        <p class="m-measured">同一批样本也证明了另外三件事：你知道自己的问题，两年后它们原样还在；你同时开六条线，每条都停在八成；你每次踩坑都像第一次，然后把它写进规则。</p>
+        <p class="m-measured">你缺的不是能力，也不是方法，<mark>是结案。</mark></p>
+      </div>
+      <div class="rx">
+        <h4>医嘱 · 按优先级</h4>
+        <ol>
+          <li class="m-measured"><b>先交 12-19 的稿。</b>12-26 开讲；截至今天，仓里没有 Slide，也没有逐字讲稿。</li>
+          <li class="m-measured"><b>每周只留一个开放目标。</b>其余进“不做”清单，不进“待定”。</li>
+          <li class="m-measured"><b>对不上账的计划就删掉。</b>别留着当证据。</li>
+          <li class="m-measured"><b>少说“按推荐”。</b>每周至少一次，自己做决定，并把理由写下来。</li>
+          <li class="m-self">无。继续保持。</li>
+        </ol>
+      </div>
+    </div>
+
+    <div class="card" id="card">
+      <div class="top"><span>2026 年度判词</span><span>No. 0713-1215</span></div>
+      <p class="q">你的标准很清楚，<br>你的<mark>句号很少</mark>。</p>
+      <dl>
+        <dt>诊断</dt><dd>收口障碍（慢性）</dd>
+        <dt>正常</dt><dd><span class="ok">验收标准 · 数字对得上 · 源码级抄作业</span></dd>
+        <dt>异常</dt><dd><span class="bad">知道≠做到 · 不结案 · 判断外包</span></dd>
+        <dt>数据</dt><dd>155 天 · 11,517 条 · 31 万字 · 41.6% 是问句</dd>
+      </dl>
+      <div class="sig"><span>主检　MiniMax M4<br>2026-12-15</span><span>本报告仅对本次样本负责</span></div>
+      <svg class="seal" id="seal" viewBox="0 0 140 140" role="img" aria-label="M4 观察室鉴定专用章">
+        <defs><filter id="rough" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" xChannelSelector="R" yChannelSelector="G"/></filter></defs>
+        <g filter="url(#rough)">
+          <circle cx="70" cy="70" r="64" fill="none" stroke="currentColor" stroke-width="6"/>
+          <circle cx="70" cy="70" r="54" fill="none" stroke="currentColor" stroke-width="1.6"/>
+          <text x="70" y="45" text-anchor="middle" font-size="13.5" font-weight="900" letter-spacing="2" fill="currentColor" font-family="Noto Serif SC, Songti SC, serif">M4 观察室</text>
+          <text x="70" y="75" text-anchor="middle" font-size="24" font-weight="900" letter-spacing="3" fill="currentColor" font-family="Noto Serif SC, Songti SC, serif">鉴定</text>
+          <text x="70" y="95" text-anchor="middle" font-size="13" font-weight="900" letter-spacing="3" fill="currentColor" font-family="Noto Serif SC, Songti SC, serif">专用章</text>
+          <text x="70" y="110" text-anchor="middle" font-size="8" letter-spacing=".5" fill="currentColor" font-family="IBM Plex Mono, monospace">2026.12.15</text>
+        </g>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<footer class="colophon">
+  <h4>方法与口径</h4>
+  <ul>
+    <li><b>样本</b>：三端会话原文（MCode、Claude Code、Codex），2026-07-13 至 12-13；笔记库日记与自述；shijie-hub 三篇周记和一篇月记；记忆库。</li>
+    <li><b>去重</b>：同一分钟、同一文本视为跨端重复，去掉 1,315 条。</li>
+    <li><b>“你自己敲的字”</b>：只统计 300 字以内消息里的汉字，共 312,598 字；粘贴进来的 24 万字不计。</li>
+    <li><b>口头禅次数</b>：按去重后的消息计；“继续”“hi”只算整条消息就是这两个字的。</li>
+    <li><b>局限</b>：12-14、12-15 两天不在样本里；日记只覆盖写下来的部分；“参考区间”是主检凭常识写的。</li>
+    <li><b>性质</b>：评判是 M4 的主观判断。引用的原话和数字都可以核对，不服可以拿证据来驳。</li>
+  </ul>
+  <div class="end"><span>第 1 页 / 共 1 页</span><span>报告编号 M4-2026-0713-1215</span><span>打印时间 2026-12-15</span></div>
+</footer>
+</main>
+</div>
+<script>
+(function () {
+  "use strict";
+  var d = document;
+  d.documentElement.className += " js";
+
+  /* 1. 报告口径：仪器实测 / 本人自述 */
+  var body = d.body;
+  var segs = d.querySelectorAll(".seg button");
+  function setMode(m) {
+    body.classList.toggle("mode-self", m === "self");
+    body.classList.toggle("mode-measured", m !== "self");
+    for (var i = 0; i < segs.length; i++) {
+      segs[i].setAttribute("aria-pressed", segs[i].getAttribute("data-mode") === m ? "true" : "false");
+    }
+  }
+  for (var s = 0; s < segs.length; s++) {
+    segs[s].addEventListener("click", function () { setMode(this.getAttribute("data-mode")); });
+  }
+
+  /* 2. 口头禅采样器 */
+  var rows = Array.prototype.slice.call(d.querySelectorAll(".phr tbody tr"));
+  var box = d.getElementById("sampler");
+  var elPhrase = d.getElementById("smp-phrase"),
+      elCount = d.getElementById("smp-count"),
+      elNote = d.getElementById("smp-note"),
+      elEx = d.getElementById("smp-ex"),
+      elSrc = d.getElementById("smp-src"),
+      elI = d.getElementById("smp-i");
+  var cur = 0;
+  function show(k) {
+    if (!rows.length) return;
+    cur = ((k % rows.length) + rows.length) % rows.length;
+    var r = rows[cur];
+    rows.forEach(function (x) { x.classList.toggle("on", x === r); });
+    elPhrase.textContent = r.getAttribute("data-phrase");
+    elCount.textContent = r.getAttribute("data-count");
+    elNote.textContent = r.getAttribute("data-note");
+    elEx.textContent = r.getAttribute("data-ex");
+    elSrc.textContent = r.getAttribute("data-src");
+    elI.textContent = (cur + 1 < 10 ? "0" : "") + (cur + 1);
+    box.classList.remove("swap");
+    void box.offsetWidth;
+    box.classList.add("swap");
+  }
+  rows.forEach(function (r, k) {
+    r.addEventListener("click", function () { show(k); });
+    r.addEventListener("keydown", function (e) {
+      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); show(k); }
+    });
+  });
+  var btn = d.getElementById("smp-btn");
+  if (btn) btn.addEventListener("click", function () { show(cur + 1); });
+
+  /* 3. 借口驳回章 */
+  var cards = Array.prototype.slice.call(d.querySelectorAll(".excuse"));
+  function stamp(card) {
+    card.classList.remove("stamped");
+    void card.offsetWidth;
+    card.classList.add("stamped");
+    var b = card.querySelector(".stamp-btn");
+    if (b) { b.textContent = "已驳回"; b.setAttribute("aria-pressed", "true"); }
+  }
+  cards.forEach(function (c) {
+    var b = c.querySelector(".stamp-btn");
+    if (b) b.addEventListener("click", function () { stamp(c); });
+  });
+  var all = d.getElementById("stamp-all");
+  if (all) all.addEventListener("click", function () {
+    cards.forEach(function (c, k) { setTimeout(function () { stamp(c); }, k * 110); });
+  });
+
+  /* 4. 判词卡盖章：滚到可见时落下 */
+  var seal = d.getElementById("seal");
+  if (seal) {
+    if ("IntersectionObserver" in window) {
+      var io = new IntersectionObserver(function (es) {
+        es.forEach(function (e) {
+          if (e.isIntersecting) { seal.classList.add("in"); io.disconnect(); }
+        });
+      }, { threshold: 0.35 });
+      io.observe(seal);
+    } else {
+      seal.classList.add("in");
+    }
+  }
+})();
+</script>
+</body>
+</html>
