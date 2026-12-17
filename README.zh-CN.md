@@ -19,6 +19,7 @@
 | [`grape-threejs`](grape-threejs/README.md) | 葡萄 · three.js | 把 Blender 模型导入 three.js 实时渲染，观感对成片校准 | MCode · MiniMax M4，three.js r187、Blender 5.2.1（烘焙）、Playwright、ffmpeg | 2026-12-07 | [PROMPT.md](grape-threejs/PROMPT.md) | [PROCESS.md](grape-threejs/PROCESS.md) · 约 2 小时 | [index.html](grape-threejs/index.html) | [demo.mp4](grape-threejs/docs/demo.mp4) |
 | [`pelican-twenty-styles`](pelican-twenty-styles/README.md) | 白鹈鹕的二十种画法（6 版本合集） | 20 种画风 × 1 只白鹈鹕，全代码生成的 60 秒动画合集 | MCode / DSH · MiniMax M4、DeepSeek-Flash，p5.js 2.4、p5.brush 3.3、Web Audio、Playwright、ffmpeg | 2026-12-13 – 12-14 | [PROMPT.md](pelican-twenty-styles/m4-tihun-demo/PROMPT.md) | [6 次运行](pelican-twenty-styles/README.md) · 25 分钟 – 3 小时 | [6 个版本](pelican-twenty-styles/README.md) | [demo.mp4](pelican-twenty-styles/m4-tihun-demo/docs/demo.mp4) |
 | [`loong-six-worlds`](loong-six-worlds/README.md) | 龙行六界（6 版本合集） | 一条东方龙、一具骨架、六种材质、连续飞行动画合集 | MCode · MiniMax M4、DeepSeek-Flash，Canvas 2D、Web Audio、Playwright、ffmpeg | 2026-12-14 | [PROMPT.md](loong-six-worlds/ds-1214-mm-loong-demo/PROMPT.md) | [6 次运行](loong-six-worlds/README.md) · 30 分钟 – 3 小时 | [6 个版本](loong-six-worlds/README.md) | [demo.mp4](loong-six-worlds/ds-1214-mm-loong-demo/docs/demo.mp4) |
+| [`ds4flash-3d-v1-demo`](ds4flash-3d-v1-demo/README.md) | 夜行地铁 · Beneath the City | 程序化 3D 剖面地铁站立体模型（单 HTML、WebGL2） | MCode · DeepSeek-Flash，three.js r187（内联）、esbuild、Canvas 2D 程序化贴图 | 2026-12-17 | [PROMPT.md](ds4flash-3d-v1-demo/PROMPT.md) | [PROCESS.md](ds4flash-3d-v1-demo/PROCESS.md) · 约 1 小时 | [README](ds4flash-3d-v1-demo/README.md) | [demo.mp4](ds4flash-3d-v1-demo/docs/demo.mp4) |
 
 ## 快速演示
 
@@ -54,6 +55,10 @@ open pelican-twenty-styles/m4-tihun-demo/index.html
 # 龙行六界（全部 6 个版本见 loong-six-worlds/README.md）
 open loong-six-worlds/ds-1214-mm-loong-demo/docs/demo.mp4
 open loong-six-worlds/ds-1214-mm-loong-demo/index.html
+
+# 夜行地铁 Beneath the City：演示视频 / 一条命令本地运行（构建并启动 http://127.0.0.1:4173/）
+open ds4flash-3d-v1-demo/docs/demo.mp4
+(cd ds4flash-3d-v1-demo && ./run.sh)
 ```
 
 ## 约定
@@ -85,3 +90,4 @@ open loong-six-worlds/ds-1214-mm-loong-demo/index.html
 - `grape-threejs/`：`vendor/three/` 是 three.js r187（MIT）；模型、贴图和视图变换 LUT 由该目录下的脚本生成；`assets/grape.blend` 和 `assets/sunset.hdr` 带 Blender 自带的 `sunset.exr`（CC0，来自 Poly Haven）。
 - `pelican-twenty-styles/`：各子目录 `vendor/`（或内联代码）包含 p5.js 2.4.0（LGPL-2.1）与 p5.brush 3.3.2（MIT），许可文件在同目录；画面与配乐全部由各子目录代码生成，没有其他第三方素材。
 - `loong-six-worlds/`：各子目录的画面、纹理和每一个音符都由其代码生成，没有第三方素材。
+- `ds4flash-3d-v1-demo/`：内联打包了 three.js r187（MIT 许可，全文见 `ds4flash-3d-v1-demo/licenses/three.js-MIT.txt`）；所有几何体、贴图、招牌、界面与动画帧均由该目录代码程序化生成。

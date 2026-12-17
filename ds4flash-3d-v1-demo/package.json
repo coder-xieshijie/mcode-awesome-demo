@@ -1,0 +1,18 @@
+{
+  "name": "ds4flash-3d-v1-demo",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Procedural photoreal cutaway subway diorama",
+  "scripts": {
+    "build": "node tools/build.mjs",
+    "start": "node tools/build.mjs && node tools/serve.mjs",
+    "serve": "node tools/serve.mjs"
+  },
+  "dependencies": {
+    "three": "0.187.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.25.12"
+  }
+}

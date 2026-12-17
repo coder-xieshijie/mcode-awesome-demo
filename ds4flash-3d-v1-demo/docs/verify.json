@@ -1,0 +1,514 @@
+{
+  "checks": {
+    "viewports": {
+      "desktop_1440": {
+        "view": [
+          1440,
+          900
+        ],
+        "overflowX": 0,
+        "overflowY": 0,
+        "brandStatusOverlap": false,
+        "loaderHidden": true,
+        "externalRequests": 0,
+        "errors": 0,
+        "warnings": 0
+      },
+      "tablet_768": {
+        "view": [
+          768,
+          1024
+        ],
+        "overflowX": 0,
+        "overflowY": 0,
+        "brandStatusOverlap": false,
+        "loaderHidden": true,
+        "externalRequests": 0,
+        "errors": 0,
+        "warnings": 0
+      },
+      "mobile_390": {
+        "view": [
+          390,
+          844
+        ],
+        "overflowX": 0,
+        "overflowY": 0,
+        "brandStatusOverlap": false,
+        "loaderHidden": true,
+        "externalRequests": 0,
+        "errors": 0,
+        "warnings": 0
+      },
+      "mobile_360": {
+        "view": [
+          360,
+          740
+        ],
+        "overflowX": 0,
+        "overflowY": 0,
+        "brandStatusOverlap": false,
+        "loaderHidden": true,
+        "externalRequests": 0,
+        "errors": 0,
+        "warnings": 0
+      }
+    },
+    "externalResourcesInHTML": 0,
+    "timeline": {
+      "2": {
+        "hero": "arriving",
+        "heroX": 4.87,
+        "door": 0,
+        "l2": "hidden",
+        "l2z": -4.8,
+        "veh": 4,
+        "people": 81,
+        "walking": 24,
+        "gates": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      "10": {
+        "hero": "open",
+        "heroX": 4,
+        "door": 1,
+        "l2": "open",
+        "l2z": 5.5,
+        "veh": 14,
+        "people": 84,
+        "walking": 39,
+        "gates": [
+          0.24,
+          0.15,
+          0.28,
+          0.85
+        ]
+      },
+      "12": {
+        "hero": "open",
+        "heroX": 4,
+        "door": 1,
+        "l2": "open",
+        "l2z": 5.5,
+        "veh": 16,
+        "people": 81,
+        "walking": 39,
+        "gates": [
+          0.2,
+          0.13,
+          0.24,
+          0.72
+        ]
+      },
+      "17": {
+        "hero": "departing",
+        "heroX": 6.03,
+        "door": 0,
+        "l2": "departing",
+        "l2z": 5.4,
+        "veh": 23,
+        "people": 90,
+        "walking": 34,
+        "gates": [
+          0.1,
+          0.07,
+          0.12,
+          0.38
+        ]
+      },
+      "25": {
+        "hero": "arriving",
+        "heroX": 8.4,
+        "door": 0,
+        "l2": "hidden",
+        "l2z": -4.8,
+        "veh": 21,
+        "people": 81,
+        "walking": 21,
+        "gates": [
+          0.08,
+          0.05,
+          0.09,
+          0.55
+        ]
+      },
+      "30": {
+        "hero": "open",
+        "heroX": 4,
+        "door": 1,
+        "l2": "arriving",
+        "l2z": 0.8,
+        "veh": 11,
+        "people": 86,
+        "walking": 30,
+        "gates": [
+          0.21,
+          0.19,
+          0.23,
+          0.62
+        ]
+      },
+      "36": {
+        "hero": "open",
+        "heroX": 4,
+        "door": 1,
+        "l2": "open",
+        "l2z": 5.5,
+        "veh": 7,
+        "people": 82,
+        "walking": 34,
+        "gates": [
+          0.18,
+          0.16,
+          0.19,
+          0.52
+        ]
+      },
+      "41": {
+        "hero": "departing",
+        "heroX": 6.03,
+        "door": 0,
+        "l2": "departing",
+        "l2z": 5.4,
+        "veh": 7,
+        "people": 90,
+        "walking": 44,
+        "gates": [
+          0.15,
+          0.14,
+          0.16,
+          0.45
+        ]
+      },
+      "0.6": {
+        "hero": "arriving",
+        "heroX": 11.26,
+        "door": 0,
+        "l2": "hidden",
+        "l2z": -4.8,
+        "veh": 1,
+        "people": 83,
+        "walking": 25,
+        "gates": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      "3.4": {
+        "hero": "arriving",
+        "heroX": 4.01,
+        "door": 0,
+        "l2": "hidden",
+        "l2z": -4.8,
+        "veh": 5,
+        "people": 81,
+        "walking": 25,
+        "gates": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      "4.3": {
+        "hero": "open",
+        "heroX": 4,
+        "door": 0.12,
+        "l2": "hidden",
+        "l2z": -4.8,
+        "veh": 6,
+        "people": 81,
+        "walking": 26,
+        "gates": [
+          0.15,
+          0,
+          0,
+          1
+        ]
+      },
+      "5.5": {
+        "hero": "open",
+        "heroX": 4,
+        "door": 1,
+        "l2": "arriving",
+        "l2z": -1.6,
+        "veh": 7,
+        "people": 84,
+        "walking": 29,
+        "gates": [
+          0.28,
+          0,
+          0.15,
+          1
+        ]
+      },
+      "13.3": {
+        "hero": "open",
+        "heroX": 4,
+        "door": 1,
+        "l2": "open",
+        "l2z": 5.5,
+        "veh": 18,
+        "people": 84,
+        "walking": 39,
+        "gates": [
+          0.17,
+          0.11,
+          0.2,
+          0.61
+        ]
+      },
+      "13.9": {
+        "hero": "closing",
+        "heroX": 4,
+        "door": 0.1,
+        "l2": "open",
+        "l2z": 5.5,
+        "veh": 19,
+        "people": 85,
+        "walking": 38,
+        "gates": [
+          0.14,
+          0.09,
+          0.17,
+          0.52
+        ]
+      },
+      "14.3": {
+        "hero": "closed",
+        "heroX": 4,
+        "door": 0,
+        "l2": "open",
+        "l2z": 5.5,
+        "veh": 19,
+        "people": 86,
+        "walking": 32,
+        "gates": [
+          0.12,
+          0.08,
+          0.14,
+          0.44
+        ]
+      },
+      "22.5": {
+        "hero": "waiting",
+        "heroX": 17.9,
+        "door": 0,
+        "l2": "hidden",
+        "l2z": -4.8,
+        "veh": 24,
+        "people": 85,
+        "walking": 25,
+        "gates": [
+          0.09,
+          0.06,
+          0.1,
+          0.47
+        ]
+      },
+      "46.5": {
+        "hero": "waiting",
+        "heroX": 17.9,
+        "door": 0,
+        "l2": "hidden",
+        "l2z": -4.8,
+        "veh": 2,
+        "people": 84,
+        "walking": 42,
+        "gates": [
+          0.13,
+          0.12,
+          0.14,
+          0.53
+        ]
+      }
+    },
+    "loop": {
+      "agents": 93,
+      "visA": 83,
+      "visB": 83,
+      "visibleMismatch": 0,
+      "peopleMaxPosDiff": 0,
+      "heroDx": 0,
+      "heroDoorDiff": 0,
+      "l2Dz": 0,
+      "trafficVis1": 0,
+      "trafficVis2": 0,
+      "trafficDiff": 0
+    },
+    "trafficSeries": [
+      0,
+      2,
+      4,
+      4,
+      6,
+      7,
+      8,
+      9,
+      10,
+      12,
+      14,
+      14,
+      16,
+      18,
+      19,
+      21,
+      22,
+      23,
+      25,
+      26,
+      27,
+      27,
+      23,
+      24,
+      23,
+      21,
+      20,
+      17,
+      15,
+      13,
+      11,
+      9,
+      7,
+      7,
+      7,
+      7,
+      7,
+      7,
+      7,
+      7,
+      7,
+      7,
+      7,
+      7,
+      7,
+      4,
+      2,
+      2
+    ],
+    "trafficMeta": {
+      "total": 36,
+      "accepted": [
+        10,
+        8,
+        10,
+        8
+      ],
+      "lanes": [
+        [
+          0.2,
+          3.1,
+          6.2,
+          8.7,
+          11.93,
+          14.75,
+          17.5,
+          20.68,
+          23.73,
+          25.99
+        ],
+        [
+          0.72,
+          4.7,
+          7.29,
+          9.85,
+          12.91,
+          15.46,
+          18.89,
+          22.09
+        ],
+        [
+          1.24,
+          3.89,
+          6.94,
+          9.37,
+          12.21,
+          14.71,
+          17.61,
+          20.32,
+          23.77,
+          26.94
+        ],
+        [
+          1.76,
+          5.65,
+          8.66,
+          11.2,
+          13.42,
+          16.2,
+          19.09,
+          23.27
+        ]
+      ]
+    },
+    "gateActiveSeconds": 29,
+    "meta": {
+      "meshes": 3247,
+      "instanced": 10,
+      "lights": {
+        "total": 24,
+        "point": 16
+      },
+      "dpr": 1,
+      "htmlKB": 760
+    },
+    "trafficCoverage": {
+      "samples": 48,
+      "min": 0,
+      "max": 27,
+      "zeroSamplesMiddle": 0,
+      "activeAt": {
+        "2": 4,
+        "8": 10,
+        "14": 19,
+        "20": 27,
+        "26": 20,
+        "32": 7,
+        "38": 7,
+        "44": 7,
+        "47": 2
+      }
+    },
+    "pixelSanity": {
+      "meanLuma": 37.8,
+      "std": 34.8,
+      "uniqueColors160": 7228
+    },
+    "interactionDesktop": {
+      "thetaDrag": -1.456,
+      "phiDrag": 0.294,
+      "inertiaDelta": 0.0,
+      "autoBlendAfter6_4s": 0.97,
+      "autoThetaDelta": 0.097,
+      "hint": {
+        "text": "Auto-orbit active",
+        "idle": true,
+        "phase": "TRAIN 07 · DOORS OPEN",
+        "loop": "LOOP 09.3 / 48.0"
+      },
+      "wheelRadius": [
+        82,
+        91.6
+      ],
+      "fpsHeadless": 60.1,
+      "clockDelta": 1.12
+    },
+    "interactionTouch": {
+      "thetaDrag": -0.666,
+      "phiDrag": 0.168,
+      "pinchRadius": [
+        82,
+        42
+      ]
+    }
+  },
+  "errors": [],
+  "warnings": [],
+  "ok": true
+}
