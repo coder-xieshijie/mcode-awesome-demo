@@ -4,9 +4,9 @@
 
 用 AI Coding Agent 制作的公开 Awesome Demo 作品集，不限制必须是 MiniMax 的模型，也不限制必须是 MiniMax Code（MCode）客户端。每个子目录是一个独立案例，留下四样东西：给模型的 prompt、执行过程（所用客户端、模型与关键阶段）、可运行产物、演示视频，用于现场演示、录屏和回看。同一题跨模型、跨客户端或多轮对比归档在同一个主题目录下。
 
-| [余烬防线](pixel-game-demo/README.md) | [火把地牢](torchlight-depths/README.md) | [小王子](little-prince/README.md) | [葡萄建模](grape-blender/README.md) | [葡萄 · three.js](grape-threejs/README.md) | [白鹈鹕 · 二十种画法](pelican-twenty-styles/README.md) | [龙行六界](loong-six-worlds/README.md) |
-|---|---|---|---|---|---|---|
-| ![余烬防线](pixel-game-demo/docs/preview.gif) | ![火把地牢](torchlight-depths/docs/preview.gif) | ![小王子](little-prince/docs/preview.gif) | ![葡萄建模](grape-blender/docs/preview.gif) | ![葡萄 · three.js](grape-threejs/docs/preview.gif) | ![白鹈鹕 · 二十种画法](pelican-twenty-styles/m4-tihun-demo/docs/preview.gif) | ![龙行六界](loong-six-worlds/ds-1214-mm-loong-demo/docs/preview.gif) |
+| [余烬防线](pixel-game-demo/README.md) | [火把地牢](torchlight-depths/README.md) | [小王子](little-prince/README.md) | [葡萄建模](grape-blender/README.md) | [葡萄 · three.js](grape-threejs/README.md) | [白鹈鹕 · 二十种画法](pelican-twenty-styles/README.md) | [龙行六界](loong-six-worlds/README.md) | [古罗马石拱 · Physika](physika-roman-arch/README.md) |
+|---|---|---|---|---|---|---|---|
+| ![余烬防线](pixel-game-demo/docs/preview.gif) | ![火把地牢](torchlight-depths/docs/preview.gif) | ![小王子](little-prince/docs/preview.gif) | ![葡萄建模](grape-blender/docs/preview.gif) | ![葡萄 · three.js](grape-threejs/docs/preview.gif) | ![白鹈鹕 · 二十种画法](pelican-twenty-styles/m4-tihun-demo/docs/preview.gif) | ![龙行六界](loong-six-worlds/ds-1214-mm-loong-demo/docs/preview.gif) | ![古罗马石拱 · Physika](physika-roman-arch/docs/preview.gif) |
 
 ## 索引
 
@@ -16,10 +16,11 @@
 | [`torchlight-depths`](torchlight-depths/README.md) | 火把地牢 TORCHLIGHT DEPTHS | 自动游玩的 3D 等距地牢探索（单 HTML） | MCode · MiniMax M4，three.js r187（内联）、Web Audio | 2026-12-02 | [PROMPT.md](torchlight-depths/PROMPT.md)（原题：Loktar） | [PROCESS.md](torchlight-depths/PROCESS.md) · 约 3 小时 | [index.html](torchlight-depths/index.html) · [线上版](https://itb5cu1qdcmzt.space.mcode.cn/) | [demo.mp4](torchlight-depths/docs/demo.mp4) |
 | [`little-prince`](little-prince/README.md) | 小王子 The Little Prince, scene by scene | 孔版印刷风格交互插画（单 HTML） | MCode · MiniMax M4，Canvas 2D（零依赖） | 2026-12-02 | [PROMPT.md](little-prince/PROMPT.md) · [refs](little-prince/refs/) | [PROCESS.md](little-prince/PROCESS.md) · 约 3 小时 | [index.html](little-prince/index.html) · [线上版](https://q9fu4jdzqb9oc.space.mcode.cn/) | [demo.mp4](little-prince/docs/demo.mp4) |
 | [`grape-blender`](grape-blender/README.md) | 葡萄建模 | 按 B 站教程用 Blender 建模 | MCode · MiniMax M4，Blender 5.2.1（bpy）、ffmpeg、Pillow | 2026-12-06 | [PROMPT.md](grape-blender/PROMPT.md) | [PROCESS.md](grape-blender/PROCESS.md) · 约 2.5 小时 | [README](grape-blender/README.md) · [grape.blend](grape-blender/grape.blend) | [demo.mp4](grape-blender/docs/demo.mp4) |
-| [`grape-threejs`](grape-threejs/README.md) | 葡萄 · three.js | 把 Blender 模型导入 three.js 实时渲染，观感对成片校准 | MCode · MiniMax M4，three.js r187、Blender 5.2.1（烘焙）、Playwright、ffmpeg | 2026-12-07 | [PROMPT.md](grape-threejs/PROMPT.md) | [PROCESS.md](grape-threejs/PROCESS.md) · 约 2 小时 | [index.html](grape-threejs/index.html) | [demo.mp4](grape-threejs/docs/demo.mp4) |
+| [`grape-threejs`](grape-threejs/README.md) | 葡萄 · three.js | 把 Blender 模型导入 three.js 实时渲染，观感对成片校准（单 HTML） | MCode · MiniMax M4、gemini-4-carbon，three.js r187（内联）、Blender 5.2.1（烘焙）、Playwright、ffmpeg | 2026-12-07 | [PROMPT.md](grape-threejs/PROMPT.md) | [PROCESS.md](grape-threejs/PROCESS.md) · 约 2.5 小时 | [index.html](grape-threejs/index.html) | [demo.mp4](grape-threejs/docs/demo.mp4) |
 | [`pelican-twenty-styles`](pelican-twenty-styles/README.md) | 白鹈鹕的二十种画法（6 版本合集） | 20 种画风 × 1 只白鹈鹕，全代码生成的 60 秒动画合集 | MCode / DSH · MiniMax M4、DeepSeek-Flash，p5.js 2.4、p5.brush 3.3、Web Audio、Playwright、ffmpeg | 2026-12-13 – 12-14 | [PROMPT.md](pelican-twenty-styles/m4-tihun-demo/PROMPT.md) | [6 次运行](pelican-twenty-styles/README.md) · 25 分钟 – 3 小时 | [6 个版本](pelican-twenty-styles/README.md) | [demo.mp4](pelican-twenty-styles/m4-tihun-demo/docs/demo.mp4) |
 | [`loong-six-worlds`](loong-six-worlds/README.md) | 龙行六界（6 版本合集） | 一条东方龙、一具骨架、六种材质、连续飞行动画合集 | MCode · MiniMax M4、DeepSeek-Flash，Canvas 2D、Web Audio、Playwright、ffmpeg | 2026-12-14 | [PROMPT.md](loong-six-worlds/ds-1214-mm-loong-demo/PROMPT.md) | [6 次运行](loong-six-worlds/README.md) · 30 分钟 – 3 小时 | [6 个版本](loong-six-worlds/README.md) | [demo.mp4](loong-six-worlds/ds-1214-mm-loong-demo/docs/demo.mp4) |
 | [`ds4flash-3d-v1-demo`](ds4flash-3d-v1-demo/README.md) | 夜行地铁 · Beneath the City | 程序化 3D 剖面地铁站立体模型（单 HTML、WebGL2） | MCode · DeepSeek-Flash，three.js r187（内联）、esbuild、Canvas 2D 程序化贴图 | 2026-12-17 | [PROMPT.md](ds4flash-3d-v1-demo/PROMPT.md) | [PROCESS.md](ds4flash-3d-v1-demo/PROCESS.md) · 约 1 小时 | [README](ds4flash-3d-v1-demo/README.md) | [demo.mp4](ds4flash-3d-v1-demo/docs/demo.mp4) |
+| [`physika-roman-arch`](physika-roman-arch/README.md) | 古罗马石拱敲碎拱顶石 · Blender vs Physika | 3,254 块砌石双层渡槽物理与破坏同源 A/B 对比 | MCode · gemini-4-carbon，Blender 5.2.1（bpy、Cycles Metal）、Physika 0.2.1（Jolt）、ffmpeg、Pillow | 2026-12-17 | [PROMPT.md](physika-roman-arch/PROMPT.md) | [PROCESS.md](physika-roman-arch/PROCESS.md) · 约 1.5 小时 | [README](physika-roman-arch/README.md) | [demo.mp4](physika-roman-arch/docs/demo.mp4) |
 
 ## 快速演示
 
@@ -43,10 +44,9 @@ open little-prince/index.html
 open grape-blender/docs/demo.mp4
 open grape-blender/grape.blend
 
-# 葡萄 · three.js：演示视频 / 本地服务（ES 模块要走 http，服务另开一个终端跑）
+# 葡萄 · three.js：演示视频 / 浏览器直接打开
 open grape-threejs/docs/demo.mp4
-(cd grape-threejs && python3 -m http.server 8765 --bind 127.0.0.1)
-open http://127.0.0.1:8765/
+open grape-threejs/index.html
 
 # 白鹈鹕的二十种画法（全部 6 个版本见 pelican-twenty-styles/README.md）
 open pelican-twenty-styles/m4-tihun-demo/docs/demo.mp4
@@ -59,6 +59,10 @@ open loong-six-worlds/ds-1214-mm-loong-demo/index.html
 # 夜行地铁 Beneath the City：演示视频 / 一条命令本地运行（构建并启动 http://127.0.0.1:4173/）
 open ds4flash-3d-v1-demo/docs/demo.mp4
 (cd ds4flash-3d-v1-demo && ./run.sh)
+
+# 古罗马石拱敲碎拱顶石（原生 Blender Bullet vs Physika）：对比视频 / 对比海报
+open physika-roman-arch/docs/demo.mp4
+open physika-roman-arch/docs/comparison.png
 ```
 
 ## 约定
@@ -91,3 +95,4 @@ open ds4flash-3d-v1-demo/docs/demo.mp4
 - `pelican-twenty-styles/`：各子目录 `vendor/`（或内联代码）包含 p5.js 2.4.0（LGPL-2.1）与 p5.brush 3.3.2（MIT），许可文件在同目录；画面与配乐全部由各子目录代码生成，没有其他第三方素材。
 - `loong-six-worlds/`：各子目录的画面、纹理和每一个音符都由其代码生成，没有第三方素材。
 - `ds4flash-3d-v1-demo/`：内联打包了 three.js r187（MIT 许可，全文见 `ds4flash-3d-v1-demo/licenses/three.js-MIT.txt`）；所有几何体、贴图、招牌、界面与动画帧均由该目录代码程序化生成。
+- `physika-roman-arch/`：石拱渡槽几何体、程序化材质、机位与碰撞音效均由该目录脚本生成；渲染时直接调用本机 Blender 5.2 自带的 `sunrise.exr` 环境光（CC0，来自 Poly Haven），未在仓库内打包第三方二进制资产。

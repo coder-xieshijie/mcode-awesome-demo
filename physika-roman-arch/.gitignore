@@ -1,0 +1,9 @@
+build/
+renders/
+frames/
+stills/
+*.baked.blend
+*.blend1
+physika_debris_*/
+physika_dust_*/
+probe_physics.py

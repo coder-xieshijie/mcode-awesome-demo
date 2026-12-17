@@ -1,0 +1,53 @@
+{
+  "engine": "blender",
+  "dynamic_bodies": 3254,
+  "breakable_joints": 9231,
+  "frame_start": 1,
+  "frame_end": 132,
+  "fps": 24,
+  "impact_frame": 28,
+  "bake_seconds": 38.059,
+  "engine_seconds": null,
+  "timings": null,
+  "breaks": null,
+  "pre_impact_f24": {
+    "frame": 24,
+    "sagged_10cm": 2234,
+    "dropped_50cm": 843,
+    "dropped_1m": 0,
+    "center_dropped_50cm": 738,
+    "outer_dropped_50cm": 105,
+    "phased_through_floor": 0,
+    "max_drop_m": 0.9971
+  },
+  "impact_after_f45": {
+    "frame": 45,
+    "sagged_10cm": 2115,
+    "dropped_50cm": 800,
+    "dropped_1m": 3,
+    "center_dropped_50cm": 736,
+    "outer_dropped_50cm": 64,
+    "phased_through_floor": 0,
+    "max_drop_m": 7.4968
+  },
+  "cascade_f85": {
+    "frame": 85,
+    "sagged_10cm": 2099,
+    "dropped_50cm": 797,
+    "dropped_1m": 4,
+    "center_dropped_50cm": 737,
+    "outer_dropped_50cm": 60,
+    "phased_through_floor": 0,
+    "max_drop_m": 8.6909
+  },
+  "final_f132": {
+    "frame": 132,
+    "sagged_10cm": 2184,
+    "dropped_50cm": 832,
+    "dropped_1m": 30,
+    "center_dropped_50cm": 738,
+    "outer_dropped_50cm": 94,
+    "phased_through_floor": 0,
+    "max_drop_m": 8.7124
+  }
+}
