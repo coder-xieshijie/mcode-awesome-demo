@@ -4,9 +4,9 @@
 
 A curated showcase of awesome demos built with AI coding agents—not limited to MiniMax models or to MiniMax Code (MCode). Each subdirectory is a self-contained case study that records four artifacts: the original prompt, execution process (client, model, and workflow), runnable deliverable, and demo video—designed for live demos, screen recordings, and side-by-side review. Multi-run, multi-model, and multi-client comparisons on the same prompt are grouped under a single theme directory.
 
-| [Emberline](pixel-game-demo/README.md) | [TORCHLIGHT DEPTHS](torchlight-depths/README.md) | [The Little Prince, scene by scene](little-prince/README.md) | [Grape Bunch](grape-blender/README.md) | [Grape Bunch · three.js](grape-threejs/README.md) | [Pelican · Twenty Styles](pelican-twenty-styles/README.md) | [Loong: Six Worlds](loong-six-worlds/README.md) | [Roman Arch · Physika](physika-roman-arch/README.md) |
-|---|---|---|---|---|---|---|---|
-| ![Emberline](pixel-game-demo/docs/preview.gif) | ![TORCHLIGHT DEPTHS](torchlight-depths/docs/preview.gif) | ![The Little Prince, scene by scene](little-prince/docs/preview.gif) | ![Grape Bunch](grape-blender/docs/preview.gif) | ![Grape Bunch · three.js](grape-threejs/docs/preview.gif) | ![Pelican · Twenty Styles](pelican-twenty-styles/m4-tihun-demo/docs/preview.gif) | ![Loong: Six Worlds](loong-six-worlds/ds-1214-mm-loong-demo/docs/preview.gif) | ![Roman Arch · Physika](physika-roman-arch/docs/preview.gif) |
+| [Emberline](pixel-game-demo/README.md) | [TORCHLIGHT DEPTHS](torchlight-depths/README.md) | [The Little Prince, scene by scene](little-prince/README.md) | [Grape Bunch](grape-blender/README.md) | [Grape Bunch · three.js](grape-threejs/README.md) | [Pelican · Twenty Styles](pelican-twenty-styles/README.md) | [Loong: Six Worlds](loong-six-worlds/README.md) | [Roman Arch · Physika](physika-roman-arch/README.md) | [Energy Cube City](energy-cube-city/README.md) |
+|---|---|---|---|---|---|---|---|---|
+| ![Emberline](pixel-game-demo/docs/preview.gif) | ![TORCHLIGHT DEPTHS](torchlight-depths/docs/preview.gif) | ![The Little Prince, scene by scene](little-prince/docs/preview.gif) | ![Grape Bunch](grape-blender/docs/preview.gif) | ![Grape Bunch · three.js](grape-threejs/docs/preview.gif) | ![Pelican · Twenty Styles](pelican-twenty-styles/m4-tihun-demo/docs/preview.gif) | ![Loong: Six Worlds](loong-six-worlds/ds-1214-mm-loong-demo/docs/preview.gif) | ![Roman Arch · Physika](physika-roman-arch/docs/preview.gif) | ![Energy Cube City](energy-cube-city/docs/preview.gif) |
 
 ## Demos
 
@@ -21,6 +21,7 @@ A curated showcase of awesome demos built with AI coding agents—not limited to
 | [`loong-six-worlds`](loong-six-worlds/README.md) | Loong: Six Worlds (6 versions) | One Eastern Dragon, Six Mediums, One Continuous Flight Archive | MCode · MiniMax M4, DeepSeek-Flash; Canvas 2D, Web Audio, Playwright, ffmpeg | 2026-12-14 | [PROMPT.md](loong-six-worlds/ds-1214-mm-loong-demo/PROMPT.md) | [6 runs](loong-six-worlds/README.md) · 30 min – 3 h | [6 versions](loong-six-worlds/README.md) | [demo.mp4](loong-six-worlds/ds-1214-mm-loong-demo/docs/demo.mp4) |
 | [`ds4flash-3d-v1-demo`](ds4flash-3d-v1-demo/README.md) | Beneath the City | Procedural 3D Cutaway Subway Diorama (Single HTML, WebGL2) | MCode · DeepSeek-Flash; three.js r187 (inlined), esbuild, Canvas 2D procedural textures | 2026-12-17 | [PROMPT.md](ds4flash-3d-v1-demo/PROMPT.md) | [PROCESS.md](ds4flash-3d-v1-demo/PROCESS.md) · ~1 h | [README](ds4flash-3d-v1-demo/README.md) | [demo.mp4](ds4flash-3d-v1-demo/docs/demo.mp4) |
 | [`physika-roman-arch`](physika-roman-arch/README.md) | Roman Arch Keystone · Blender vs Physika | 3,254-Stone Roman Aqueduct A/B Physics & Destruction Benchmark | MCode · gemini-4-carbon; Blender 5.2.1 (bpy, Cycles Metal), Physika 0.2.1 (Jolt), ffmpeg, Pillow | 2026-12-17 | [PROMPT.md](physika-roman-arch/PROMPT.md) | [PROCESS.md](physika-roman-arch/PROCESS.md) · ~1.5 h | [README](physika-roman-arch/README.md) | [demo.mp4](physika-roman-arch/docs/demo.mp4) |
+| [`energy-cube-city`](energy-cube-city/README.md) | Energy Cube City | Blender Replica of a 1 h 51 min Tutorial (Geometry Nodes, Plasma Cube, Volume Fog, Compositing) | MCode · DeepSeek-Flash; Blender 5.2.1 (bpy, Cycles), yt-dlp, mlx_whisper, ffmpeg, Pillow | 2026-12-17 | [PROMPT.md](energy-cube-city/PROMPT.md) | [PROCESS.md](energy-cube-city/PROCESS.md) · ~1 h | [README](energy-cube-city/README.md) · [energy_cube_city.blend](energy-cube-city/energy_cube_city.blend) | [demo.mp4](energy-cube-city/docs/demo.mp4) |
 
 ## Quick Start
 
@@ -63,6 +64,9 @@ open ds4flash-3d-v1-demo/docs/demo.mp4
 # Roman Arch Keystone (Blender Bullet vs Physika): demo video / comparison poster
 open physika-roman-arch/docs/demo.mp4
 open physika-roman-arch/docs/comparison.png
+# Energy Cube City: demo video / open the Blender project
+open energy-cube-city/docs/demo.mp4
+open energy-cube-city/energy_cube_city.blend
 ```
 
 ## Conventions
@@ -96,3 +100,4 @@ Code and documentation in this repository are released under the [MIT License](L
 - `loong-six-worlds/`: every frame, texture and note in each version is generated by the code in its subdirectory; there is no third-party material.
 - `ds4flash-3d-v1-demo/`: three.js r187 is bundled inline under the MIT license (see `ds4flash-3d-v1-demo/licenses/three.js-MIT.txt`); every geometry, texture, sign, UI and animation frame is generated procedurally by the code in that directory.
 - `physika-roman-arch/`: all aqueduct geometry, procedural shaders, camera scripts and synthesized impact audio are generated by the scripts in that directory; rendering uses Blender 5.2's bundled `sunrise.exr` studio light (CC0, from Poly Haven) at runtime without bundling third-party binary assets.
+- `energy-cube-city/`: every geometry, material, stand-in model, animation and frame is generated by the code in that directory; the tutorial video and the author's asset pack are not bundled.
