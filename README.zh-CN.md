@@ -20,6 +20,7 @@
 | [`pelican-twenty-styles`](pelican-twenty-styles/README.md) | 白鹈鹕的二十种画法（6 版本合集） | 20 种画风 × 1 只白鹈鹕，全代码生成的 60 秒动画合集 | MCode / DSH · MiniMax M4、DeepSeek-Flash，p5.js 2.4、p5.brush 3.3、Web Audio、Playwright、ffmpeg | 2026-12-13 – 12-14 | [PROMPT.md](pelican-twenty-styles/m4-tihun-demo/PROMPT.md) | [6 次运行](pelican-twenty-styles/README.md) · 25 分钟 – 3 小时 | [6 个版本](pelican-twenty-styles/README.md) | [demo.mp4](pelican-twenty-styles/m4-tihun-demo/docs/demo.mp4) |
 | [`loong-six-worlds`](loong-six-worlds/README.md) | 龙行六界（6 版本合集） | 一条东方龙、一具骨架、六种材质、连续飞行动画合集 | MCode · MiniMax M4、DeepSeek-Flash，Canvas 2D、Web Audio、Playwright、ffmpeg | 2026-12-14 | [PROMPT.md](loong-six-worlds/ds-1214-mm-loong-demo/PROMPT.md) | [6 次运行](loong-six-worlds/README.md) · 30 分钟 – 3 小时 | [6 个版本](loong-six-worlds/README.md) | [demo.mp4](loong-six-worlds/ds-1214-mm-loong-demo/docs/demo.mp4) |
 | [`ds4flash-3d-v1-demo`](ds4flash-3d-v1-demo/README.md) | 夜行地铁 · Beneath the City | 程序化 3D 剖面地铁站立体模型（单 HTML、WebGL2） | MCode · DeepSeek-Flash，three.js r187（内联）、esbuild、Canvas 2D 程序化贴图 | 2026-12-17 | [PROMPT.md](ds4flash-3d-v1-demo/PROMPT.md) | [PROCESS.md](ds4flash-3d-v1-demo/PROCESS.md) · 约 1 小时 | [README](ds4flash-3d-v1-demo/README.md) | [demo.mp4](ds4flash-3d-v1-demo/docs/demo.mp4) |
+| [`ds4flash-dsh-3d-v1-demo`](ds4flash-dsh-3d-v1-demo/README.md) | 午夜地铁 · Midnight Line | 程序化 3D 剖面地铁站立体模型（单 HTML、WebGL2） | DSH · DeepSeek-Flash，three.js r187（内联）、esbuild、Canvas 2D 程序化贴图 | 2026-12-18 | [PROMPT.md](ds4flash-dsh-3d-v1-demo/PROMPT.md) | [PROCESS.md](ds4flash-dsh-3d-v1-demo/PROCESS.md) · 约 50 分钟 | [README](ds4flash-dsh-3d-v1-demo/README.md) | [demo.mp4](ds4flash-dsh-3d-v1-demo/docs/demo.mp4) |
 | [`physika-roman-arch`](physika-roman-arch/README.md) | 古罗马石拱敲碎拱顶石 · Blender vs Physika | 3,254 块砌石双层渡槽物理与破坏同源 A/B 对比 | MCode · gemini-4-carbon，Blender 5.2.1（bpy、Cycles Metal）、Physika 0.2.1（Jolt）、ffmpeg、Pillow | 2026-12-17 | [PROMPT.md](physika-roman-arch/PROMPT.md) | [PROCESS.md](physika-roman-arch/PROCESS.md) · 约 1.5 小时 | [README](physika-roman-arch/README.md) | [demo.mp4](physika-roman-arch/docs/demo.mp4) |
 | [`energy-cube-city`](energy-cube-city/README.md) | 方块能源都市 Energy Cube City | 按 B 站 1 小时 51 分教程用 Blender 全流程复刻的赛博方块能源都市（几何节点楼群、方块领域等离子体、体积雾、打光与后期合成） | MCode · DeepSeek-Flash，Blender 5.2.1（bpy、Cycles）、yt-dlp、mlx_whisper、ffmpeg、Pillow | 2026-12-17 | [PROMPT.md](energy-cube-city/PROMPT.md) | [PROCESS.md](energy-cube-city/PROCESS.md) · 约 1 小时 | [README](energy-cube-city/README.md) · [energy_cube_city.blend](energy-cube-city/energy_cube_city.blend) | [demo.mp4](energy-cube-city/docs/demo.mp4) |
 
@@ -61,6 +62,10 @@ open loong-six-worlds/ds-1214-mm-loong-demo/index.html
 open ds4flash-3d-v1-demo/docs/demo.mp4
 (cd ds4flash-3d-v1-demo && ./run.sh)
 
+# 午夜地铁 Midnight Line：演示视频 / 一条命令本地运行（构建并启动 http://127.0.0.1:4174/）
+open ds4flash-dsh-3d-v1-demo/docs/demo.mp4
+(cd ds4flash-dsh-3d-v1-demo && ./run.sh)
+
 # 古罗马石拱敲碎拱顶石（原生 Blender Bullet vs Physika）：对比视频 / 对比海报
 open physika-roman-arch/docs/demo.mp4
 open physika-roman-arch/docs/comparison.png
@@ -99,5 +104,6 @@ open energy-cube-city/energy_cube_city.blend
 - `pelican-twenty-styles/`：各子目录 `vendor/`（或内联代码）包含 p5.js 2.4.0（LGPL-2.1）与 p5.brush 3.3.2（MIT），许可文件在同目录；画面与配乐全部由各子目录代码生成，没有其他第三方素材。
 - `loong-six-worlds/`：各子目录的画面、纹理和每一个音符都由其代码生成，没有第三方素材。
 - `ds4flash-3d-v1-demo/`：内联打包了 three.js r187（MIT 许可，全文见 `ds4flash-3d-v1-demo/licenses/three.js-MIT.txt`）；所有几何体、贴图、招牌、界面与动画帧均由该目录代码程序化生成。
+- `ds4flash-dsh-3d-v1-demo/`：内联打包了 three.js r187（MIT 许可，全文见 `ds4flash-dsh-3d-v1-demo/licenses/three.js-MIT.txt`）；所有几何体、贴图、招牌、界面与动画帧均由该目录代码程序化生成。
 - `physika-roman-arch/`：石拱渡槽几何体、程序化材质、机位与碰撞音效均由该目录脚本生成；渲染时直接调用本机 Blender 5.2 自带的 `sunrise.exr` 环境光（CC0，来自 Poly Haven），未在仓库内打包第三方二进制资产。
 - `energy-cube-city/`：所有几何体、材质、替身模型、动画与画面均由该目录代码生成；教程视频与 UP 素材包没有入库。

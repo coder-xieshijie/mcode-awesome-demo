@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#04070d">
+<link rel="icon" href="data:,">
+<meta name="description" content="Midnight Line — an interactive, fully procedural 3D cutaway diorama of a city block and the subway station beneath it.">
+<title>Midnight Line · 午夜地铁剖面立体模型</title>
+<style>/*__CSS__*/</style>
+</head>
+<body>
+<canvas id="scene" aria-label="Interactive 3D cutaway diorama of a night city block above a multi-level subway station"></canvas>
+
+<div id="hud" class="hud">
+  <header class="hud-top">
+    <div class="brand">
+      <span class="mark" aria-hidden="true">M</span>
+      <div class="brand-text">
+        <span class="eyebrow">Central Line · Night Diorama</span>
+        <h1>Midnight Line</h1>
+        <p class="tagline">A city above. A city below.</p>
+      </div>
+    </div>
+    <div class="status-cluster">
+      <div class="status-pill"><span id="pulse" class="pulse"></span><span id="phase-label">LINE 1 · TRAIN ARRIVING</span></div>
+      <div class="loop-pill" id="loop-label">LOOP 00.0 / 48.0</div>
+    </div>
+  </header>
+
+  <footer class="hud-bottom">
+    <div class="legend">
+      <span><i class="dot warm"></i>Street · 22:40</span>
+      <span><i class="dot cool"></i>Ticket hall · −3.2 m</span>
+      <span><i class="dot cyan"></i>Platform 1 · −6.4 m</span>
+      <span><i class="dot deep"></i>Line 2 · −11.0 m</span>
+    </div>
+    <div class="hints">
+      <span class="hint desktop"><kbd>Drag</kbd> orbit 360°</span>
+      <span class="hint desktop"><kbd>Scroll</kbd> zoom</span>
+      <span class="hint touch"><kbd>Drag</kbd> orbit</span>
+      <span class="hint touch"><kbd>Pinch</kbd> zoom</span>
+      <span class="hint auto" id="auto-hint">Auto-orbit resumes after 4s idle</span>
+    </div>
+  </footer>
+</div>
+
+<div id="loader" class="loader" role="status" aria-live="polite">
+  <div class="loader-inner">
+    <div class="loader-mark">M</div>
+    <div class="loader-title">Midnight Line</div>
+    <div class="loader-sub" id="loader-text">Reading the night skyline…</div>
+    <div class="loader-bar"><i id="loader-fill"></i></div>
+  </div>
+</div>
+
+<noscript><div class="nojs">This diorama needs WebGL and JavaScript enabled.</div></noscript>
+<script>/*__JS__*/</script>
+</body>
+</html>

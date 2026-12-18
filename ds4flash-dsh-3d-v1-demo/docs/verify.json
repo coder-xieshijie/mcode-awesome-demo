@@ -1,0 +1,598 @@
+{
+  "ok": true,
+  "generatedAt": "2026-12-18T11:53:10+08:00",
+  "checks": {
+    "layout.desktop_1440.noOverflow": {
+      "x": 0,
+      "y": 0
+    },
+    "layout.tablet_1024.noOverflow": {
+      "x": 0,
+      "y": 0
+    },
+    "layout.phone_390.noOverflow": {
+      "x": 0,
+      "y": 0
+    },
+    "layout.phone_360.noOverflow": {
+      "x": 0,
+      "y": 0
+    },
+    "layout": {
+      "desktop_1440": {
+        "ok": true,
+        "info": {
+          "overflowX": 0,
+          "overflowY": 0,
+          "overlap": false,
+          "brandIn": true,
+          "statusIn": true,
+          "bottomIn": true,
+          "loaderDone": true,
+          "canvas": [
+            1440,
+            900
+          ],
+          "inner": [
+            1440,
+            900
+          ],
+          "titleLines": 1,
+          "hintTouch": "none",
+          "hintDesktop": "flex",
+          "phase": "LINE 1 · DOORS OPEN",
+          "title": "Midnight Line · 午夜地铁剖面立体模型",
+          "touchClass": false
+        },
+        "errors": [],
+        "warnings": [],
+        "externalRequests": []
+      },
+      "tablet_1024": {
+        "ok": true,
+        "info": {
+          "overflowX": 0,
+          "overflowY": 0,
+          "overlap": false,
+          "brandIn": true,
+          "statusIn": true,
+          "bottomIn": true,
+          "loaderDone": true,
+          "canvas": [
+            1024,
+            768
+          ],
+          "inner": [
+            1024,
+            768
+          ],
+          "titleLines": 1,
+          "hintTouch": "none",
+          "hintDesktop": "flex",
+          "phase": "LINE 1 · DOORS OPEN",
+          "title": "Midnight Line · 午夜地铁剖面立体模型",
+          "touchClass": false
+        },
+        "errors": [],
+        "warnings": [],
+        "externalRequests": []
+      },
+      "phone_390": {
+        "ok": true,
+        "info": {
+          "overflowX": 0,
+          "overflowY": 0,
+          "overlap": false,
+          "brandIn": true,
+          "statusIn": true,
+          "bottomIn": true,
+          "loaderDone": true,
+          "canvas": [
+            390,
+            844
+          ],
+          "inner": [
+            390,
+            844
+          ],
+          "titleLines": 1,
+          "hintTouch": "flex",
+          "hintDesktop": "none",
+          "phase": "LINE 1 · DOORS OPEN",
+          "title": "Midnight Line · 午夜地铁剖面立体模型",
+          "touchClass": false
+        },
+        "errors": [],
+        "warnings": [],
+        "externalRequests": []
+      },
+      "phone_360": {
+        "ok": true,
+        "info": {
+          "overflowX": 0,
+          "overflowY": 0,
+          "overlap": false,
+          "brandIn": true,
+          "statusIn": true,
+          "bottomIn": true,
+          "loaderDone": true,
+          "canvas": [
+            360,
+            740
+          ],
+          "inner": [
+            360,
+            740
+          ],
+          "titleLines": 1,
+          "hintTouch": "flex",
+          "hintDesktop": "none",
+          "phase": "LINE 1 · DOORS OPEN",
+          "title": "Midnight Line · 午夜地铁剖面立体模型",
+          "touchClass": false
+        },
+        "errors": [],
+        "warnings": [],
+        "externalRequests": []
+      }
+    },
+    "render.brightnessMean": 44.88,
+    "render.brightnessStd": 33.42,
+    "render.sampledColors": 28241,
+    "render.darkPixelFraction": 0.004,
+    "render.externalRequests": [],
+    "render.consoleErrors": [],
+    "render": {
+      "ok": true,
+      "screenshot": ".verify/render_1600.jpg",
+      "mean": 44.88,
+      "std": 33.42,
+      "colors": 28241,
+      "errors": [],
+      "warnings": []
+    },
+    "loop.periodic_0p1_vs_48p1": true,
+    "loop.periodic_12p3_vs_60p3": true,
+    "timeline_samples": {
+      "4.5": {
+        "phase": "arriving",
+        "x": 0.518,
+        "door": 0,
+        "line2z": 7.45,
+        "line2door": 1,
+        "active": 66,
+        "boarders": 26,
+        "alighters": 13,
+        "traffic": 13
+      },
+      "7.5": {
+        "phase": "open",
+        "x": 0.5,
+        "door": 1,
+        "line2z": 7.45,
+        "line2door": 1,
+        "active": 66,
+        "boarders": 23,
+        "alighters": 16,
+        "traffic": 10
+      },
+      "12.5": {
+        "phase": "closing",
+        "x": 0.5,
+        "door": 0.45,
+        "line2z": 2.33,
+        "line2door": 0,
+        "active": 74,
+        "boarders": 16,
+        "alighters": 26,
+        "traffic": 8
+      },
+      "13.5": {
+        "phase": "departing",
+        "x": 0.503,
+        "door": 0,
+        "line2z": 0.583,
+        "line2door": 0,
+        "active": 74,
+        "boarders": 17,
+        "alighters": 26,
+        "traffic": 7
+      },
+      "17.5": {
+        "phase": "departing",
+        "x": 16.412,
+        "door": 0,
+        "line2z": 0.15,
+        "line2door": 0,
+        "active": 77,
+        "boarders": 21,
+        "alighters": 26,
+        "traffic": 8
+      },
+      "21.0": {
+        "phase": "tunnel",
+        "x": 18.6,
+        "door": 0,
+        "line2z": 0.15,
+        "line2door": 0,
+        "active": 76,
+        "boarders": 23,
+        "alighters": 24,
+        "traffic": 8
+      },
+      "30.5": {
+        "phase": "open",
+        "x": 0.5,
+        "door": 1,
+        "line2z": 7.45,
+        "line2door": 1,
+        "active": 64,
+        "boarders": 26,
+        "alighters": 16,
+        "traffic": 11
+      },
+      "36.0": {
+        "phase": "open",
+        "x": 0.5,
+        "door": 1,
+        "line2z": 3.989,
+        "line2door": 0,
+        "active": 66,
+        "boarders": 10,
+        "alighters": 26,
+        "traffic": 8
+      },
+      "40.0": {
+        "phase": "departing",
+        "x": 6.778,
+        "door": 0,
+        "line2z": 0.15,
+        "line2door": 0,
+        "active": 67,
+        "boarders": 14,
+        "alighters": 26,
+        "traffic": 8
+      }
+    },
+    "train.at_platform_door_open_at_7p5": {
+      "phase": "open",
+      "door": 1
+    },
+    "train.closing_between_0_and_1_at_12p5": 0.45,
+    "train.departing_at_17p5": {
+      "phase": "departing",
+      "x": 16.412
+    },
+    "train.in_tunnel_at_21": {
+      "phase": "tunnel",
+      "x": 18.6
+    },
+    "train.second_arrival_doors_open_at_30p5": "open",
+    "line2.dwell_doors_open_at_7p5": {
+      "z": 7.45,
+      "door": 1
+    },
+    "crowd.active_at_7p5": 66,
+    "crowd.boarders_and_alighters_at_7p5": {
+      "boarders": 23,
+      "alighters": 16
+    },
+    "crowd.lower_line_waiting": 3,
+    "crowd.ticket_hall_idlers": 4,
+    "crowd.never_empty_48s": {
+      "minActive": 62,
+      "maxActive": 78,
+      "minBoarders": 10,
+      "minAlighters": 13
+    },
+    "traffic.never_empty_48s": {
+      "min": 7,
+      "max": 13
+    },
+    "gates.open_after_settle": [
+      1,
+      0,
+      0,
+      0
+    ],
+    "escalator.step_translation_changes": 0.0933,
+    "escalator.step_sets_close_at_48s": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "loop": {
+      "ok": true,
+      "periodic": true,
+      "sweep": {
+        "minActive": 62,
+        "maxActive": 78,
+        "minBoarders": 10,
+        "minAlighters": 13,
+        "minTraffic": 7,
+        "maxTraffic": 13,
+        "trafficSamples": [
+          12,
+          12,
+          12,
+          11,
+          13,
+          12,
+          12,
+          10,
+          10,
+          10,
+          9,
+          9,
+          8,
+          7,
+          9,
+          9,
+          8,
+          8,
+          8,
+          8,
+          8,
+          8,
+          9,
+          9,
+          12,
+          12,
+          12,
+          11,
+          13,
+          12,
+          12,
+          10,
+          10,
+          10,
+          9,
+          9,
+          8,
+          7,
+          9,
+          9,
+          8,
+          8,
+          8,
+          8,
+          8,
+          8,
+          9,
+          9
+        ]
+      },
+      "gatesAfterSettle": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "escalatorStepDelta": 0.0933
+    },
+    "mouse.drag_delta_theta": -0.7088,
+    "mouse.drag_delta_phi": -0.1911,
+    "mouse.auto_suppressed_by_drag": 0,
+    "mouse.wheel_zoom_out": {
+      "before": 93,
+      "after": 105.49
+    },
+    "camera.idle_after_wait": 5.47,
+    "camera.auto_orbit_advances": 0.058,
+    "camera.auto_blend": {
+      "blend": 0.978,
+      "hint": "Auto-orbit active"
+    },
+    "camera.double_click_reset": {
+      "theta": 0.58,
+      "phi": 0.59,
+      "radius": 93
+    },
+    "camera": {
+      "ok": true,
+      "before": {
+        "theta": 0.6399638830041642,
+        "phi": 0.59,
+        "radius": 93,
+        "target": [
+          0.2,
+          -2.4,
+          2.6
+        ],
+        "idle": 100.18339999999993,
+        "autoBlend": 1,
+        "autoPaused": false,
+        "position": [
+          46.3475219570571,
+          49.34157513088889,
+          64.58560816994148
+        ]
+      },
+      "afterDrag": {
+        "theta": -0.06886615296451551,
+        "phi": 0.3989346140539439,
+        "radius": 93,
+        "target": [
+          0.2,
+          -2.4,
+          2.6
+        ],
+        "idle": 0.2666999999999998,
+        "autoBlend": 0,
+        "autoPaused": false,
+        "position": [
+          -5.69697332428349,
+          33.7246257528111,
+          88.0940765189731
+        ]
+      },
+      "afterWheel": {
+        "theta": -0.07847558791664778,
+        "phi": 0.3963474505945362,
+        "radius": 105.48824165032133,
+        "target": [
+          0.2,
+          -2.4,
+          2.6
+        ],
+        "idle": 0.2667000000000003,
+        "autoBlend": 0,
+        "autoPaused": false,
+        "position": [
+          -7.428662950072913,
+          38.32389723042826,
+          99.61101392334939
+        ]
+      },
+      "idleSample": {
+        "theta": -0.03581771209800558,
+        "phi": 0.3961498668715613,
+        "radius": 105.48824165032133,
+        "target": [
+          0.2,
+          -2.4,
+          2.6
+        ],
+        "idle": 5.466500000000015,
+        "autoBlend": 0.8747662037988199,
+        "autoPaused": false,
+        "position": [
+          -3.284982327730931,
+          38.3046694648528,
+          99.85612530020447
+        ]
+      },
+      "autoSample": {
+        "theta": 0.022191549984958564,
+        "phi": 0.3961498668715613,
+        "radius": 105.48824165032133,
+        "target": [
+          0.2,
+          -2.4,
+          2.6
+        ],
+        "idle": 6.68310000000003,
+        "autoBlend": 0.9776515380789735,
+        "autoPaused": false,
+        "position": [
+          2.3594720798759146,
+          38.3046694648528,
+          99.89458202063413
+        ]
+      },
+      "reset": {
+        "theta": 0.58,
+        "phi": 0.59,
+        "radius": 93,
+        "target": [
+          0.2,
+          -2.4,
+          2.6
+        ],
+        "idle": 0.2,
+        "autoBlend": 0,
+        "autoPaused": false,
+        "position": [
+          42.54991054469156,
+          49.34157513088889,
+          67.23972833970764
+        ]
+      },
+      "hint": "Auto-orbit active"
+    },
+    "touch.one_finger_drag_theta": -0.7025,
+    "touch.one_finger_drag_phi": -0.1625,
+    "touch.pinch_zoom": {
+      "before": 93,
+      "after": 40.69
+    },
+    "touch": {
+      "ok": true,
+      "before": {
+        "theta": 0.6315221195188729,
+        "phi": 0.59,
+        "radius": 93,
+        "target": [
+          0.2,
+          -2.4,
+          2.6
+        ],
+        "idle": 100.01679999999995,
+        "autoBlend": 1,
+        "autoPaused": false,
+        "position": [
+          45.822616024126,
+          49.34157513088889,
+          64.97296137021029
+        ]
+      },
+      "afterDrag": {
+        "theta": -0.07101865234931865,
+        "phi": 0.4274858205042464,
+        "radius": 93,
+        "target": [
+          0.2,
+          -2.4,
+          2.6
+        ],
+        "idle": 0.2833000000000002,
+        "autoBlend": 0,
+        "autoPaused": false,
+        "position": [
+          -5.805329859747076,
+          36.15632913493601,
+          87.0176847403085
+        ]
+      },
+      "afterPinch": {
+        "theta": -0.07408115315452984,
+        "phi": 0.42677908954919763,
+        "radius": 40.68750000000001,
+        "target": [
+          0.2,
+          -2.4,
+          2.6
+        ],
+        "idle": 0.30000000000000004,
+        "autoBlend": 0,
+        "autoPaused": false,
+        "position": [
+          -2.5413075133545524,
+          14.442222315514202,
+          39.53639718275217
+        ]
+      }
+    },
+    "performance.fps": 60.0,
+    "performance": {
+      "ok": true,
+      "fps": 60.0,
+      "drawCalls": 3070,
+      "triangles": 183706,
+      "meshes": 2799,
+      "instancedMeshes": 19,
+      "lights": {
+        "total": 29,
+        "point": 18
+      },
+      "viewport": [
+        1600,
+        900
+      ],
+      "dpr": 1,
+      "errors": [],
+      "warnings": []
+    }
+  },
+  "errors": [],
+  "warnings": [],
+  "summary": {
+    "layout": true,
+    "render": true,
+    "loop_timeline": true,
+    "camera": true,
+    "touch": true,
+    "performance": true
+  }
+}
