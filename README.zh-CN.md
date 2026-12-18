@@ -23,6 +23,7 @@
 | [`ds4flash-dsh-3d-v1-demo`](ds4flash-dsh-3d-v1-demo/README.md) | 午夜地铁 · Midnight Line | 程序化 3D 剖面地铁站立体模型（单 HTML、WebGL2） | DSH · DeepSeek-Flash，three.js r187（内联）、esbuild、Canvas 2D 程序化贴图 | 2026-12-18 | [PROMPT.md](ds4flash-dsh-3d-v1-demo/PROMPT.md) | [PROCESS.md](ds4flash-dsh-3d-v1-demo/PROCESS.md) · 约 50 分钟 | [README](ds4flash-dsh-3d-v1-demo/README.md) | [demo.mp4](ds4flash-dsh-3d-v1-demo/docs/demo.mp4) |
 | [`physika-roman-arch`](physika-roman-arch/README.md) | 古罗马石拱敲碎拱顶石 · Blender vs Physika | 3,254 块砌石双层渡槽物理与破坏同源 A/B 对比 | MCode · gemini-4-carbon，Blender 5.2.1（bpy、Cycles Metal）、Physika 0.2.1（Jolt）、ffmpeg、Pillow | 2026-12-17 | [PROMPT.md](physika-roman-arch/PROMPT.md) | [PROCESS.md](physika-roman-arch/PROCESS.md) · 约 1.5 小时 | [README](physika-roman-arch/README.md) | [demo.mp4](physika-roman-arch/docs/demo.mp4) |
 | [`energy-cube-city`](energy-cube-city/README.md) | 方块能源都市 Energy Cube City | 按 B 站 1 小时 51 分教程用 Blender 全流程复刻的赛博方块能源都市（几何节点楼群、方块领域等离子体、体积雾、打光与后期合成） | MCode · DeepSeek-Flash，Blender 5.2.1（bpy、Cycles）、yt-dlp、mlx_whisper、ffmpeg、Pillow | 2026-12-17 | [PROMPT.md](energy-cube-city/PROMPT.md) | [PROCESS.md](energy-cube-city/PROCESS.md) · 约 1 小时 | [README](energy-cube-city/README.md) · [energy_cube_city.blend](energy-cube-city/energy_cube_city.blend) | [demo.mp4](energy-cube-city/docs/demo.mp4) |
+| [`m4-blender-city-demo`](m4-blender-city-demo/README.md) | 方块能源都市 · M4 复刻 | 按 B 站 1 小时 51 分教程用 Blender 全流程复刻的赛博方块能源都市（几何节点楼群、方块领域等离子体、体积雾、打光与后期合成） | MCode · MiniMax M4，Blender 5.2.1（bpy、Cycles Metal）、yt-dlp、mlx_whisper、ffmpeg、Pillow | 2026-12-18 | [PROMPT.md](m4-blender-city-demo/PROMPT.md) | [PROCESS.md](m4-blender-city-demo/PROCESS.md) · 约 2.5 小时 | [README](m4-blender-city-demo/README.md) · [m4_city.blend](m4-blender-city-demo/m4_city.blend) | [demo.mp4](m4-blender-city-demo/docs/demo.mp4) |
 
 ## 快速演示
 
@@ -72,6 +73,10 @@ open physika-roman-arch/docs/comparison.png
 # 方块能源都市：演示视频 / 打开 Blender 工程
 open energy-cube-city/docs/demo.mp4
 open energy-cube-city/energy_cube_city.blend
+
+# 方块能源都市 · M4 复刻：演示视频 / 打开 Blender 工程
+open m4-blender-city-demo/docs/demo.mp4
+open m4-blender-city-demo/m4_city.blend
 ```
 
 ## 约定
@@ -107,3 +112,4 @@ open energy-cube-city/energy_cube_city.blend
 - `ds4flash-dsh-3d-v1-demo/`：内联打包了 three.js r187（MIT 许可，全文见 `ds4flash-dsh-3d-v1-demo/licenses/three.js-MIT.txt`）；所有几何体、贴图、招牌、界面与动画帧均由该目录代码程序化生成。
 - `physika-roman-arch/`：石拱渡槽几何体、程序化材质、机位与碰撞音效均由该目录脚本生成；渲染时直接调用本机 Blender 5.2 自带的 `sunrise.exr` 环境光（CC0，来自 Poly Haven），未在仓库内打包第三方二进制资产。
 - `energy-cube-city/`：所有几何体、材质、替身模型、动画与画面均由该目录代码生成；教程视频与 UP 素材包没有入库。
+- `m4-blender-city-demo/`：所有几何体、材质、替身模型、动画与画面均由该目录代码生成；教程视频、转写与 UP 素材包没有入库。
