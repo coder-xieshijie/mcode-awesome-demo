@@ -6,48 +6,52 @@
   "frame_end": 132,
   "fps": 24,
   "impact_frame": 28,
-  "bake_seconds": 38.059,
+  "bake_seconds": 63.632,
   "engine_seconds": null,
   "timings": null,
   "breaks": null,
   "pre_impact_f24": {
     "frame": 24,
-    "sagged_10cm": 2234,
-    "dropped_50cm": 843,
-    "dropped_1m": 0,
+    "sagged_10cm": 2241,
+    "dropped_50cm": 866,
+    "dropped_1m": 1,
     "center_dropped_50cm": 738,
-    "outer_dropped_50cm": 105,
+    "outer_dropped_50cm": 128,
+    "keystone_blasted_of_200": 0,
     "phased_through_floor": 0,
-    "max_drop_m": 0.9971
+    "max_drop_m": 1.0023
   },
   "impact_after_f45": {
     "frame": 45,
-    "sagged_10cm": 2115,
-    "dropped_50cm": 800,
-    "dropped_1m": 3,
-    "center_dropped_50cm": 736,
-    "outer_dropped_50cm": 64,
+    "sagged_10cm": 2154,
+    "dropped_50cm": 847,
+    "dropped_1m": 261,
+    "center_dropped_50cm": 734,
+    "outer_dropped_50cm": 113,
+    "keystone_blasted_of_200": 200,
     "phased_through_floor": 0,
-    "max_drop_m": 7.4968
+    "max_drop_m": 7.7069
   },
   "cascade_f85": {
     "frame": 85,
-    "sagged_10cm": 2099,
-    "dropped_50cm": 797,
-    "dropped_1m": 4,
-    "center_dropped_50cm": 737,
-    "outer_dropped_50cm": 60,
+    "sagged_10cm": 2204,
+    "dropped_50cm": 900,
+    "dropped_1m": 345,
+    "center_dropped_50cm": 746,
+    "outer_dropped_50cm": 154,
+    "keystone_blasted_of_200": 200,
     "phased_through_floor": 0,
-    "max_drop_m": 8.6909
+    "max_drop_m": 9.7026
   },
   "final_f132": {
     "frame": 132,
-    "sagged_10cm": 2184,
-    "dropped_50cm": 832,
-    "dropped_1m": 30,
-    "center_dropped_50cm": 738,
-    "outer_dropped_50cm": 94,
+    "sagged_10cm": 2308,
+    "dropped_50cm": 1476,
+    "dropped_1m": 1030,
+    "center_dropped_50cm": 956,
+    "outer_dropped_50cm": 520,
+    "keystone_blasted_of_200": 200,
     "phased_through_floor": 0,
-    "max_drop_m": 8.7124
+    "max_drop_m": 10.542
   }
 }

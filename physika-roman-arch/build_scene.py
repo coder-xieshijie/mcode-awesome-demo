@@ -510,16 +510,18 @@ for cc in central_cornice:
 v.debris(keystone_obj, material="concrete", amount=2.8)
 v.smoke(keystone_obj, material="concrete_dust", voxel=0.055, amount=1.8)
 
-# 7. Kinematic 8.5-ton Iron Siege Ball: holds still until frame 24, slams through Crimson Keystone at frame 28!
-kz = pier_h + 0.5 * (R_in + R_out) - 0.02
-bpy.ops.mesh.primitive_uv_sphere_add(segments=48, ring_count=32, radius=0.28, location=(0.0, -5.8, kz))
+# 7. Kinematic 14-ton Heavy Iron Siege Ball (radius 0.55m at Z=7.40m, spanning Z=6.85..7.95m):
+#    Passes cleanly under the 8.16m cornice in Physika while smashing BOTH Physika's intact Keystone (7.57..8.15m)
+#    AND Native Blender's pre-sagged Keystone (6.71..7.28m) dead-on at frame 28!
+kz = 7.40
+bpy.ops.mesh.primitive_uv_sphere_add(segments=56, ring_count=36, radius=0.55, location=(0.0, -5.8, kz))
 ball = bpy.context.object
 ball.name = "SiegeBall"
 ball.data.materials.append(mat_iron)
 bpy.ops.rigidbody.object_add(type="ACTIVE")
 ball.rigid_body.kinematic = True
 ball.rigid_body.collision_shape = "SPHERE"
-ball.rigid_body.mass = 8500.0
+ball.rigid_body.mass = 14000.0
 ball.rigid_body.friction = 0.5
 
 for f, y_pos in [(1, -5.8), (24, -5.8), (28, 0.0), (33, 5.8), (132, 12.0)]:

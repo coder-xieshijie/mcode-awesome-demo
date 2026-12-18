@@ -6,14 +6,14 @@
   "frame_end": 132,
   "fps": 24,
   "impact_frame": 28,
-  "bake_seconds": 59.862,
-  "engine_seconds": 30.193,
+  "bake_seconds": 89.253,
+  "engine_seconds": 38.029,
   "timings": {
-    "export": 1.0995336250052787,
-    "engine": 30.193493250000756,
-    "cache": 28.43209137499798
+    "export": 7.8810761669883505,
+    "engine": 38.029073791985866,
+    "cache": 43.18322620802792
   },
-  "breaks": 9226,
+  "breaks": 9230,
   "pre_impact_f24": {
     "frame": 24,
     "sagged_10cm": 0,
@@ -21,37 +21,41 @@
     "dropped_1m": 0,
     "center_dropped_50cm": 0,
     "outer_dropped_50cm": 0,
+    "keystone_blasted_of_200": 0,
     "phased_through_floor": 0,
     "max_drop_m": 0.0
   },
   "impact_after_f45": {
     "frame": 45,
-    "sagged_10cm": 1965,
-    "dropped_50cm": 410,
-    "dropped_1m": 251,
-    "center_dropped_50cm": 386,
-    "outer_dropped_50cm": 24,
+    "sagged_10cm": 2068,
+    "dropped_50cm": 556,
+    "dropped_1m": 232,
+    "center_dropped_50cm": 350,
+    "outer_dropped_50cm": 206,
+    "keystone_blasted_of_200": 200,
     "phased_through_floor": 0,
-    "max_drop_m": 7.8172
+    "max_drop_m": 7.8181
   },
   "cascade_f85": {
     "frame": 85,
-    "sagged_10cm": 2979,
-    "dropped_50cm": 2838,
-    "dropped_1m": 2723,
-    "center_dropped_50cm": 1435,
-    "outer_dropped_50cm": 1403,
+    "sagged_10cm": 3051,
+    "dropped_50cm": 2959,
+    "dropped_1m": 2830,
+    "center_dropped_50cm": 1436,
+    "outer_dropped_50cm": 1523,
+    "keystone_blasted_of_200": 200,
     "phased_through_floor": 0,
-    "max_drop_m": 9.9937
+    "max_drop_m": 10.4787
   },
   "final_f132": {
     "frame": 132,
-    "sagged_10cm": 3023,
-    "dropped_50cm": 2957,
-    "dropped_1m": 2860,
-    "center_dropped_50cm": 1447,
-    "outer_dropped_50cm": 1510,
+    "sagged_10cm": 3066,
+    "dropped_50cm": 2980,
+    "dropped_1m": 2867,
+    "center_dropped_50cm": 1453,
+    "outer_dropped_50cm": 1527,
+    "keystone_blasted_of_200": 200,
     "phased_through_floor": 0,
-    "max_drop_m": 10.6303
+    "max_drop_m": 10.6252
   }
 }

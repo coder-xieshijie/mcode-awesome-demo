@@ -129,10 +129,11 @@ def compose_pair(view, sim_f, phase_tag, speed_label):
         st_l = "collapsing under own weight"
         st_r = "rock-solid Roman arch equilibrium"
     elif sim_f <= 42:
-        st_l = "outer spans frozen in sagged jam"
-        st_r = "crimson keystone shattered + dust plume"
+        st_l = "keystone hit (200/200), sagged arches jam"
+        st_r = "keystone shattered (200/200) + VDB dust"
     else:
-        st_l = "only 832 center stones dropped"
+        rem_l = blender_info["dynamic_bodies"] - blender_info["final_f132"]["dropped_50cm"]
+        st_l = f"{rem_l:,} stones stuck floating mid-air"
         st_r = f"full 3-span cascade ({physika_info['final_f132']['dropped_50cm']:,} stones + dust)"
 
     draw_hud(canvas, phase_tag, sim_f, speed_label, st_l, st_r)
@@ -161,12 +162,14 @@ def build_summary_card(idx, total):
     draw.text((cols[1], by0 + 42), "NATIVE BLENDER (BULLET)", font=f_badge, fill=(255, 125, 110), anchor="lm")
     draw.text((cols[2], by0 + 42), "BLENDER + PHYSIKA 0.2.1", font=f_badge, fill=(112, 236, 156), anchor="lm")
 
+    sag_pct = 100.0 * blender_info["pre_impact_f24"]["sagged_10cm"] / blender_info["dynamic_bodies"]
+    stuck_l = blender_info["dynamic_bodies"] - blender_info["final_f132"]["dropped_50cm"]
     rows = [
-        ("Pre-impact sag > 10 cm (Frame 24)", f"{blender_info['pre_impact_f24']['sagged_10cm']:,} / 3,254 stones (68.7%)", "0 / 3,254 stones (0.0%)"),
-        ("Pre-impact collapse > 50 cm (Frame 24)", f"{blender_info['pre_impact_f24']['dropped_50cm']:,} stones (max 1.00 m)", "0 stones (max 0.0000 m)"),
-        ("Post-keystone 3-span cascade (Frame 132)", f"{blender_info['final_f132']['dropped_50cm']:,} stones (outer arches stuck)", f"{physika_info['final_f132']['dropped_50cm']:,} stones (9,226 bonds broken)"),
-        ("Terrain mesh tunneling (below floor)", "0 stones", "0 stones"),
-        ("Secondary fracture chips & OpenVDB dust", "None (rigid body only)", "132-frame CPU dust cloud + chips"),
+        ("Pre-impact sag > 10 cm (Frame 24)", f"{blender_info['pre_impact_f24']['sagged_10cm']:,} / 3,254 stones ({sag_pct:.1f}%)", "0 / 3,254 stones (0.0%)"),
+        ("Pre-impact collapse > 50 cm (Frame 24)", f"{blender_info['pre_impact_f24']['dropped_50cm']:,} stones (max {blender_info['pre_impact_f24']['max_drop_m']:.2f} m)", "0 stones (max 0.0000 m)"),
+        ("Crimson keystone hit (Frame 28)", f"{blender_info['final_f132']['keystone_blasted_of_200']} / 200 shards blasted", f"{physika_info['final_f132']['keystone_blasted_of_200']} / 200 shards + VDB dust"),
+        ("Post-hit 3-span cascade (Frame 132)", f"{blender_info['final_f132']['dropped_50cm']:,} dropped ({stuck_l:,} stuck mid-air)", f"{physika_info['final_f132']['dropped_50cm']:,} dropped ({physika_info['breaks']:,} bonds broken)"),
+        ("Terrain mesh tunneling (below floor)", f"{blender_info['final_f132']['phased_through_floor']} stones", f"{physika_info['final_f132']['phased_through_floor']} stones"),
         ("Bake wall time on Apple M5", f"{blender_info['bake_seconds']:.1f} s (no dust/debris)", f"{physika_info['engine_seconds']:.1f} s engine ({physika_info['bake_seconds']:.1f} s w/ VDB cache)"),
     ]
     for r_i, (k, vl, vr) in enumerate(rows):

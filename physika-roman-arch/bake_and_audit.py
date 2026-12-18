@@ -88,6 +88,10 @@ def audit_frame(f):
             dropped_1m += 1
         if p.z < canyon_floor_z(p.x, p.y) - 0.35:
             phased_floor += 1
+    keystone_blasted = sum(
+        1 for o in dyn_objs
+        if o.name.startswith("Keystone") and (o.matrix_world.translation.y > 1.20 or (start_pos[o.name].z - o.matrix_world.translation.z) > 1.20)
+    )
     return {
         "frame": f,
         "sagged_10cm": sagged_10cm,
@@ -95,6 +99,7 @@ def audit_frame(f):
         "dropped_1m": dropped_1m,
         "center_dropped_50cm": center_dropped,
         "outer_dropped_50cm": outer_dropped,
+        "keystone_blasted_of_200": keystone_blasted,
         "phased_through_floor": phased_floor,
         "max_drop_m": round(max_drop, 4),
     }
